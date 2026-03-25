@@ -1,0 +1,1954 @@
+2026-02-16 16:31:31 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-16 16:32:31 +00:00: Ошибка автоматического обновления статусов: Error: Unknown database 'AppMessage'
+2026-02-16 16:32:31 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-16 16:32:31 +00:00:     at Timeout._onTimeout (/root/Envo/backup_diplom/client/express/index.js:1985:40)
+2026-02-16 16:32:31 +00:00:     at listOnTimeout (node:internal/timers:588:17)
+2026-02-16 16:32:31 +00:00:     at process.processTimers (node:internal/timers:523:7) {
+2026-02-16 16:32:31 +00:00:   code: 'ER_BAD_DB_ERROR',
+2026-02-16 16:32:31 +00:00:   errno: 1049,
+2026-02-16 16:32:31 +00:00:   sql: undefined,
+2026-02-16 16:32:31 +00:00:   sqlState: '42000',
+2026-02-16 16:32:31 +00:00:   sqlMessage: "Unknown database 'AppMessage'"
+2026-02-16 16:32:31 +00:00: }
+2026-02-16 16:33:31 +00:00: Ошибка автоматического обновления статусов: Error: Unknown database 'AppMessage'
+2026-02-16 16:33:31 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-16 16:33:31 +00:00:     at Timeout._onTimeout (/root/Envo/backup_diplom/client/express/index.js:1985:40)
+2026-02-16 16:33:31 +00:00:     at listOnTimeout (node:internal/timers:588:17)
+2026-02-16 16:33:31 +00:00:     at process.processTimers (node:internal/timers:523:7) {
+2026-02-16 16:33:31 +00:00:   code: 'ER_BAD_DB_ERROR',
+2026-02-16 16:33:31 +00:00:   errno: 1049,
+2026-02-16 16:33:31 +00:00:   sql: undefined,
+2026-02-16 16:33:31 +00:00:   sqlState: '42000',
+2026-02-16 16:33:31 +00:00:   sqlMessage: "Unknown database 'AppMessage'"
+2026-02-16 16:33:31 +00:00: }
+2026-02-16 16:35:54 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-19 10:18:11 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:18:11 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:18:11 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:18:11 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:18:11 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:18:11 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:18:11 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:18:11 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:18:11 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:18:11 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:18:11 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:18:11 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:18:11 +00:00:   errno: 1452,
+2026-02-19 10:18:11 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:18:11 +00:00:   sqlState: '23000',
+2026-02-19 10:18:11 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:18:11 +00:00: }
+2026-02-19 10:18:16 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:18:16 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:18:16 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:18:16 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:18:16 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:18:16 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:18:16 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:18:16 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:18:16 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:18:16 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:18:16 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:18:16 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:18:16 +00:00:   errno: 1452,
+2026-02-19 10:18:16 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:18:16 +00:00:   sqlState: '23000',
+2026-02-19 10:18:16 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:18:16 +00:00: }
+2026-02-19 10:20:29 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:29 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:29 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:29 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:29 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:29 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:29 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:29 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-19 10:20:29 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-19 10:20:29 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-19 10:20:29 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-19 10:20:29 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:29 +00:00:   errno: 1452,
+2026-02-19 10:20:29 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:29 +00:00:   sqlState: '23000',
+2026-02-19 10:20:29 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:29 +00:00: }
+2026-02-19 10:20:30 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:30 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:30 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:30 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:30 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:30 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:30 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:30 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:20:30 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:20:30 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:20:30 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:20:30 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:30 +00:00:   errno: 1452,
+2026-02-19 10:20:30 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:30 +00:00:   sqlState: '23000',
+2026-02-19 10:20:30 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:30 +00:00: }
+2026-02-19 10:20:30 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:30 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:30 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:30 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:30 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:30 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:30 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:30 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:20:30 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:20:30 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:20:30 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:20:30 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:30 +00:00:   errno: 1452,
+2026-02-19 10:20:30 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:30 +00:00:   sqlState: '23000',
+2026-02-19 10:20:30 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:30 +00:00: }
+2026-02-19 10:20:31 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:31 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:31 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:31 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:31 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:31 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:31 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:31 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:20:31 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:20:31 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:20:31 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:20:31 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:31 +00:00:   errno: 1452,
+2026-02-19 10:20:31 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:31 +00:00:   sqlState: '23000',
+2026-02-19 10:20:31 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:31 +00:00: }
+2026-02-19 10:20:31 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:31 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:31 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:31 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:31 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:31 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:31 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:31 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:20:31 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:20:31 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:20:31 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:20:31 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:31 +00:00:   errno: 1452,
+2026-02-19 10:20:31 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:31 +00:00:   sqlState: '23000',
+2026-02-19 10:20:31 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:31 +00:00: }
+2026-02-19 10:20:32 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:32 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:32 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:32 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:32 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:32 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:32 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:32 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:20:32 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:20:32 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:20:32 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:20:32 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:32 +00:00:   errno: 1452,
+2026-02-19 10:20:32 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:32 +00:00:   sqlState: '23000',
+2026-02-19 10:20:32 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:32 +00:00: }
+2026-02-19 10:20:32 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:32 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:32 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:32 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:32 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:32 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:32 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:32 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:20:32 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:20:32 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:20:32 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:20:32 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:32 +00:00:   errno: 1452,
+2026-02-19 10:20:32 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:32 +00:00:   sqlState: '23000',
+2026-02-19 10:20:32 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:32 +00:00: }
+2026-02-19 10:20:32 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:32 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:32 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:32 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:32 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:32 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:32 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:32 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:20:32 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:20:32 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:20:32 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:20:32 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:32 +00:00:   errno: 1452,
+2026-02-19 10:20:32 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:32 +00:00:   sqlState: '23000',
+2026-02-19 10:20:32 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:32 +00:00: }
+2026-02-19 10:20:32 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-19 10:20:32 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-19 10:20:32 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2558:33
+2026-02-19 10:20:32 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-19 10:20:32 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-19 10:20:32 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-19 10:20:32 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-19 10:20:32 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-19 10:20:32 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-19 10:20:32 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-19 10:20:32 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-19 10:20:32 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-19 10:20:32 +00:00:   errno: 1452,
+2026-02-19 10:20:32 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-19 10:20:32 +00:00:   sqlState: '23000',
+2026-02-19 10:20:32 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-19 10:20:32 +00:00: }
+2026-02-23 16:02:49 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:02:49 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:03:19 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:03:19 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:04:06 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:04:06 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:04:12 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:04:12 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:04:19 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:04:19 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:04:47 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:04:47 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:05:07 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:05:07 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:13:29 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:13:29 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:13:46 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:13:46 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:14:09 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:14:09 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:16:15 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:16:15 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:16:36 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:16:36 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:17:30 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:17:30 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:17:58 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:17:58 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:18:45 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:18:45 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:19:54 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:19:54 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:20:28 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:20:28 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:22:46 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:22:46 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:24:11 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:11 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:11 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2575:33
+2026-02-23 16:24:11 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:11 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:11 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:11 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:11 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:24:11 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:24:11 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:24:11 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:24:11 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:11 +00:00:   errno: 1452,
+2026-02-23 16:24:11 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:11 +00:00:   sqlState: '23000',
+2026-02-23 16:24:11 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:11 +00:00: }
+2026-02-23 16:24:15 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:15 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:15 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2575:33
+2026-02-23 16:24:15 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:15 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:15 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:15 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:15 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:24:15 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:24:15 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:24:15 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:24:15 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:15 +00:00:   errno: 1452,
+2026-02-23 16:24:15 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:15 +00:00:   sqlState: '23000',
+2026-02-23 16:24:15 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:15 +00:00: }
+2026-02-23 16:24:15 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:15 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:15 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2575:33
+2026-02-23 16:24:15 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:15 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:15 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:15 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:15 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:24:15 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:24:15 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:24:15 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:24:15 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:15 +00:00:   errno: 1452,
+2026-02-23 16:24:15 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:15 +00:00:   sqlState: '23000',
+2026-02-23 16:24:15 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:15 +00:00: }
+2026-02-23 16:24:15 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:24:15 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:24:15 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:15 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:15 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:15 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:15 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:15 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:15 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:15 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:24:15 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:24:15 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:24:15 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:24:15 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:15 +00:00:   errno: 1452,
+2026-02-23 16:24:15 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:15 +00:00:   sqlState: '23000',
+2026-02-23 16:24:15 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:15 +00:00: }
+2026-02-23 16:24:15 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:15 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:15 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:15 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:15 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:15 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:15 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:15 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:24:15 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:24:15 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:24:15 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:24:15 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:15 +00:00:   errno: 1452,
+2026-02-23 16:24:15 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:15 +00:00:   sqlState: '23000',
+2026-02-23 16:24:15 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:15 +00:00: }
+2026-02-23 16:24:21 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:21 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:21 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:21 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:21 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:21 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:21 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:21 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:21 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:21 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:21 +00:00:   errno: 1452,
+2026-02-23 16:24:21 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:21 +00:00:   sqlState: '23000',
+2026-02-23 16:24:21 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:21 +00:00: }
+2026-02-23 16:24:22 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:22 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:22 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:22 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:22 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:22 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:22 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:22 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:22 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:22 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:22 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:22 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:22 +00:00:   errno: 1452,
+2026-02-23 16:24:22 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:22 +00:00:   sqlState: '23000',
+2026-02-23 16:24:22 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:22 +00:00: }
+2026-02-23 16:24:22 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:22 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:22 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:22 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:22 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:22 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:22 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:22 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:22 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:22 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:22 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:22 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:22 +00:00:   errno: 1452,
+2026-02-23 16:24:22 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:22 +00:00:   sqlState: '23000',
+2026-02-23 16:24:22 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:22 +00:00: }
+2026-02-23 16:24:22 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:22 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:22 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:22 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:22 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:22 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:22 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:22 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:22 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:22 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:22 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:22 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:22 +00:00:   errno: 1452,
+2026-02-23 16:24:22 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:22 +00:00:   sqlState: '23000',
+2026-02-23 16:24:22 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:22 +00:00: }
+2026-02-23 16:24:22 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:22 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:22 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:22 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:22 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:22 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:22 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:22 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:22 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:22 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:22 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:22 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:22 +00:00:   errno: 1452,
+2026-02-23 16:24:22 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:22 +00:00:   sqlState: '23000',
+2026-02-23 16:24:22 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:22 +00:00: }
+2026-02-23 16:24:23 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:23 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:23 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:23 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:23 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:23 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:23 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:23 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:23 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:23 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:23 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:23 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:23 +00:00:   errno: 1452,
+2026-02-23 16:24:23 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:23 +00:00:   sqlState: '23000',
+2026-02-23 16:24:23 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:23 +00:00: }
+2026-02-23 16:24:25 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:25 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:25 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:25 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:25 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:25 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:25 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:25 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:25 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:25 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:25 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:25 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:25 +00:00:   errno: 1452,
+2026-02-23 16:24:25 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:25 +00:00:   sqlState: '23000',
+2026-02-23 16:24:25 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:25 +00:00: }
+2026-02-23 16:24:27 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:27 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:27 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:27 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:27 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:27 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:27 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:27 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:27 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:27 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:27 +00:00:   errno: 1452,
+2026-02-23 16:24:27 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:27 +00:00:   sqlState: '23000',
+2026-02-23 16:24:27 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:27 +00:00: }
+2026-02-23 16:24:29 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:29 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:29 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:29 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:29 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:29 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:29 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:29 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:176:11
+2026-02-23 16:24:29 +00:00:     at WriteStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/storage/disk.js:43:9)
+2026-02-23 16:24:29 +00:00:     at WriteStream.emit (node:events:531:35)
+2026-02-23 16:24:29 +00:00:     at finish (node:internal/streams/writable:955:10) {
+2026-02-23 16:24:29 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:29 +00:00:   errno: 1452,
+2026-02-23 16:24:29 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:29 +00:00:   sqlState: '23000',
+2026-02-23 16:24:29 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:29 +00:00: }
+2026-02-23 16:24:34 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:34 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:34 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:34 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:34 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:34 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:24:34 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:24:34 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:24:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:24:34 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:34 +00:00:   errno: 1452,
+2026-02-23 16:24:34 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:34 +00:00:   sqlState: '23000',
+2026-02-23 16:24:34 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:34 +00:00: }
+2026-02-23 16:24:35 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:35 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:35 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:35 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:35 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:35 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:35 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:35 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:24:35 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:24:35 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:24:35 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:24:35 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:35 +00:00:   errno: 1452,
+2026-02-23 16:24:35 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:35 +00:00:   sqlState: '23000',
+2026-02-23 16:24:35 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:35 +00:00: }
+2026-02-23 16:24:35 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:24:35 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:24:35 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:24:35 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:24:35 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:24:35 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:24:35 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:24:35 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:24:35 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:24:35 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:24:35 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:24:35 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:24:35 +00:00:   errno: 1452,
+2026-02-23 16:24:35 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:24:35 +00:00:   sqlState: '23000',
+2026-02-23 16:24:35 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:24:35 +00:00: }
+2026-02-23 16:24:50 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:24:50 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:25:08 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:25:08 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:25:08 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:25:08 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:25:08 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:25:08 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:25:08 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:25:08 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:25:08 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:25:08 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:25:08 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:25:08 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:25:08 +00:00:   errno: 1452,
+2026-02-23 16:25:08 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:25:08 +00:00:   sqlState: '23000',
+2026-02-23 16:25:08 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:25:08 +00:00: }
+2026-02-23 16:25:27 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:25:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:25:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:25:27 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:25:27 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:25:27 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:25:27 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:25:27 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:25:27 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:25:27 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:25:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:25:27 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:25:27 +00:00:   errno: 1452,
+2026-02-23 16:25:27 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:25:27 +00:00:   sqlState: '23000',
+2026-02-23 16:25:27 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:25:27 +00:00: }
+2026-02-23 16:27:24 +00:00: Error creating post: Error: Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)
+2026-02-23 16:27:24 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-02-23 16:27:24 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2602:33
+2026-02-23 16:27:24 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-02-23 16:27:24 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-02-23 16:27:24 +00:00:     at done (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:59:7)
+2026-02-23 16:27:24 +00:00:     at indicateDone (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:63:68)
+2026-02-23 16:27:24 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:187:7)
+2026-02-23 16:27:24 +00:00:     at Multipart.emit (node:events:519:28)
+2026-02-23 16:27:24 +00:00:     at emitCloseNT (node:internal/streams/destroy:148:10)
+2026-02-23 16:27:24 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+2026-02-23 16:27:24 +00:00:   code: 'ER_NO_REFERENCED_ROW_2',
+2026-02-23 16:27:24 +00:00:   errno: 1452,
+2026-02-23 16:27:24 +00:00:   sql: 'INSERT INTO posts (user_id, title, content, image_url, category_id, is_public) VALUES (?, ?, ?, ?, ?, ?)',
+2026-02-23 16:27:24 +00:00:   sqlState: '23000',
+2026-02-23 16:27:24 +00:00:   sqlMessage: 'Cannot add or update a child row: a foreign key constraint fails (`AppMessage`.`posts`, CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE SET NULL)'
+2026-02-23 16:27:24 +00:00: }
+2026-02-23 16:30:28 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:30:28 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:33:55 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-02-23 16:33:55 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-06 00:22:26 +00:00: Global error handler: MulterError: Unexpected field
+2026-03-06 00:22:26 +00:00:     at wrappedFileFilter (/root/Envo/backup_diplom/client/express/node_modules/multer/index.js:40:19)
+2026-03-06 00:22:26 +00:00:     at Multipart.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:132:7)
+2026-03-06 00:22:26 +00:00:     at Multipart.emit (node:events:519:28)
+2026-03-06 00:22:26 +00:00:     at HeaderParser.cb (/root/Envo/backup_diplom/client/express/node_modules/busboy/lib/types/multipart.js:358:14)
+2026-03-06 00:22:26 +00:00:     at HeaderParser.push (/root/Envo/backup_diplom/client/express/node_modules/busboy/lib/types/multipart.js:162:20)
+2026-03-06 00:22:26 +00:00:     at SBMH.ssCb [as _cb] (/root/Envo/backup_diplom/client/express/node_modules/busboy/lib/types/multipart.js:394:37)
+2026-03-06 00:22:26 +00:00:     at feed (/root/Envo/backup_diplom/client/express/node_modules/streamsearch/lib/sbmh.js:219:14)
+2026-03-06 00:22:26 +00:00:     at SBMH.push (/root/Envo/backup_diplom/client/express/node_modules/streamsearch/lib/sbmh.js:104:16)
+2026-03-06 00:22:26 +00:00:     at Multipart._write (/root/Envo/backup_diplom/client/express/node_modules/busboy/lib/types/multipart.js:567:19)
+2026-03-06 00:22:26 +00:00:     at writeOrBuffer (node:internal/streams/writable:572:12) {
+2026-03-06 00:22:26 +00:00:   code: 'LIMIT_UNEXPECTED_FILE',
+2026-03-06 00:22:26 +00:00:   field: 'file',
+2026-03-06 00:22:26 +00:00:   storageErrors: []
+2026-03-06 00:22:26 +00:00: }
+2026-03-23 14:35:31 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 14:35:31 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 14:46:22 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 14:46:22 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 14:56:11 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 14:56:11 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 15:02:50 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 15:02:50 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 15:06:07 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-23 15:06:07 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:37:26 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:37:26 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:37:27 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:27 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:27 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:27 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:27 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:27 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:37:27 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:27 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:27 +00:00:   errno: 1146,
+2026-03-24 18:37:27 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:27 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:27 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:27 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:34 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:34 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:34 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:37:34 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:34 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:34 +00:00:   errno: 1146,
+2026-03-24 18:37:34 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:34 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:34 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:34 +00:00: }
+2026-03-24 18:37:35 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:37:35 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:37:38 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:38 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:38 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:37:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:38 +00:00:   errno: 1146,
+2026-03-24 18:37:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:38 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:44 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:37:44 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:37:44 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:37:44 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:37:44 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:37:44 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:37:44 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:37:44 +00:00:   errno: 1146,
+2026-03-24 18:37:44 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:37:44 +00:00:   sqlState: '42S02',
+2026-03-24 18:37:44 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:37:44 +00:00: }
+2026-03-24 18:37:54 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:37:54 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:38:21 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:38:21 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:38:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:38:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:38:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:38:21 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:38:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:38:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:38:21 +00:00:   errno: 1146,
+2026-03-24 18:38:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:38:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:38:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:38:21 +00:00: }
+2026-03-24 18:40:13 +00:00: Error loading bookmarks: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:13 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:13 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2778:36
+2026-03-24 18:40:13 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:40:13 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:40:13 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:40:13 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:40:13 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:40:13 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:40:13 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:40:13 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:40:13 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:13 +00:00:   errno: 1146,
+2026-03-24 18:40:13 +00:00:   sql: '\n' +
+2026-03-24 18:40:13 +00:00:     '        SELECT\n' +
+2026-03-24 18:40:13 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:40:13 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:40:13 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:40:13 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:40:13 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:40:13 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:40:13 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:40:13 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:40:13 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:40:13 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:40:13 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:40:13 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:40:13 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:40:13 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:40:13 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:40:13 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:40:13 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:40:13 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:40:13 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:40:13 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:40:13 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:40:13 +00:00:     '      ',
+2026-03-24 18:40:13 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:13 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:13 +00:00: }
+2026-03-24 18:40:14 +00:00: Error loading bookmarks: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:14 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:14 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2778:36
+2026-03-24 18:40:14 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:40:14 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:40:14 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:40:14 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:40:14 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:40:14 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:40:14 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:40:14 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:40:14 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:14 +00:00:   errno: 1146,
+2026-03-24 18:40:14 +00:00:   sql: '\n' +
+2026-03-24 18:40:14 +00:00:     '        SELECT\n' +
+2026-03-24 18:40:14 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:40:14 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:40:14 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:40:14 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:40:14 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:40:14 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:40:14 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:40:14 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:40:14 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:40:14 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:40:14 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:40:14 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:40:14 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:40:14 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:40:14 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:40:14 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:40:14 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:40:14 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:40:14 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:40:14 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:40:14 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:40:14 +00:00:     '      ',
+2026-03-24 18:40:14 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:14 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:14 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:40:38 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:40:38 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:40:38 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:40:38 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:40:38 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:40:38 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:40:38 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:40:38 +00:00:   errno: 1146,
+2026-03-24 18:40:38 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:40:38 +00:00:   sqlState: '42S02',
+2026-03-24 18:40:38 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:40:38 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 36: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 0)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 35: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 1)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 34: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 2)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 32: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 4)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:41:21 +00:00: Error processing post 33: Error: Table 'AppMessage.bookmarks' doesn't exist
+2026-03-24 18:41:21 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:41:21 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2734:47
+2026-03-24 18:41:21 +00:00:     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-03-24 18:41:21 +00:00:     at async Promise.all (index 3)
+2026-03-24 18:41:21 +00:00:     at async /root/Envo/backup_diplom/client/express/index.js:2706:31 {
+2026-03-24 18:41:21 +00:00:   code: 'ER_NO_SUCH_TABLE',
+2026-03-24 18:41:21 +00:00:   errno: 1146,
+2026-03-24 18:41:21 +00:00:   sql: 'SELECT 1 as is_bookmarked FROM bookmarks WHERE post_id = ? AND user_id = ?',
+2026-03-24 18:41:21 +00:00:   sqlState: '42S02',
+2026-03-24 18:41:21 +00:00:   sqlMessage: "Table 'AppMessage.bookmarks' doesn't exist"
+2026-03-24 18:41:21 +00:00: }
+2026-03-24 18:42:21 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:42:21 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:42:52 +00:00: Error loading bookmarks: Error: Unknown column 'b.bookmarked_at' in 'SELECT'
+2026-03-24 18:42:52 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:42:52 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:42:52 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:42:52 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:42:52 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:42:52 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:42:52 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:42:52 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:42:52 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:42:52 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:42:52 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:42:52 +00:00:   errno: 1054,
+2026-03-24 18:42:52 +00:00:   sql: '\n' +
+2026-03-24 18:42:52 +00:00:     '        SELECT\n' +
+2026-03-24 18:42:52 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:42:52 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:42:52 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:42:52 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:42:52 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:42:52 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:42:52 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:42:52 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:42:52 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:42:52 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:42:52 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:42:52 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:42:52 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:42:52 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:42:52 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:42:52 +00:00:     '      ',
+2026-03-24 18:42:52 +00:00:   sqlState: '42S22',
+2026-03-24 18:42:52 +00:00:   sqlMessage: "Unknown column 'b.bookmarked_at' in 'SELECT'"
+2026-03-24 18:42:52 +00:00: }
+2026-03-24 18:42:52 +00:00: Error loading bookmarks: Error: Unknown column 'b.bookmarked_at' in 'SELECT'
+2026-03-24 18:42:52 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:42:52 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:42:52 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:42:52 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:42:52 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:42:52 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:42:52 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:42:52 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:42:52 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:42:52 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:42:52 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:42:52 +00:00:   errno: 1054,
+2026-03-24 18:42:52 +00:00:   sql: '\n' +
+2026-03-24 18:42:52 +00:00:     '        SELECT\n' +
+2026-03-24 18:42:52 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:42:52 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:42:52 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:42:52 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:42:52 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:42:52 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:42:52 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:42:52 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:42:52 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:42:52 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:42:52 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:42:52 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:42:52 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:42:52 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:42:52 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:42:52 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:42:52 +00:00:     '      ',
+2026-03-24 18:42:52 +00:00:   sqlState: '42S22',
+2026-03-24 18:42:52 +00:00:   sqlMessage: "Unknown column 'b.bookmarked_at' in 'SELECT'"
+2026-03-24 18:42:52 +00:00: }
+2026-03-24 18:42:53 +00:00: Error loading bookmarks: Error: Unknown column 'b.bookmarked_at' in 'SELECT'
+2026-03-24 18:42:53 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:42:53 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:42:53 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:42:53 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:42:53 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:42:53 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:42:53 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:42:53 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:42:53 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:42:53 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:42:53 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:42:53 +00:00:   errno: 1054,
+2026-03-24 18:42:53 +00:00:   sql: '\n' +
+2026-03-24 18:42:53 +00:00:     '        SELECT\n' +
+2026-03-24 18:42:53 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:42:53 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:42:53 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:42:53 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:42:53 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:42:53 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:42:53 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:42:53 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:42:53 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:42:53 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:42:53 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:42:53 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:42:53 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:42:53 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:42:53 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:42:53 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:42:53 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:42:53 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:42:53 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:42:53 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:42:53 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:42:53 +00:00:     '      ',
+2026-03-24 18:42:53 +00:00:   sqlState: '42S22',
+2026-03-24 18:42:53 +00:00:   sqlMessage: "Unknown column 'b.bookmarked_at' in 'SELECT'"
+2026-03-24 18:42:53 +00:00: }
+2026-03-24 18:43:31 +00:00: Error loading bookmarks: Error: Unknown column 'b.bookmarked_at' in 'SELECT'
+2026-03-24 18:43:31 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:43:31 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:43:31 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:43:31 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:43:31 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:43:31 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:43:31 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:43:31 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:43:31 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:43:31 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:43:31 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:43:31 +00:00:   errno: 1054,
+2026-03-24 18:43:31 +00:00:   sql: '\n' +
+2026-03-24 18:43:31 +00:00:     '        SELECT\n' +
+2026-03-24 18:43:31 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:43:31 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:43:31 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:43:31 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:43:31 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:43:31 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:43:31 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:43:31 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:43:31 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:43:31 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:43:31 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:43:31 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:43:31 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:43:31 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:43:31 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:43:31 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:43:31 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:43:31 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:43:31 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:43:31 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:43:31 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:43:31 +00:00:     '      ',
+2026-03-24 18:43:31 +00:00:   sqlState: '42S22',
+2026-03-24 18:43:31 +00:00:   sqlMessage: "Unknown column 'b.bookmarked_at' in 'SELECT'"
+2026-03-24 18:43:31 +00:00: }
+2026-03-24 18:43:32 +00:00: Error loading bookmarks: Error: Unknown column 'b.bookmarked_at' in 'SELECT'
+2026-03-24 18:43:32 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:43:32 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:43:32 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:43:32 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:43:32 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:43:32 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:43:32 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:43:32 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:43:32 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:43:32 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:43:32 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:43:32 +00:00:   errno: 1054,
+2026-03-24 18:43:32 +00:00:   sql: '\n' +
+2026-03-24 18:43:32 +00:00:     '        SELECT\n' +
+2026-03-24 18:43:32 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:43:32 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:43:32 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:43:32 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:43:32 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:43:32 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:43:32 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:43:32 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:43:32 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:43:32 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:43:32 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:43:32 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:43:32 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:43:32 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:43:32 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:43:32 +00:00:     '      ',
+2026-03-24 18:43:32 +00:00:   sqlState: '42S22',
+2026-03-24 18:43:32 +00:00:   sqlMessage: "Unknown column 'b.bookmarked_at' in 'SELECT'"
+2026-03-24 18:43:32 +00:00: }
+2026-03-24 18:43:32 +00:00: Error loading bookmarks: Error: Unknown column 'b.bookmarked_at' in 'SELECT'
+2026-03-24 18:43:32 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:43:32 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:43:32 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:43:32 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:43:32 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:43:32 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:43:32 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:43:32 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:43:32 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:43:32 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:43:32 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:43:32 +00:00:   errno: 1054,
+2026-03-24 18:43:32 +00:00:   sql: '\n' +
+2026-03-24 18:43:32 +00:00:     '        SELECT\n' +
+2026-03-24 18:43:32 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:43:32 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:43:32 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:43:32 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:43:32 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:43:32 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:43:32 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:43:32 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:43:32 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:43:32 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:43:32 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:43:32 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:43:32 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:43:32 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:43:32 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:43:32 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:43:32 +00:00:     '      ',
+2026-03-24 18:43:32 +00:00:   sqlState: '42S22',
+2026-03-24 18:43:32 +00:00:   sqlMessage: "Unknown column 'b.bookmarked_at' in 'SELECT'"
+2026-03-24 18:43:32 +00:00: }
+2026-03-24 18:43:34 +00:00: Error loading bookmarks: Error: Unknown column 'b.bookmarked_at' in 'SELECT'
+2026-03-24 18:43:34 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:43:34 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:43:34 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:43:34 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:43:34 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:43:34 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:43:34 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:43:34 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:43:34 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:43:34 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:43:34 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:43:34 +00:00:   errno: 1054,
+2026-03-24 18:43:34 +00:00:   sql: '\n' +
+2026-03-24 18:43:34 +00:00:     '        SELECT\n' +
+2026-03-24 18:43:34 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:43:34 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:43:34 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:43:34 +00:00:     '          b.bookmarked_at,\n' +
+2026-03-24 18:43:34 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:43:34 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:43:34 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:43:34 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:43:34 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:43:34 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:43:34 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:43:34 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:43:34 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:43:34 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:43:34 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:43:34 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:43:34 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:43:34 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:43:34 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:43:34 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:43:34 +00:00:     '        ORDER BY b.bookmarked_at DESC\n' +
+2026-03-24 18:43:34 +00:00:     '      ',
+2026-03-24 18:43:34 +00:00:   sqlState: '42S22',
+2026-03-24 18:43:34 +00:00:   sqlMessage: "Unknown column 'b.bookmarked_at' in 'SELECT'"
+2026-03-24 18:43:34 +00:00: }
+2026-03-24 18:44:49 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:44:49 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:45:03 +00:00: Error loading bookmarks: Error: Unknown column 'p.views_count' in 'SELECT'
+2026-03-24 18:45:03 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:45:03 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:45:03 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:45:03 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:45:03 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:45:03 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:45:03 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:45:03 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:45:03 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:45:03 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:45:03 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:45:03 +00:00:   errno: 1054,
+2026-03-24 18:45:03 +00:00:   sql: '\n' +
+2026-03-24 18:45:03 +00:00:     '        SELECT\n' +
+2026-03-24 18:45:03 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:45:03 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:45:03 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:45:03 +00:00:     '          b.created_at AS bookmarked_at,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:45:03 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:45:03 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:45:03 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:45:03 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:45:03 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:45:03 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:45:03 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:45:03 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:45:03 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:45:03 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:45:03 +00:00:     '        ORDER BY b.created_at DESC\n' +
+2026-03-24 18:45:03 +00:00:     '      ',
+2026-03-24 18:45:03 +00:00:   sqlState: '42S22',
+2026-03-24 18:45:03 +00:00:   sqlMessage: "Unknown column 'p.views_count' in 'SELECT'"
+2026-03-24 18:45:03 +00:00: }
+2026-03-24 18:45:03 +00:00: Error loading bookmarks: Error: Unknown column 'p.views_count' in 'SELECT'
+2026-03-24 18:45:03 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:45:03 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:45:03 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:45:03 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:45:03 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:45:03 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:45:03 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:45:03 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:45:03 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:45:03 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:45:03 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:45:03 +00:00:   errno: 1054,
+2026-03-24 18:45:03 +00:00:   sql: '\n' +
+2026-03-24 18:45:03 +00:00:     '        SELECT\n' +
+2026-03-24 18:45:03 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:45:03 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:45:03 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:45:03 +00:00:     '          b.created_at AS bookmarked_at,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:45:03 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:45:03 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:45:03 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:45:03 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:45:03 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:45:03 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:45:03 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:45:03 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:45:03 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:45:03 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:45:03 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:45:03 +00:00:     '        ORDER BY b.created_at DESC\n' +
+2026-03-24 18:45:03 +00:00:     '      ',
+2026-03-24 18:45:03 +00:00:   sqlState: '42S22',
+2026-03-24 18:45:03 +00:00:   sqlMessage: "Unknown column 'p.views_count' in 'SELECT'"
+2026-03-24 18:45:03 +00:00: }
+2026-03-24 18:45:04 +00:00: Error loading bookmarks: Error: Unknown column 'p.views_count' in 'SELECT'
+2026-03-24 18:45:04 +00:00:     at PromisePool.execute (/root/Envo/backup_diplom/client/express/node_modules/mysql2/lib/promise/pool.js:54:22)
+2026-03-24 18:45:04 +00:00:     at /root/Envo/backup_diplom/client/express/index.js:2798:36
+2026-03-24 18:45:04 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:45:04 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:157:13)
+2026-03-24 18:45:04 +00:00:     at Route.dispatch (/root/Envo/backup_diplom/client/express/node_modules/router/lib/route.js:117:3)
+2026-03-24 18:45:04 +00:00:     at handle (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:435:11)
+2026-03-24 18:45:04 +00:00:     at Layer.handleRequest (/root/Envo/backup_diplom/client/express/node_modules/router/lib/layer.js:152:17)
+2026-03-24 18:45:04 +00:00:     at /root/Envo/backup_diplom/client/express/node_modules/router/index.js:295:15
+2026-03-24 18:45:04 +00:00:     at processParams (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:582:12)
+2026-03-24 18:45:04 +00:00:     at next (/root/Envo/backup_diplom/client/express/node_modules/router/index.js:291:5) {
+2026-03-24 18:45:04 +00:00:   code: 'ER_BAD_FIELD_ERROR',
+2026-03-24 18:45:04 +00:00:   errno: 1054,
+2026-03-24 18:45:04 +00:00:   sql: '\n' +
+2026-03-24 18:45:04 +00:00:     '        SELECT\n' +
+2026-03-24 18:45:04 +00:00:     '          b.id AS bookmark_id,\n' +
+2026-03-24 18:45:04 +00:00:     '          b.user_id,\n' +
+2026-03-24 18:45:04 +00:00:     '          b.post_id,\n' +
+2026-03-24 18:45:04 +00:00:     '          b.created_at AS bookmarked_at,\n' +
+2026-03-24 18:45:04 +00:00:     '          p.title AS post_title,\n' +
+2026-03-24 18:45:04 +00:00:     '          p.content AS post_content,\n' +
+2026-03-24 18:45:04 +00:00:     '          p.image_url,\n' +
+2026-03-24 18:45:04 +00:00:     '          p.views_count AS post_views,\n' +
+2026-03-24 18:45:04 +00:00:     '          p.created_at AS post_created_at,\n' +
+2026-03-24 18:45:04 +00:00:     '          p.category_id,\n' +
+2026-03-24 18:45:04 +00:00:     "          COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,\n" +
+2026-03-24 18:45:04 +00:00:     '          u.name AS post_author_name,\n' +
+2026-03-24 18:45:04 +00:00:     '          u.avatar_url AS post_author_avatar,\n' +
+2026-03-24 18:45:04 +00:00:     '          (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,\n' +
+2026-03-24 18:45:04 +00:00:     '          (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments\n' +
+2026-03-24 18:45:04 +00:00:     '        FROM bookmarks b\n' +
+2026-03-24 18:45:04 +00:00:     '        JOIN posts p ON p.post_id = b.post_id\n' +
+2026-03-24 18:45:04 +00:00:     '        JOIN users u ON u.user_id = p.user_id\n' +
+2026-03-24 18:45:04 +00:00:     '        LEFT JOIN categories c ON c.category_id = p.category_id\n' +
+2026-03-24 18:45:04 +00:00:     '        WHERE b.user_id = ?\n' +
+2026-03-24 18:45:04 +00:00:     '        ORDER BY b.created_at DESC\n' +
+2026-03-24 18:45:04 +00:00:     '      ',
+2026-03-24 18:45:04 +00:00:   sqlState: '42S22',
+2026-03-24 18:45:04 +00:00:   sqlMessage: "Unknown column 'p.views_count' in 'SELECT'"
+2026-03-24 18:45:04 +00:00: }
+2026-03-24 18:45:48 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:45:48 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:49:23 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-24 18:49:23 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection

@@ -1,0 +1,40 @@
+.music-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0e0e12;
+}
+
+.music-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.music-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--text-primary, #ffffff);
+}
+
+.music-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.music-placeholder {
+  text-align: center;
+  color: var(--text-muted, #999999);
+}
+
+.music-placeholder h2 {
+  margin: 0 0 10px;
+  font-size: 32px;
+}
+
+.music-placeholder p {
+  margin: 0;
+  font-size: 16px;
+}

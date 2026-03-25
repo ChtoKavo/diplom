@@ -1,0 +1,264 @@
+# 📹 ИНСТРУКЦИЯ ПО ДОБАВЛЕНИЮ ВИДЕОКРУЖКОВ В CHATSCREEN
+
+## Описание
+Видеокружки (Video Notes) — это короткие круглые видео как в Telegram. 
+При зажатии кнопки записи пользователь видит себя в круглом превью и записывает видео.
+
+---
+
+## 📁 СОЗДАННЫЕ ФАЙЛЫ
+
+### 1. `/components/VideoCircleRecorder.jsx`
+Компонент для записи видеокружка:
+- Открывает камеру в круглом превью
+- При зажатии начинает запись
+- При отпускании - останавливает и отправляет видео
+- Максимальная длительность 60 секунд
+- Кнопка смены камеры (фронтальная/основная)
+- Анимация прогресса записи
+
+### 2. `/components/VideoCirclePlayer.jsx`
+Компонент для воспроизведения видеокружка в чате:
+- Круглое видео с автоповтором
+- Кнопка play/pause
+- Кнопка mute/unmute
+- Полноэкранный просмотр
+- Индикатор прогресса воспроизведения
+
+---
+
+## 🔧 ИЗМЕНЕНИЯ В ChatScreen.jsx
+
+### ШАГ 1: Добавить импорты
+
+В начало файла после существующих импортов добавить:
+
+```javascript
+import VideoCircleRecorder from '../components/VideoCircleRecorder';
+import VideoCirclePlayer from '../components/VideoCirclePlayer';
+```
+
+---
+
+### ШАГ 2: Добавить состояния
+
+После существующих useState (например, после `const [voiceRecorderModalVisible, setVoiceRecorderModalVisible] = useState(false);`):
+
+```javascript
+// 📹 ВИДЕОКРУЖОК
+const [videoCircleRecorderVisible, setVideoCircleRecorderVisible] = useState(false);
+const [isVideoCircleMode, setIsVideoCircleMode] = useState(false); // Переключатель ГС/Видеокружок
+```
+
+---
+
+### ШАГ 3: Заменить кнопку голосового сообщения
+
+Найти блок с кнопкой voiceButton:
+
+```javascript
+<TouchableOpacity 
+  style={styles.voiceButton}
+  onPressIn={handleVoiceButtonPressIn}
+  onPressOut={handleVoiceButtonPressOut}
+  activeOpacity={0.7}
+>
+```
+
+Заменить на:
+
+```javascript
+<TouchableOpacity 
+  style={styles.voiceButton}
+  onPress={() => {
+    // Переключение между ГС и Видеокружок при коротком нажатии
+    setIsVideoCircleMode(!isVideoCircleMode);
+  }}
+  onLongPress={() => {
+    // Долгое нажатие - запуск записи
+    if (isVideoCircleMode) {
+      setVideoCircleRecorderVisible(true);
+    } else {
+      // Обычная запись голоса
+      handleVoiceButtonPressIn();
+    }
+  }}
+  onPressOut={() => {
+    if (!isVideoCircleMode && isRecordingVoice) {
+      handleVoiceButtonPressOut();
+    }
+  }}
+  activeOpacity={0.7}
+>
+  {isRecordingVoice ? (
+    <View style={[styles.voiceRecordingIndicator, { backgroundColor: theme.primary + '20' }]}>
+      <Animated.View 
+        style={[
+          styles.recordingPulse,
+          { transform: [{ scale: pulseAnim }] }
+        ]}
+      >
+        <View style={[styles.recordingDot, { backgroundColor: '#EF4444' }]} />
+      </Animated.View>
+      <Text style={[styles.recordingTime, { color: '#EF4444' }]}>
+        {Math.floor(voiceRecordingDuration)}s
+      </Text>
+    </View>
+  ) : (
+    <View style={styles.mediaTypeToggle}>
+      <Ionicons 
+        name={isVideoCircleMode ? "radio-button-on" : "mic"} 
+        size={16} 
+        color={isVideoCircleMode ? "#FF6B6B" : "#667eea"} 
+      />
+      {isVideoCircleMode && (
+        <View style={styles.videoCircleDot} />
+      )}
+    </View>
+  )}
+</TouchableOpacity>
+```
+
+---
+
+### ШАГ 4: Добавить функцию отправки видеокружка
+
+После функции `handleVoiceMessageSend`:
+
+```javascript
+// 📹 ВИДЕОКРУЖОК: Отправка
+const handleVideoCircleSend = async (videoData) => {
+  try {
+    setVideoCircleRecorderVisible(false);
+    
+    // Загружаем видео на сервер
+    const uploadResponse = await mediaAPI.uploadMedia(videoData.uri, 'video');
+    
+    // Отправляем сообщение с типом video_circle
+    await sendMessage({ 
+      type: 'video_circle', 
+      url: uploadResponse.url || uploadResponse.data?.url,
+      duration: videoData.duration
+    });
+    
+  } catch (err) {
+    console.error('Ошибка отправки видеокружка:', err);
+    error('Ошибка', 'Не удалось отправить видеокружок');
+  }
+};
+```
+
+---
+
+### ШАГ 5: Обновить рендер сообщения
+
+В компоненте `SwipeableMessage`, в блоке где рендерится контент сообщения,
+после условия для `item.media_type === 'voice'` добавить:
+
+```javascript
+) : item.media_type === 'video_circle' && item.media_url ? (
+  <VideoCirclePlayer
+    uri={item.media_url}
+    duration={item.duration || 0}
+    isCurrentUser={isSent}
+    theme={theme}
+    onLongPress={handleLongPress}
+  />
+```
+
+---
+
+### ШАГ 6: Добавить модальное окно записи
+
+В конец компонента, перед закрывающим `</GestureHandlerRootView>`, добавить:
+
+```javascript
+{/* 📹 ВИДЕОКРУЖОК РЕКОРДЕР */}
+<VideoCircleRecorder
+  visible={videoCircleRecorderVisible}
+  onClose={() => setVideoCircleRecorderVisible(false)}
+  onVideoRecorded={handleVideoCircleSend}
+  theme={theme}
+/>
+```
+
+---
+
+### ШАГ 7: Добавить стили
+
+В объект `styles` добавить:
+
+```javascript
+// 📹 ВИДЕОКРУЖОК
+mediaTypeToggle: {
+  position: 'relative',
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+videoCircleDot: {
+  position: 'absolute',
+  bottom: -2,
+  width: 6,
+  height: 6,
+  borderRadius: 3,
+  backgroundColor: '#FF6B6B',
+},
+videoCircleContainer: {
+  alignItems: 'center',
+  marginVertical: 8,
+},
+videoCircleBubble: {
+  borderRadius: 999,
+  overflow: 'hidden',
+  borderWidth: 3,
+  borderColor: '#667eea',
+},
+```
+
+---
+
+## 🌐 ИЗМЕНЕНИЯ НА СЕРВЕРЕ
+
+Сервер уже поддерживает `media_type` в сообщениях. Видеокружки будут использовать:
+- `media_type: 'video_circle'`
+- `media_url: 'URL загруженного видео'`
+- `duration: длительность в секундах`
+
+Никаких изменений на сервере не требуется — он универсально обрабатывает любой media_type.
+
+---
+
+## 📱 КАК ЭТО РАБОТАЕТ
+
+1. **Переключение режима**: Короткое нажатие на кнопку микрофона переключает между 🎤 (голосовое) и 📹 (видеокружок)
+
+2. **Запись видеокружка**: 
+   - Нажмите и удерживайте кнопку когда активен режим 📹
+   - Откроется камера в круглом превью
+   - Видео записывается пока вы держите кнопку (макс 60 сек)
+   - При отпускании — видео загружается и отправляется
+
+3. **Просмотр**: 
+   - Видеокружок отображается как круглое видео в чате
+   - Нажатие — play/pause
+   - Кнопка 🔊 — вкл/выкл звук
+   - Кнопка ⛶ — полноэкранный просмотр
+
+---
+
+## 🔗 ЗАВИСИМОСТИ
+
+Убедитесь что установлены:
+```bash
+expo install expo-camera expo-av
+```
+
+---
+
+## ✅ ГОТОВО!
+
+После внесения всех изменений видеокружки будут работать как в Telegram:
+- Круглое превью при записи
+- Круглый плеер в чате
+- Автоповтор воспроизведения
+- Переключение ГС/Видеокружок одним нажатием
