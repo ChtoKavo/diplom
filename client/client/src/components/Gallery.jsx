@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fi';
 import { BsImages, BsHeartFill, BsBookmarkFill } from 'react-icons/bs';
 import { MdPhotoLibrary, MdClose, MdPerson } from 'react-icons/md';
+import SocialSidebarLayout from './SocialSidebarLayout';
 import './Gallery.css';
 
 const API_BASE_URL = 'http://151.247.196.66:5001';
@@ -31,17 +32,30 @@ const Gallery = ({ currentUser, isMobile }) => {
   const [creatingAlbum, setCreatingAlbum] = useState(false);
   const [selectedUploadAlbumId, setSelectedUploadAlbumId] = useState('');
   const fileInputRef = useRef(null);
+  const viewedPhotosRef = useRef(new Set());
 
+  const isGlobalGallery = !userId;
   const targetUserId = userId || currentUser?.user_id;
-  const isOwnProfile = !userId || String(targetUserId) === String(currentUser?.user_id);
+  const isOwnProfile = Boolean(userId) && String(targetUserId) === String(currentUser?.user_id);
 
   useEffect(() => {
+    if (isGlobalGallery) {
+      loadGlobalGallery();
+      return;
+    }
+
     if (targetUserId) {
       loadProfileUser();
       loadGallery();
       loadAlbums();
     }
-  }, [targetUserId, currentUser]);
+  }, [isGlobalGallery, targetUserId, currentUser]);
+
+  useEffect(() => {
+    if (isGlobalGallery) {
+      setActiveTab('photos');
+    }
+  }, [isGlobalGallery]);
 
   useEffect(() => {
     if (albums.length > 0 && !selectedUploadAlbumId) {
@@ -91,10 +105,38 @@ const Gallery = ({ currentUser, isMobile }) => {
       if (!response.ok) throw new Error('Ошибка загрузки галереи');
       const data = await response.json();
       // Добавляем пустой массив comments к каждому фото
-      setImages((data.photos || []).map(p => ({ ...p, comments: [] })));
+      setImages((data.photos || []).map(p => ({
+        ...p,
+        comments: [],
+        is_bookmarked: Boolean(p.is_bookmarked)
+      })));
     } catch (error) {
       console.error('Ошибка загрузки галереи:', error);
       setError('Не удалось загрузить фотографии');
+      setImages([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadGlobalGallery = async () => {
+    try {
+      setLoading(true);
+      setError('');
+      const viewerId = currentUser?.user_id || 0;
+      const response = await fetch(
+        `${API_BASE_URL}/api/gallery/feed?limit=300&viewerId=${viewerId}`
+      );
+      if (!response.ok) throw new Error('Ошибка загрузки общей галереи');
+      const data = await response.json();
+      setImages((data.photos || []).map(p => ({
+        ...p,
+        comments: [],
+        is_bookmarked: Boolean(p.is_bookmarked)
+      })));
+    } catch (error) {
+      console.error('Ошибка загрузки общей галереи:', error);
+      setError('Не удалось загрузить общую галерею');
       setImages([]);
     } finally {
       setLoading(false);
@@ -182,12 +224,52 @@ const Gallery = ({ currentUser, isMobile }) => {
       const res = await fetch(`${API_BASE_URL}/api/gallery/${image.gallery_id}?viewerId=${viewerId}`);
       if (res.ok) {
         const full = await res.json();
-        setSelectedImage({ ...image, ...full });
+        setSelectedImage({ ...image, ...full, is_bookmarked: Boolean(full.is_bookmarked) });
       } else {
         setSelectedImage({ ...image, comments: [] });
       }
     } catch {
       setSelectedImage({ ...image, comments: [] });
+    }
+
+    trackPhotoView(image.gallery_id);
+  };
+
+  const trackPhotoView = async (photoId) => {
+    if (!currentUser?.user_id || !photoId) return;
+    if (viewedPhotosRef.current.has(photoId)) return;
+
+    viewedPhotosRef.current.add(photoId);
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/gallery/${photoId}/view`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: currentUser.user_id })
+      });
+
+      if (!res.ok) {
+        throw new Error('Ошибка фиксации просмотра фото');
+      }
+
+      const payload = await res.json();
+      const nextViews = Number(payload.views_count);
+      if (!Number.isFinite(nextViews)) return;
+
+      setImages(prev => prev.map(img => (
+        img.gallery_id === photoId
+          ? { ...img, views_count: nextViews }
+          : img
+      )));
+
+      setSelectedImage(prev => (
+        prev?.gallery_id === photoId
+          ? { ...prev, views_count: nextViews }
+          : prev
+      ));
+    } catch (error) {
+      console.error('Ошибка обновления просмотров фото:', error);
+      viewedPhotosRef.current.delete(photoId);
     }
   };
 
@@ -238,11 +320,53 @@ const Gallery = ({ currentUser, isMobile }) => {
   };
 
   const handleBookmark = async (imageId, currentBookmarked) => {
-    // Локальное состояние (закладки только на UI, т.к. таблицы нет)
+    if (!currentUser?.user_id) return;
+
     const update = (img) => img.gallery_id === imageId
       ? { ...img, is_bookmarked: !currentBookmarked } : img;
+
     setImages(prev => prev.map(update));
-    if (selectedImage?.gallery_id === imageId) setSelectedImage(prev => update(prev));
+    if (selectedImage?.gallery_id === imageId) {
+      setSelectedImage(prev => update(prev));
+    }
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/bookmarks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id: currentUser.user_id,
+          gallery_id: imageId
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error('Ошибка обновления закладки');
+      }
+
+      const payload = await res.json();
+      const nextBookmarked = Boolean(payload.is_bookmarked);
+
+      setImages(prev => prev.map(img => (
+        img.gallery_id === imageId
+          ? { ...img, is_bookmarked: nextBookmarked }
+          : img
+      )));
+
+      if (selectedImage?.gallery_id === imageId) {
+        setSelectedImage(prev => ({ ...prev, is_bookmarked: nextBookmarked }));
+      }
+    } catch (bookmarkError) {
+      setImages(prev => prev.map(img => (
+        img.gallery_id === imageId
+          ? { ...img, is_bookmarked: currentBookmarked }
+          : img
+      )));
+
+      if (selectedImage?.gallery_id === imageId) {
+        setSelectedImage(prev => ({ ...prev, is_bookmarked: currentBookmarked }));
+      }
+    }
   };
 
   const handleShare = async (image) => {
@@ -288,8 +412,12 @@ const Gallery = ({ currentUser, isMobile }) => {
       });
       if (!res.ok) throw new Error('Ошибка загрузки');
       // Перезагружаем галерею чтобы получить корректные данные с сервера
-      await loadGallery();
-      await loadAlbums();
+      if (isGlobalGallery) {
+        await loadGlobalGallery();
+      } else {
+        await loadGallery();
+        await loadAlbums();
+      }
     } catch (error) {
       console.error('Ошибка загрузки:', error);
       setError('Не удалось загрузить фотографию');
@@ -360,73 +488,156 @@ const Gallery = ({ currentUser, isMobile }) => {
     }
   };
 
-  if (!profileUser) {
+  const groupedImagesByAuthor = images.reduce((acc, image) => {
+    const key = String(image.user_id || 'unknown');
+    if (!acc[key]) {
+      acc[key] = {
+        user_id: image.user_id,
+        user_name: image.user_name || 'Пользователь',
+        user_avatar: image.user_avatar || '',
+        photos: []
+      };
+    }
+    acc[key].photos.push(image);
+    return acc;
+  }, {});
+
+  const authorGroups = Object.values(groupedImagesByAuthor);
+
+  const renderGalleryItem = (image, index) => {
+    const imgSrc = (image.thumbnail_url || image.image_url || '').startsWith('http')
+      ? (image.thumbnail_url || image.image_url)
+      : `${API_BASE_URL}${image.thumbnail_url || image.image_url}`;
+
+    const canDeleteImage = isOwnProfile && String(image.user_id) === String(currentUser?.user_id);
+
     return (
-      <div className="vk-gallery-loading">
-        <div className="vk-loading-spinner"></div>
-        <p>Загружаем профиль...</p>
+      <div
+        key={image.gallery_id}
+        className="vk-gallery-item"
+        style={{ animationDelay: `${index * 0.05}s` }}
+      >
+        <div className="vk-image-wrapper" onClick={() => handleImageClick(image)}>
+          <img
+            src={imgSrc}
+            alt={image.description || 'Фото'}
+            className="vk-gallery-image"
+            loading="lazy"
+            onError={(e) => { e.target.style.display = 'none'; }}
+          />
+          <div className="vk-image-overlay">
+            <div className="vk-overlay-stats">
+              <div className="vk-stat">
+                <FiHeart className="vk-stat-icon" />
+                <span className="vk-stat-count">{image.likes_count || 0}</span>
+              </div>
+              <div className="vk-stat">
+                <FiMessageCircle className="vk-stat-icon" />
+                <span className="vk-stat-count">{image.comments_count || 0}</span>
+              </div>
+              <div className="vk-stat">
+                <FiEye className="vk-stat-icon" />
+                <span className="vk-stat-count">{image.views_count || 0}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        {canDeleteImage && (
+          <button
+            type="button"
+            className="vk-gallery-delete-btn"
+            title="Удалить фото"
+            onClick={(e) => { e.stopPropagation(); handleDeletePhoto(image.gallery_id); }}
+          >
+            <FiTrash2 />
+          </button>
+        )}
       </div>
+    );
+  };
+
+  if (!isGlobalGallery && !profileUser) {
+    return (
+      <SocialSidebarLayout currentUser={currentUser} activeItem="gallery">
+        <div className="vk-gallery-loading">
+          <div className="vk-loading-spinner"></div>
+          <p>Загружаем профиль...</p>
+        </div>
+      </SocialSidebarLayout>
     );
   }
 
   return (
+    <SocialSidebarLayout currentUser={currentUser} activeItem="gallery">
     <div className="vk-gallery-container">
-      {/* Profile Header */}
-      <div className="vk-profile-header">
-        <div className="vk-profile-avatar">
-          {profileUser.avatar_url ? (
-            <img 
-              src={profileUser.avatar_url} 
-              alt={profileUser.name}
-              className="vk-avatar-image"
-            />
-          ) : (
-            <div className="vk-avatar-fallback large">
-              {profileUser.name?.charAt(0).toUpperCase()}
-            </div>
-          )}
+      {isGlobalGallery ? (
+        <div className="vk-gallery-global-header">
+          <h1 className="vk-gallery-global-title">Фотографии всех пользователей</h1>
+          <p className="vk-gallery-global-subtitle">
+            Общая лента фото, сгруппированная по авторам
+          </p>
+          <div className="vk-gallery-global-meta">
+            <span>Авторов: {authorGroups.length}</span>
+            <span>Фото: {images.length}</span>
+          </div>
         </div>
-        
-        <div className="vk-profile-info">
-          <div className="vk-profile-main">
-            <h1 className="vk-profile-name">{profileUser.name}</h1>
-            {isOwnProfile && (
-              <button 
-                className="vk-edit-profile-btn"
-                onClick={() => navigate('/profile/edit')}
-              >
-                Редактировать профиль
-              </button>
+      ) : (
+        <div className="vk-profile-header">
+          <div className="vk-profile-avatar">
+            {profileUser.avatar_url ? (
+              <img
+                src={profileUser.avatar_url}
+                alt={profileUser.name}
+                className="vk-avatar-image"
+              />
+            ) : (
+              <div className="vk-avatar-fallback large">
+                {profileUser.name?.charAt(0).toUpperCase()}
+              </div>
             )}
           </div>
-          
-          {profileUser.bio && (
-            <p className="vk-profile-bio">{profileUser.bio}</p>
-          )}
-          
-          <div className="vk-profile-stats">
-            <div className="vk-profile-stat">
-              <span className="vk-stat-number">{images.length}</span>
-              <span className="vk-stat-label">Фотографий</span>
+
+          <div className="vk-profile-info">
+            <div className="vk-profile-main">
+              <h1 className="vk-profile-name">{profileUser.name}</h1>
+              {isOwnProfile && (
+                <button
+                  className="vk-edit-profile-btn"
+                  onClick={() => navigate('/profile/edit')}
+                >
+                  Редактировать профиль
+                </button>
+              )}
             </div>
-            <div className="vk-profile-stat">
-              <span className="vk-stat-number">{profileUser.posts_count}</span>
-              <span className="vk-stat-label">Публикаций</span>
-            </div>
-            <div className="vk-profile-stat">
-              <span className="vk-stat-number">{profileUser.friends_count}</span>
-              <span className="vk-stat-label">Друзей</span>
-            </div>
-            <div className="vk-profile-stat">
-              <span className="vk-stat-number">{profileUser.followers_count}</span>
-              <span className="vk-stat-label">Подписчиков</span>
+
+            {profileUser.bio && (
+              <p className="vk-profile-bio">{profileUser.bio}</p>
+            )}
+
+            <div className="vk-profile-stats">
+              <div className="vk-profile-stat">
+                <span className="vk-stat-number">{images.length}</span>
+                <span className="vk-stat-label">Фотографий</span>
+              </div>
+              <div className="vk-profile-stat">
+                <span className="vk-stat-number">{profileUser.posts_count}</span>
+                <span className="vk-stat-label">Публикаций</span>
+              </div>
+              <div className="vk-profile-stat">
+                <span className="vk-stat-number">{profileUser.friends_count}</span>
+                <span className="vk-stat-label">Друзей</span>
+              </div>
+              <div className="vk-profile-stat">
+                <span className="vk-stat-number">{profileUser.followers_count}</span>
+                <span className="vk-stat-label">Подписчиков</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Gallery Tabs */}
-      <div className="vk-gallery-tabs">
+      {!isGlobalGallery && <div className="vk-gallery-tabs">
         <button 
           type="button"
           className={`vk-tab ${activeTab === 'photos' ? 'active' : ''}`}
@@ -454,7 +665,7 @@ const Gallery = ({ currentUser, isMobile }) => {
           <span>Альбомы</span>
           <span className="vk-tab-count">{albums.length}</span>
         </button>
-      </div>
+      </div>}
 
       {/* Content */}
       <div className="vk-gallery-content">
@@ -507,7 +718,7 @@ const Gallery = ({ currentUser, isMobile }) => {
                 <button 
                   type="button"
                   className="vk-retry-btn"
-                  onClick={loadGallery}
+                  onClick={isGlobalGallery ? loadGlobalGallery : loadGallery}
                 >
                   Попробовать снова
                 </button>
@@ -519,7 +730,9 @@ const Gallery = ({ currentUser, isMobile }) => {
                 </div>
                 <h3>Фотографий пока нет</h3>
                 <p>
-                  {isOwnProfile 
+                  {isGlobalGallery
+                    ? 'Пока никто не загрузил фотографии'
+                    : isOwnProfile
                     ? 'Начните добавлять свои фотографии в коллекцию' 
                     : `${profileUser.name} еще не добавил фотографии`}
                 </p>
@@ -535,52 +748,40 @@ const Gallery = ({ currentUser, isMobile }) => {
                 )}
               </div>
             ) : (
-              <div className="vk-gallery-grid">
-                {images.map((image, index) => {
-                  const imgSrc = (image.thumbnail_url || image.image_url || '').startsWith('http')
-                    ? (image.thumbnail_url || image.image_url)
-                    : `${API_BASE_URL}${image.thumbnail_url || image.image_url}`;
-                  return (
-                  <div 
-                    key={image.gallery_id} 
-                    className="vk-gallery-item"
-                    style={{ animationDelay: `${index * 0.05}s` }}
-                  >
-                    <div className="vk-image-wrapper" onClick={() => handleImageClick(image)}>
-                      <img
-                        src={imgSrc}
-                        alt={image.description || 'Фото'}
-                        className="vk-gallery-image"
-                        loading="lazy"
-                        onError={(e) => { e.target.style.display = 'none'; }}
-                      />
-                      <div className="vk-image-overlay">
-                        <div className="vk-overlay-stats">
-                          <div className="vk-stat">
-                            <FiHeart className="vk-stat-icon" />
-                            <span className="vk-stat-count">{image.likes_count || 0}</span>
-                          </div>
-                          <div className="vk-stat">
-                            <FiMessageCircle className="vk-stat-icon" />
-                            <span className="vk-stat-count">{image.comments_count || 0}</span>
-                          </div>
+              isGlobalGallery ? (
+                <div className="vk-gallery-by-authors">
+                  {authorGroups.map((group) => (
+                    <section className="vk-gallery-author-section" key={group.user_id}>
+                      <div className="vk-gallery-author-section-header">
+                        <div className="vk-gallery-author-section-avatar">
+                          {group.user_avatar ? (
+                            <img
+                              src={group.user_avatar.startsWith('http') ? group.user_avatar : `${API_BASE_URL}${group.user_avatar}`}
+                              alt={group.user_name}
+                            />
+                          ) : (
+                            <div className="vk-avatar-fallback small">
+                              {group.user_name?.charAt(0)?.toUpperCase() || 'U'}
+                            </div>
+                          )}
+                        </div>
+                        <div className="vk-gallery-author-section-info">
+                          <h3>{group.user_name}</h3>
+                          <p>{group.photos.length} фото</p>
                         </div>
                       </div>
-                    </div>
-                    {isOwnProfile && (
-                      <button
-                        type="button"
-                        className="vk-gallery-delete-btn"
-                        title="Удалить фото"
-                        onClick={(e) => { e.stopPropagation(); handleDeletePhoto(image.gallery_id); }}
-                      >
-                        <FiTrash2 />
-                      </button>
-                    )}
-                  </div>
-                  );
-                })}
-              </div>
+
+                      <div className="vk-gallery-grid">
+                        {group.photos.map((image, idx) => renderGalleryItem(image, idx))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <div className="vk-gallery-grid">
+                  {images.map((image, index) => renderGalleryItem(image, index))}
+                </div>
+              )
             )}
           </>
         )}
@@ -733,6 +934,7 @@ const Gallery = ({ currentUser, isMobile }) => {
         />
       )}
     </div>
+    </SocialSidebarLayout>
   );
 };
 
@@ -863,11 +1065,11 @@ const ImageModal = ({
               
               <div className="vk-stat-item">
                 <div className="vk-stat-icon">
-                  <FiShare2 />
+                  <FiEye />
                 </div>
                 <div className="vk-stat-content">
-                  <span className="vk-stat-number">{(image.shares_count || 0).toLocaleString()}</span>
-                  <span className="vk-stat-label">Репостов</span>
+                  <span className="vk-stat-number">{(image.views_count || 0).toLocaleString()}</span>
+                  <span className="vk-stat-label">Просмотров</span>
                 </div>
               </div>
             </div>

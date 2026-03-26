@@ -35,6 +35,7 @@ const Messenger = ({ currentUser }) => {
   const messageInputRef = useRef(null);
   const fileInputRef = useRef(null);
   const messagesContainerRef = useRef(null);
+  const initialScrollDoneRef = useRef(false);
 
   const API_BASE_URL = 'http://151.247.196.66:5001';
   const { friendsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
@@ -42,6 +43,17 @@ const Messenger = ({ currentUser }) => {
   const handleProfileClick = () => {
     navigate(`/profile/${currentUser?.user_id}`);
   };
+
+  const scrollToBottom = useCallback((behavior = 'auto') => {
+    const container = messagesContainerRef.current;
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior });
+    }
+
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ block: 'end', behavior });
+    }
+  }, []);
 
   const loadParticipantAvatars = useCallback(async (chat) => {
     if (!chat || !chat.participant_ids) return;
@@ -85,6 +97,21 @@ const Messenger = ({ currentUser }) => {
       loadMessages();
     }
   }, [chatId, currentUser]);
+
+  useEffect(() => {
+    initialScrollDoneRef.current = false;
+  }, [chatId]);
+
+  useEffect(() => {
+    if (loading || initialScrollDoneRef.current || messages.length === 0) return;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scrollToBottom('auto');
+        initialScrollDoneRef.current = true;
+      });
+    });
+  }, [loading, messages.length, chatId, scrollToBottom]);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -201,6 +228,14 @@ const Messenger = ({ currentUser }) => {
       }));
       
       setMessages(messagesWithOwnFlag);
+
+      if (messagesWithOwnFlag.length > 0) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            scrollToBottom('auto');
+          });
+        });
+      }
     } catch (error) {
       console.error('Ошибка загрузки сообщений:', error);
       setError('Ошибка загрузки сообщений');
@@ -347,7 +382,7 @@ const Messenger = ({ currentUser }) => {
 
   if (!currentUser) {
     return (
-      <div className="friends-page">
+      <div className="friends-page messenger-page">
         <div className="error-state">
           <h2>Ошибка</h2>
           <p>Войдите в систему для использования мессенджера</p>
@@ -358,7 +393,7 @@ const Messenger = ({ currentUser }) => {
 
   if (!activeChat) {
     return (
-      <div className="friends-page">
+      <div className="friends-page messenger-page">
         <div className="loading-state">
           <div className="loading-spinner"></div>
           <p>Загрузка чата...</p>
@@ -372,7 +407,7 @@ const Messenger = ({ currentUser }) => {
   const otherParticipantName = getOtherParticipants(activeChat);
 
   return (
-    <div className="friends-page">
+    <div className="friends-page messenger-page">
       {/* Боковая панель */}
       <div className="friends-sidebar">
         {currentUser && (

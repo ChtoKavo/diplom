@@ -13,6 +13,7 @@ import Search from './components/Search';
 import Gallery from './components/Gallery';
 import Music from './components/Music';
 import Videos from './components/Videos';
+import { VideoUpload } from './components/VideoUpload';
 import Bookmarks from './components/Bookmarks';
 import ProfileEdit from './components/ProfileEdit';
 import './App.css';
@@ -406,6 +407,7 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
           <Route path="/gallery" element={<Gallery currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/music" element={<Music currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/videos" element={<Videos currentUser={currentUser} isMobile={isMobile} />} />
+          <Route path="/videos/upload" element={<VideoUpload currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/bookmarks" element={<Bookmarks currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/profile/edit" element={<ProfileEdit currentUser={currentUser} />} />
           <Route 

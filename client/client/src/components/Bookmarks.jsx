@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiBookmark, FiClock, FiFolder, FiTrash2 } from 'react-icons/fi';
 import { BsBookmarkHeartFill, BsBookmarkX } from 'react-icons/bs';
+import SocialSidebarLayout from './SocialSidebarLayout';
 import './Bookmarks.css';
 
 const API_BASE_URL = 'http://151.247.196.66:5001';
@@ -34,7 +35,23 @@ const Bookmarks = ({ currentUser }) => {
       }
 
       const data = await response.json();
-      setBookmarks(Array.isArray(data) ? data : []);
+      const normalized = (Array.isArray(data) ? data : []).map((item) => {
+        const bookmarkType = item.bookmark_type || 'post';
+        const isVideo = bookmarkType === 'video';
+        const isPhoto = bookmarkType === 'photo';
+
+        return {
+          ...item,
+          bookmark_type: bookmarkType,
+          post_category: item.post_category || (isPhoto ? 'Фотографии' : isVideo ? 'Видео' : 'Без категории'),
+          post_title: item.post_title || (isPhoto ? 'Фотография' : isVideo ? 'Видео' : 'Пост'),
+          post_content: item.post_content || '',
+          entity_id: item.entity_id || item.post_id,
+          owner_user_id: item.owner_user_id || null
+        };
+      });
+
+      setBookmarks(normalized);
     } catch (loadError) {
       console.error('Ошибка загрузки закладок:', loadError);
       setError(loadError.message || 'Не удалось загрузить закладки');
@@ -93,8 +110,18 @@ const Bookmarks = ({ currentUser }) => {
     }
   };
 
-  const openPost = (postId) => {
-    navigate('/feed', { state: { focusPostId: postId } });
+  const openBookmark = (bookmark) => {
+    if (bookmark.bookmark_type === 'photo') {
+      navigate(`/gallery/${bookmark.owner_user_id || currentUser.user_id}`);
+      return;
+    }
+
+    if (bookmark.bookmark_type === 'video') {
+      navigate('/videos');
+      return;
+    }
+
+    navigate('/feed', { state: { focusPostId: bookmark.entity_id || bookmark.post_id } });
   };
 
   const formatDate = (dateString) => {
@@ -128,6 +155,7 @@ const Bookmarks = ({ currentUser }) => {
     : bookmarks.filter((bookmark) => (bookmark.post_category || 'Без категории') === selectedCategory);
 
   return (
+    <SocialSidebarLayout currentUser={currentUser} activeItem="bookmarks">
     <div className="vk-bookmarks-container">
       <div className="vk-bookmarks-header">
         <div className="vk-header-main">
@@ -135,7 +163,7 @@ const Bookmarks = ({ currentUser }) => {
             <BsBookmarkHeartFill className="vk-header-icon" />
             <div className="vk-title-content">
               <h1>Закладки</h1>
-              <p className="vk-header-subtitle">Сохранённые посты и материалы</p>
+              <p className="vk-header-subtitle">Посты, видео и фотографии</p>
             </div>
           </div>
 
@@ -192,7 +220,7 @@ const Bookmarks = ({ currentUser }) => {
               <FiBookmark />
             </div>
             <h3>Закладок пока нет</h3>
-            <p>Сохраняйте интересные посты, нажимая на значок закладки в ленте</p>
+            <p>Сохраняйте посты, видео и фото, нажимая на значок закладки</p>
             <button className="vk-explore-btn" onClick={() => navigate('/feed')}>
               Перейти к новостям
             </button>
@@ -205,7 +233,7 @@ const Bookmarks = ({ currentUser }) => {
                   key={bookmark.bookmark_id}
                   bookmark={bookmark}
                   onRemove={removeBookmark}
-                  onOpen={openPost}
+                  onOpen={openBookmark}
                   formatDate={formatDate}
                 />
               ))}
@@ -231,6 +259,7 @@ const Bookmarks = ({ currentUser }) => {
         )}
       </div>
     </div>
+    </SocialSidebarLayout>
   );
 };
 
@@ -257,9 +286,14 @@ const BookmarkCard = ({ bookmark, onRemove, onOpen, formatDate }) => {
 
   const content = bookmark.post_content || '';
   const renderedContent = !isExpanded && content.length > 150 ? `${content.substring(0, 150)}...` : content;
+  const openButtonText = bookmark.bookmark_type === 'photo'
+    ? 'Открыть фото'
+    : bookmark.bookmark_type === 'video'
+      ? 'Открыть видео'
+      : 'Открыть пост';
 
   return (
-    <div className="vk-bookmark-card" onClick={() => onOpen(bookmark.post_id)}>
+    <div className="vk-bookmark-card" onClick={() => onOpen(bookmark)}>
       <div className="vk-bookmark-header">
         <div className="vk-bookmark-category">
           <FiFolder className="vk-category-icon" />
@@ -329,10 +363,10 @@ const BookmarkCard = ({ bookmark, onRemove, onOpen, formatDate }) => {
           className="vk-open-post-btn"
           onClick={(event) => {
             event.stopPropagation();
-            onOpen(bookmark.post_id);
+            onOpen(bookmark);
           }}
         >
-          Открыть пост
+          {openButtonText}
         </button>
       </div>
     </div>

@@ -20,6 +20,7 @@ const ChatSelector = ({ currentUser }) => {
   const [userStatuses, setUserStatuses] = useState({});
   const [socket, setSocket] = useState(null);
   const [sidebarAvatar, setSidebarAvatar] = useState(currentUser?.avatar_url);
+  const [creatingChatId, setCreatingChatId] = useState(null);
   
   const navigate = useNavigate();
   const API_BASE_URL = 'http://151.247.196.66:5001';
@@ -192,7 +193,12 @@ const ChatSelector = ({ currentUser }) => {
   };
 
   const createChat = async (participantId) => {
+    if (creatingChatId === participantId) {
+      return;
+    }
+
     try {
+      setCreatingChatId(participantId);
       setError('');
       const checkResponse = await fetch(
         `${API_BASE_URL}/chats/check/${currentUser.user_id}/${participantId}`
@@ -239,6 +245,8 @@ const ChatSelector = ({ currentUser }) => {
     } catch (error) {
       console.error('Ошибка создания чата:', error);
       setError(`Ошибка создания чата: ${error.message}`);
+    } finally {
+      setCreatingChatId(null);
     }
   };
 
@@ -342,7 +350,7 @@ const ChatSelector = ({ currentUser }) => {
 
   if (!currentUser) {
     return (
-      <div className="friends-page">
+      <div className="friends-page chat-selector-page">
         <div className="error-state">
           <h2>Ошибка</h2>
           <p>Войдите в систему для использования мессенджера</p>
@@ -352,7 +360,7 @@ const ChatSelector = ({ currentUser }) => {
   }
 
   return (
-    <div className="friends-page">
+    <div className="friends-page chat-selector-page">
       {/* Боковая панель */}
       <div className="friends-sidebar">
         {currentUser && (

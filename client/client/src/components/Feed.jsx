@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import './Feed.css';
 import './Friends.css';
 import { 
-  FiHeart, FiMessageCircle, FiShare2, FiMoreVertical,
+  FiHeart, FiMessageCircle, FiShare2, FiMoreVertical, FiMoreHorizontal,
   FiImage, FiVideo, FiMusic, FiMapPin, FiSmile,
   FiSend, FiSearch, FiBell, FiHome, FiUsers,
   FiBookmark, FiEye, FiRepeat, FiCalendar
@@ -574,7 +574,7 @@ const Feed = ({ currentUser, socket }) => {
   };
 
   return (
-    <div className="friends-page">
+    <div className="friends-page feed-page">
       {/* Sidebar */}
       <div className="friends-sidebar">
         {currentUser && (
@@ -979,6 +979,51 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
   const [likesCount, setLikesCount] = useState(post.likes_count || 0);
   const [showOptions, setShowOptions] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(post.is_bookmarked || false);
+  const [viewsCount, setViewsCount] = useState(Number(post.views_count) || 0);
+  const postRef = useRef(null);
+  const hasTrackedViewRef = useRef(false);
+
+  useEffect(() => {
+    setViewsCount(Number(post.views_count) || 0);
+    hasTrackedViewRef.current = false;
+  }, [post.post_id, post.views_count]);
+
+  useEffect(() => {
+    if (!currentUser?.user_id || !post?.post_id || !postRef.current) return;
+
+    const trackPostView = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/posts/${post.post_id}/view`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: currentUser.user_id })
+        });
+
+        if (!res.ok) return;
+        const data = await res.json();
+        const nextViews = Number(data.views_count);
+        if (Number.isFinite(nextViews)) {
+          setViewsCount(nextViews);
+        }
+      } catch (error) {
+        console.error('Ошибка фиксации просмотра поста:', error);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry?.isIntersecting || hasTrackedViewRef.current) return;
+
+        hasTrackedViewRef.current = true;
+        trackPostView();
+      },
+      { threshold: 0.6 }
+    );
+
+    observer.observe(postRef.current);
+    return () => observer.disconnect();
+  }, [API_BASE_URL, currentUser?.user_id, post?.post_id]);
 
   useEffect(() => {
     const loadAuthorAvatar = async () => {
@@ -1139,7 +1184,7 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
         </div>
       )}
 
-      <div className="vk-post">
+      <div className="vk-post" ref={postRef}>
         {/* Post Header */}
         <div className="vk-post-header">
           <div className="vk-post-author">
@@ -1174,7 +1219,7 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
               className="vk-options-btn"
               onClick={() => setShowOptions(!showOptions)}
             >
-              <AiOutlineMore />
+              <FiMoreHorizontal />
             </button>
             
             {showOptions && (
@@ -1196,7 +1241,7 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
         {/* Post Stats */}
         <div className="vk-post-stats">
           <div className="vk-stat">
-            <AiOutlineHeart className="vk-stat-icon" />
+            <AiFillHeart className="vk-stat-icon" />
             <span className="vk-stat-count">{likesCount}</span>
           </div>
           <div className="vk-stat">
@@ -1205,7 +1250,7 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
           </div>
           <div className="vk-stat">
             <AiOutlineEye className="vk-stat-icon" />
-            <span className="vk-stat-count">{post.views_count || 0}</span>
+            <span className="vk-stat-count">{viewsCount}</span>
           </div>
           <div className="vk-stat">
             <FiRepeat className="vk-stat-icon" />

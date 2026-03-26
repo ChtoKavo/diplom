@@ -1,0 +1,161 @@
+.video-upload-page {
+  min-height: calc(100vh - 120px);
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.video-upload-card {
+  width: 100%;
+  max-width: 760px;
+  background: var(--vk-white, #fff);
+  border: 1px solid var(--vk-border, #e7e8ec);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+}
+
+.video-upload-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--vk-text-secondary, #656565);
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.video-upload-title {
+  margin: 0;
+  font-size: 28px;
+  color: var(--vk-text-primary, #111);
+}
+
+.video-upload-subtitle {
+  margin: 8px 0 20px;
+  color: var(--vk-text-secondary, #656565);
+}
+
+.video-upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.video-upload-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--vk-text-primary, #111);
+  font-weight: 600;
+}
+
+.video-upload-input,
+.video-upload-textarea,
+.video-upload-select {
+  width: 100%;
+  border: 1px solid var(--vk-border, #e7e8ec);
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+  background: var(--vk-gray-bg, #f0f2f5);
+  color: var(--vk-text-primary, #111);
+}
+
+.video-upload-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.video-upload-file {
+  border: 2px dashed var(--vk-border, #e7e8ec);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.video-upload-file input {
+  display: none;
+}
+
+.video-upload-file-inner {
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff8c00;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.video-upload-file-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--vk-text-secondary, #656565);
+}
+
+.video-upload-file-size {
+  margin-left: auto;
+}
+
+.video-upload-error,
+.video-upload-success {
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.video-upload-error {
+  background: rgba(255, 71, 87, 0.1);
+  color: #e53935;
+}
+
+.video-upload-success {
+  background: rgba(46, 204, 113, 0.1);
+  color: #1b8f4d;
+}
+
+.video-upload-submit {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #ffa705, #ff8c00);
+}
+
+.video-upload-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .video-upload-page {
+    padding: 12px;
+  }
+
+  .video-upload-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .video-upload-title {
+    font-size: 24px;
+  }
+}

@@ -5,6 +5,23 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  overflow-x: clip;
+}
+
 :root {
   --primary-dark: #1E1E1ECC;
   --primary-darker: #1A1A1ACC;
@@ -138,8 +155,10 @@ p {
   display: flex;
   flex-direction: column;
   position: relative;
-  padding-bottom: 80px;
+  padding-top: 76px;
+  padding-bottom: 0;
   background: var(--bg-primary);
+  overflow-anchor: none;
 }
 
 /* Улучшенная шапка - с оранжевым акцентом */
@@ -649,7 +668,7 @@ p {
 /* === RESPONSIVE LAYOUT REWRITE === */
 @media (min-width: 1101px) {
   .app-container {
-    padding-bottom: 80px;
+    padding-bottom: 0;
   }
   .sidebar-overlay {
     display: none;
@@ -665,7 +684,7 @@ p {
 /* Tablet (769-1100px): off-canvas sidebar, tighter paddings */
 @media (max-width: 1100px) {
   .app-container {
-    padding-bottom: 70px;
+    padding-bottom: 24px;
   }
   .vk-main-content,
   .main-content {
@@ -830,6 +849,7 @@ p {
   padding: 12px;
   animation: contentAppear 0.6s ease-out;
   background: var(--bg-primary);
+  overflow-anchor: none;
 }
 
 .main-content.mobile {
@@ -1192,8 +1212,10 @@ p {
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 2px solid var(--accent-orange);
   box-shadow: var(--shadow-soft);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   padding: 10px 20px;
 }

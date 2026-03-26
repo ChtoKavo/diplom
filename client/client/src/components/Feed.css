@@ -54,6 +54,21 @@ body {
   background-color: var(--vk-gray-bg);
 }
 
+/* ===== FEED PAGE LAYOUT OVERRIDES ===== */
+.feed-page .friends-sidebar {
+  position: relative;
+  top: 0;
+  left: auto;
+  bottom: auto;
+  min-height: 100vh;
+}
+
+.feed-page .vk-main-content {
+  margin-left: 0;
+  overflow-y: visible;
+  height: auto;
+}
+
 /* ===== SIDEBAR ===== */
 .vk-sidebar {
   width: 320px;
@@ -587,6 +602,12 @@ body {
   color: var(--vk-text-primary);
 }
 
+.vk-options-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+
 .vk-options-dropdown {
   position: absolute;
   top: 100%;
@@ -750,19 +771,18 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
+  background: none !important;
 }
 
 .vk-stat-icon {
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 22px;
+  color: var(--vk-text-secondary) !important;
+  background: none !important;
 }
 
 .vk-stat-count {
   font-weight: 500;
-}
-
-.vk-stat:first-child .vk-stat-icon {
-  color: var(--vk-like-red);
 }
 
 /* Post Actions */

@@ -1952,3 +1952,46 @@
 2026-03-24 18:45:48 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
 2026-03-24 18:49:23 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
 2026-03-24 18:49:23 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 15:12:25 +00:00: Global error handler: MulterError: File too large
+2026-03-26 15:12:25 +00:00:     at abortWithCode (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:85:22)
+2026-03-26 15:12:25 +00:00:     at FileStream.<anonymous> (/root/Envo/backup_diplom/client/express/node_modules/multer/lib/make-middleware.js:155:11)
+2026-03-26 15:12:25 +00:00:     at FileStream.emit (node:events:519:28)
+2026-03-26 15:12:25 +00:00:     at SBMH.ssCb [as _cb] (/root/Envo/backup_diplom/client/express/node_modules/busboy/lib/types/multipart.js:479:32)
+2026-03-26 15:12:25 +00:00:     at feed (/root/Envo/backup_diplom/client/express/node_modules/streamsearch/lib/sbmh.js:248:10)
+2026-03-26 15:12:25 +00:00:     at SBMH.push (/root/Envo/backup_diplom/client/express/node_modules/streamsearch/lib/sbmh.js:104:16)
+2026-03-26 15:12:25 +00:00:     at Multipart._write (/root/Envo/backup_diplom/client/express/node_modules/busboy/lib/types/multipart.js:567:19)
+2026-03-26 15:12:25 +00:00:     at writeOrBuffer (node:internal/streams/writable:572:12)
+2026-03-26 15:12:25 +00:00:     at _write (node:internal/streams/writable:501:10)
+2026-03-26 15:12:25 +00:00:     at Writable.write (node:internal/streams/writable:510:10) {
+2026-03-26 15:12:25 +00:00:   code: 'LIMIT_FILE_SIZE',
+2026-03-26 15:12:25 +00:00:   field: 'media',
+2026-03-26 15:12:25 +00:00:   storageErrors: []
+2026-03-26 15:12:25 +00:00: }
+2026-03-26 15:17:45 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 15:17:45 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 15:25:54 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 15:25:54 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 15:46:29 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 15:46:29 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:08:50 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:08:50 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:46:43 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:46:43 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:56:39 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:56:39 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:56:51 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:56:51 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:57:00 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:57:00 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:57:11 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:57:11 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:57:35 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 16:57:35 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 17:00:20 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 17:00:20 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 17:12:54 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 17:12:54 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 17:13:10 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 17:13:10 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 17:13:53 +00:00: Ignoring invalid configuration option passed to Connection: collation. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+2026-03-26 17:13:53 +00:00: Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection

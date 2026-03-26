@@ -323,7 +323,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
         const upload = multer({ 
           storage: mediaStorage,
           limits: {
-            fileSize: 50 * 1024 * 1024
+            fileSize: 200 * 1024 * 1024
           },
           fileFilter: (req, file, cb) => {
             if (file.mimetype.startsWith('image/') || 
@@ -545,31 +545,77 @@ app.use(bodyParser.urlencoded({ extended: true }));
           socket.on('create_chat', async (chatData) => {
             try {
               const { user_id, participant_id, chat_type = 'private', chat_name = null } = chatData;
-              
-              const [chatResult] = await db.execute(
-                'INSERT INTO chats (chat_type, chat_name, created_by) VALUES (?, ?, ?)',
-                [chat_type, chat_name, user_id]
-              );
 
-              const chatId = chatResult.insertId;
+              const firstUserId = Math.min(parseInt(user_id), parseInt(participant_id));
+              const secondUserId = Math.max(parseInt(user_id), parseInt(participant_id));
+              const lockKey = `private_chat_${firstUserId}_${secondUserId}`;
+              const connection = await db.getConnection();
 
-              await db.execute(
-                'INSERT INTO chat_participants (chat_id, user_id) VALUES (?, ?), (?, ?)',
-                [chatId, user_id, chatId, participant_id]
-              );
+              let newChat;
+              try {
+                const [[lockRow]] = await connection.execute(
+                  'SELECT GET_LOCK(?, 5) AS locked',
+                  [lockKey]
+                );
 
-              const [chats] = await db.execute(`
-                SELECT c.*, 
-                      GROUP_CONCAT(u.user_id) as participant_ids,
-                      GROUP_CONCAT(u.name) as participant_names
-                FROM chats c
-                JOIN chat_participants cp ON c.chat_id = cp.chat_id
-                JOIN users u ON cp.user_id = u.user_id
-                WHERE c.chat_id = ?
-                GROUP BY c.chat_id
-              `, [chatId]);
+                if (lockRow?.locked !== 1) {
+                  throw new Error('Не удалось получить lock для socket create_chat');
+                }
 
-              const newChat = chats[0];
+                const [existingChats] = await connection.execute(`
+                  SELECT cp1.chat_id
+                  FROM chat_participants cp1
+                  JOIN chat_participants cp2 ON cp1.chat_id = cp2.chat_id
+                  JOIN chats c ON cp1.chat_id = c.chat_id
+                  WHERE cp1.user_id = ? AND cp2.user_id = ? AND c.chat_type = 'private'
+                  LIMIT 1
+                `, [user_id, participant_id]);
+
+                if (existingChats.length > 0) {
+                  const [chats] = await connection.execute(`
+                    SELECT c.*,
+                          GROUP_CONCAT(u.user_id) as participant_ids,
+                          GROUP_CONCAT(u.name) as participant_names
+                    FROM chats c
+                    JOIN chat_participants cp ON c.chat_id = cp.chat_id
+                    JOIN users u ON cp.user_id = u.user_id
+                    WHERE c.chat_id = ?
+                    GROUP BY c.chat_id
+                  `, [existingChats[0].chat_id]);
+                  newChat = chats[0];
+                } else {
+                  const [chatResult] = await connection.execute(
+                    'INSERT INTO chats (chat_type, chat_name, created_by) VALUES (?, ?, ?)',
+                    [chat_type, chat_name, user_id]
+                  );
+
+                  const chatId = chatResult.insertId;
+
+                  await connection.execute(
+                    'INSERT INTO chat_participants (chat_id, user_id) VALUES (?, ?), (?, ?)',
+                    [chatId, user_id, chatId, participant_id]
+                  );
+
+                  const [chats] = await connection.execute(`
+                    SELECT c.*,
+                          GROUP_CONCAT(u.user_id) as participant_ids,
+                          GROUP_CONCAT(u.name) as participant_names
+                    FROM chats c
+                    JOIN chat_participants cp ON c.chat_id = cp.chat_id
+                    JOIN users u ON cp.user_id = u.user_id
+                    WHERE c.chat_id = ?
+                    GROUP BY c.chat_id
+                  `, [chatId]);
+                  newChat = chats[0];
+                }
+              } finally {
+                try {
+                  await connection.execute('SELECT RELEASE_LOCK(?)', [lockKey]);
+                } catch (lockReleaseError) {
+                  console.error('Ошибка RELEASE_LOCK socket create_chat:', lockReleaseError.message);
+                }
+                connection.release();
+              }
 
               [user_id, participant_id].forEach(userId => {
                 const userSocketId = activeUsers.get(userId.toString());
@@ -737,82 +783,95 @@ app.use(bodyParser.urlencoded({ extended: true }));
         return res.status(404).json({ error: 'Один из пользователей не найден' });
       }
 
-      // ВАЖНО: Сначала проверяем, не существует ли уже такой чат
-      const [existingChats] = await db.execute(`
-        SELECT cp1.chat_id 
-        FROM chat_participants cp1
-        JOIN chat_participants cp2 ON cp1.chat_id = cp2.chat_id
-        JOIN chats c ON cp1.chat_id = c.chat_id
-        WHERE cp1.user_id = ? AND cp2.user_id = ? AND c.chat_type = 'private'
-        LIMIT 1
-      `, [user_id, participant_id]);
-
-      if (existingChats.length > 0) {
-        console.log('Чат уже существует:', existingChats[0].chat_id);
-        // Возвращаем существующий чат вместо создания нового
-        const [chats] = await db.execute(`
-          SELECT c.*, 
-                GROUP_CONCAT(u.user_id) as participant_ids,
-                GROUP_CONCAT(u.name) as participant_names
-          FROM chats c
-          JOIN chat_participants cp ON c.chat_id = cp.chat_id
-          JOIN users u ON cp.user_id = u.user_id
-          WHERE c.chat_id = ?
-          GROUP BY c.chat_id
-        `, [existingChats[0].chat_id]);
-        
-        return res.status(200).json(chats[0]);
-      }
-
+      const firstUserId = Math.min(parseInt(user_id), parseInt(participant_id));
+      const secondUserId = Math.max(parseInt(user_id), parseInt(participant_id));
+      const lockKey = `private_chat_${firstUserId}_${secondUserId}`;
       const connection = await db.getConnection();
-      await connection.beginTransaction();
 
       try {
-        // Создаем чат
-        const [chatResult] = await connection.execute(
-          'INSERT INTO chats (chat_type, chat_name, created_by) VALUES (?, ?, ?)',
-          [chat_type, chat_name, user_id]
+        const [[lockRow]] = await connection.execute(
+          'SELECT GET_LOCK(?, 5) AS locked',
+          [lockKey]
         );
 
-        const chatId = chatResult.insertId;
+        if (lockRow?.locked !== 1) {
+          throw new Error('Не удалось получить lock для создания чата');
+        }
 
-        // Добавляем участников
-        await connection.execute(
-          'INSERT INTO chat_participants (chat_id, user_id) VALUES (?, ?), (?, ?)',
-          [chatId, user_id, chatId, participant_id]
-        );
+        const [existingChats] = await connection.execute(`
+          SELECT cp1.chat_id
+          FROM chat_participants cp1
+          JOIN chat_participants cp2 ON cp1.chat_id = cp2.chat_id
+          JOIN chats c ON cp1.chat_id = c.chat_id
+          WHERE cp1.user_id = ? AND cp2.user_id = ? AND c.chat_type = 'private'
+          LIMIT 1
+        `, [user_id, participant_id]);
 
-        // Получаем созданный чат с полной информацией
-        const [chats] = await connection.execute(`
-          SELECT c.*, 
-                GROUP_CONCAT(u.user_id) as participant_ids,
-                GROUP_CONCAT(u.name) as participant_names
-          FROM chats c
-          JOIN chat_participants cp ON c.chat_id = cp.chat_id
-          JOIN users u ON cp.user_id = u.user_id
-          WHERE c.chat_id = ?
-          GROUP BY c.chat_id
-        `, [chatId]);
+        if (existingChats.length > 0) {
+          console.log('Чат уже существует:', existingChats[0].chat_id);
+          const [chats] = await connection.execute(`
+            SELECT c.*,
+                  GROUP_CONCAT(u.user_id) as participant_ids,
+                  GROUP_CONCAT(u.name) as participant_names
+            FROM chats c
+            JOIN chat_participants cp ON c.chat_id = cp.chat_id
+            JOIN users u ON cp.user_id = u.user_id
+            WHERE c.chat_id = ?
+            GROUP BY c.chat_id
+          `, [existingChats[0].chat_id]);
 
-        await connection.commit();
+          return res.status(200).json(chats[0]);
+        }
 
-        const newChat = chats[0];
-        console.log('Чат успешно создан:', newChat);
+        await connection.beginTransaction();
 
-        // Отправляем уведомление через WebSocket
-        [user_id, participant_id].forEach(userId => {
-          const userSocketId = activeUsers.get(userId.toString());
-          if (userSocketId) {
-            io.to(userSocketId).emit('chat_created', newChat);
-          }
-        });
+        try {
+          const [chatResult] = await connection.execute(
+            'INSERT INTO chats (chat_type, chat_name, created_by) VALUES (?, ?, ?)',
+            [chat_type, chat_name, user_id]
+          );
 
-        res.status(201).json(newChat);
+          const chatId = chatResult.insertId;
 
-      } catch (transactionError) {
-        await connection.rollback();
-        throw transactionError;
+          await connection.execute(
+            'INSERT INTO chat_participants (chat_id, user_id) VALUES (?, ?), (?, ?)',
+            [chatId, user_id, chatId, participant_id]
+          );
+
+          const [chats] = await connection.execute(`
+            SELECT c.*,
+                  GROUP_CONCAT(u.user_id) as participant_ids,
+                  GROUP_CONCAT(u.name) as participant_names
+            FROM chats c
+            JOIN chat_participants cp ON c.chat_id = cp.chat_id
+            JOIN users u ON cp.user_id = u.user_id
+            WHERE c.chat_id = ?
+            GROUP BY c.chat_id
+          `, [chatId]);
+
+          await connection.commit();
+
+          const newChat = chats[0];
+          console.log('Чат успешно создан:', newChat);
+
+          [user_id, participant_id].forEach(userId => {
+            const userSocketId = activeUsers.get(userId.toString());
+            if (userSocketId) {
+              io.to(userSocketId).emit('chat_created', newChat);
+            }
+          });
+
+          return res.status(201).json(newChat);
+        } catch (transactionError) {
+          await connection.rollback();
+          throw transactionError;
+        }
       } finally {
+        try {
+          await connection.execute('SELECT RELEASE_LOCK(?)', [lockKey]);
+        } catch (lockReleaseError) {
+          console.error('Ошибка RELEASE_LOCK /chats:', lockReleaseError.message);
+        }
         connection.release();
       }
 
@@ -1630,7 +1689,8 @@ app.get('/api/posts/search', async (req, res) => {
         u.name as author_name,
         u.avatar_url as author_avatar,
         (SELECT COUNT(*) FROM post_likes WHERE post_id = p.post_id) as likes_count,
-        (SELECT COUNT(*) FROM comments WHERE post_id = p.post_id) as comments_count
+        (SELECT COUNT(*) FROM comments WHERE post_id = p.post_id) as comments_count,
+        (SELECT COUNT(*) FROM post_views WHERE post_id = p.post_id AND user_id <> p.user_id) as views_count
       FROM posts p
       JOIN users u ON p.user_id = u.user_id
       WHERE (p.content LIKE ? OR p.title LIKE ?)
@@ -2024,6 +2084,72 @@ app.get('/api/chats/search', async (req, res) => {
     }
   })();
 
+  // Авто-создание таблицы закладок фотографий
+  (async () => {
+    try {
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS gallery_bookmarks (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          user_id INT NOT NULL,
+          gallery_id INT NOT NULL,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          UNIQUE KEY uniq_gallery_bookmark (user_id, gallery_id),
+          KEY idx_gbm_user (user_id),
+          KEY idx_gbm_gallery (gallery_id),
+          CONSTRAINT fk_gbm_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+          CONSTRAINT fk_gbm_gallery FOREIGN KEY (gallery_id) REFERENCES user_gallery(gallery_id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+      console.log('✅ Gallery bookmarks table ready');
+    } catch (e) {
+      console.error('Gallery bookmarks table init error:', e.message);
+    }
+  })();
+
+  // Авто-создание таблицы просмотров постов
+  (async () => {
+    try {
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS post_views (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          post_id INT NOT NULL,
+          user_id INT NOT NULL,
+          viewed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          UNIQUE KEY uniq_post_view (post_id, user_id),
+          KEY idx_pv_post (post_id),
+          KEY idx_pv_user (user_id),
+          CONSTRAINT fk_pv_post FOREIGN KEY (post_id) REFERENCES posts(post_id) ON DELETE CASCADE,
+          CONSTRAINT fk_pv_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+      console.log('✅ Post views table ready');
+    } catch (e) {
+      console.error('Post views table init error:', e.message);
+    }
+  })();
+
+  // Авто-создание таблицы просмотров фотографий
+  (async () => {
+    try {
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS gallery_views (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          gallery_id INT NOT NULL,
+          user_id INT NOT NULL,
+          viewed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+          UNIQUE KEY uniq_gallery_view (gallery_id, user_id),
+          KEY idx_gv_gallery (gallery_id),
+          KEY idx_gv_user (user_id),
+          CONSTRAINT fk_gv_gallery FOREIGN KEY (gallery_id) REFERENCES user_gallery(gallery_id) ON DELETE CASCADE,
+          CONSTRAINT fk_gv_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+      console.log('✅ Gallery views table ready');
+    } catch (e) {
+      console.error('Gallery views table init error:', e.message);
+    }
+  })();
+
   // GET /api/users/:userId/gallery?limit=50&offset=0&viewerId=X — полная галерея
   // (переопределяем существующий, добавляя лайки, комментарии и offset)
   app.get('/api/gallery/full/:userId', async (req, res) => {
@@ -2050,7 +2176,9 @@ app.get('/api/chats/search', async (req, res) => {
           u.avatar_url AS user_avatar,
           (SELECT COUNT(*) FROM gallery_likes gl WHERE gl.gallery_id = g.gallery_id) AS likes_count,
           (SELECT COUNT(*) FROM gallery_comments gc WHERE gc.gallery_id = g.gallery_id) AS comments_count,
-          ${viewerId ? `(SELECT COUNT(*) > 0 FROM gallery_likes gl2 WHERE gl2.gallery_id = g.gallery_id AND gl2.user_id = ${viewerId})` : '0'} AS is_liked
+          (SELECT COUNT(*) FROM gallery_views gv WHERE gv.gallery_id = g.gallery_id AND gv.user_id <> g.user_id) AS views_count,
+          ${viewerId ? `(SELECT COUNT(*) > 0 FROM gallery_likes gl2 WHERE gl2.gallery_id = g.gallery_id AND gl2.user_id = ${viewerId})` : '0'} AS is_liked,
+          ${viewerId ? `(SELECT COUNT(*) > 0 FROM gallery_bookmarks gb WHERE gb.gallery_id = g.gallery_id AND gb.user_id = ${viewerId})` : '0'} AS is_bookmarked
         FROM user_gallery g
         JOIN users u ON u.user_id = g.user_id
         WHERE g.user_id = ?
@@ -2069,6 +2197,43 @@ app.get('/api/chats/search', async (req, res) => {
     }
   });
 
+  // GET /api/gallery/feed?limit=100&offset=0&viewerId=X — фотографии всех пользователей
+  app.get('/api/gallery/feed', async (req, res) => {
+    try {
+      const limit = Math.min(parseInt(req.query.limit) || 100, 300);
+      const offset = parseInt(req.query.offset) || 0;
+      const viewerId = parseInt(req.query.viewerId) || 0;
+
+      const [photos] = await db.execute(`
+        SELECT
+          g.gallery_id,
+          g.user_id,
+          g.image_url,
+          g.thumbnail_url,
+          g.description,
+          g.created_at,
+          u.name AS user_name,
+          u.avatar_url AS user_avatar,
+          (SELECT COUNT(*) FROM gallery_likes gl WHERE gl.gallery_id = g.gallery_id) AS likes_count,
+          (SELECT COUNT(*) FROM gallery_comments gc WHERE gc.gallery_id = g.gallery_id) AS comments_count,
+          (SELECT COUNT(*) FROM gallery_views gv WHERE gv.gallery_id = g.gallery_id AND gv.user_id <> g.user_id) AS views_count,
+          ${viewerId ? `(SELECT COUNT(*) > 0 FROM gallery_likes gl2 WHERE gl2.gallery_id = g.gallery_id AND gl2.user_id = ${viewerId})` : '0'} AS is_liked,
+          ${viewerId ? `(SELECT COUNT(*) > 0 FROM gallery_bookmarks gb WHERE gb.gallery_id = g.gallery_id AND gb.user_id = ${viewerId})` : '0'} AS is_bookmarked
+        FROM user_gallery g
+        JOIN users u ON u.user_id = g.user_id
+        ORDER BY g.created_at DESC
+        LIMIT ${limit} OFFSET ${offset}
+      `);
+
+      const [[{ total }]] = await db.execute('SELECT COUNT(*) AS total FROM user_gallery');
+
+      res.json({ photos, total, limit, offset });
+    } catch (error) {
+      console.error('Gallery feed fetch error:', error);
+      res.status(500).json({ error: 'Ошибка загрузки общей галереи' });
+    }
+  });
+
   // GET /api/gallery/:photoId — одно фото с комментариями
   app.get('/api/gallery/:photoId', async (req, res) => {
     try {
@@ -2081,7 +2246,9 @@ app.get('/api/chats/search', async (req, res) => {
           u.name AS user_name, u.avatar_url AS user_avatar,
           (SELECT COUNT(*) FROM gallery_likes gl WHERE gl.gallery_id = g.gallery_id) AS likes_count,
           (SELECT COUNT(*) FROM gallery_comments gc WHERE gc.gallery_id = g.gallery_id) AS comments_count,
-          ${viewerId ? `(SELECT COUNT(*) > 0 FROM gallery_likes gl2 WHERE gl2.gallery_id = g.gallery_id AND gl2.user_id = ${viewerId})` : '0'} AS is_liked
+          (SELECT COUNT(*) FROM gallery_views gv WHERE gv.gallery_id = g.gallery_id AND gv.user_id <> g.user_id) AS views_count,
+          ${viewerId ? `(SELECT COUNT(*) > 0 FROM gallery_likes gl2 WHERE gl2.gallery_id = g.gallery_id AND gl2.user_id = ${viewerId})` : '0'} AS is_liked,
+          ${viewerId ? `(SELECT COUNT(*) > 0 FROM gallery_bookmarks gb WHERE gb.gallery_id = g.gallery_id AND gb.user_id = ${viewerId})` : '0'} AS is_bookmarked
         FROM user_gallery g
         JOIN users u ON u.user_id = g.user_id
         WHERE g.gallery_id = ?
@@ -2132,6 +2299,54 @@ app.get('/api/chats/search', async (req, res) => {
     } catch (error) {
       console.error('Gallery like error:', error);
       res.status(500).json({ error: 'Ошибка лайка' });
+    }
+  });
+
+  // POST /api/gallery/:photoId/view — зафиксировать просмотр фото
+  app.post('/api/gallery/:photoId/view', async (req, res) => {
+    try {
+      const photoId = parseInt(req.params.photoId);
+      const { user_id } = req.body;
+
+      if (!photoId || !user_id) {
+        return res.status(400).json({ error: 'photoId и user_id обязательны' });
+      }
+
+      const [[photo]] = await db.execute(
+        'SELECT gallery_id, user_id FROM user_gallery WHERE gallery_id = ? LIMIT 1',
+        [photoId]
+      );
+
+      if (!photo) {
+        return res.status(404).json({ error: 'Фото не найдено' });
+      }
+
+      if (parseInt(photo.user_id) !== parseInt(user_id)) {
+        const [existingView] = await db.execute(
+          'SELECT id FROM gallery_views WHERE gallery_id = ? AND user_id = ? LIMIT 1',
+          [photoId, user_id]
+        );
+
+        if (existingView.length === 0) {
+          await db.execute(
+            'INSERT INTO gallery_views (gallery_id, user_id) VALUES (?, ?)',
+            [photoId, user_id]
+          );
+        }
+      }
+
+      const [[viewsRow]] = await db.execute(
+        'SELECT COUNT(*) as views_count FROM gallery_views WHERE gallery_id = ? AND user_id <> ?',
+        [photoId, photo.user_id]
+      );
+
+      res.json({
+        success: true,
+        views_count: viewsRow?.views_count || 0
+      });
+    } catch (error) {
+      console.error('Gallery view error:', error);
+      res.status(500).json({ error: 'Ошибка фиксации просмотра фото' });
     }
   });
 
@@ -2736,6 +2951,11 @@ app.get('/api/chats/search', async (req, res) => {
               [post.post_id]
             );
 
+            const [views] = await db.execute(
+              'SELECT COUNT(*) as count FROM post_views WHERE post_id = ? AND user_id <> ?',
+              [post.post_id, post.user_id]
+            );
+
             // Получаем все изображения для поста
             const [postImages] = await db.execute(
               'SELECT image_url FROM post_images WHERE post_id = ? ORDER BY image_order',
@@ -2762,6 +2982,7 @@ app.get('/api/chats/search', async (req, res) => {
               ...post,
               likes_count: likes[0]?.count || 0,
               comments_count: comments[0]?.count || 0,
+              views_count: views[0]?.count || 0,
               is_liked: is_liked,
               is_bookmarked: is_bookmarked,
               images: postImages.map(img => img.image_url) // добавляем массив изображений
@@ -2772,6 +2993,7 @@ app.get('/api/chats/search', async (req, res) => {
               ...post,
               likes_count: 0,
               comments_count: 0,
+              views_count: 0,
               is_liked: false,
               is_bookmarked: false,
               images: [] // пустой массив в случае ошибки
@@ -2795,11 +3017,29 @@ app.get('/api/chats/search', async (req, res) => {
         return res.status(400).json({ error: 'user_id обязателен' });
       }
 
-      const [bookmarks] = await db.execute(`
+      const [postBookmarks] = await db.execute(`
         SELECT
-          b.id AS bookmark_id,
+          CONCAT('post-', b.id) AS bookmark_id,
+          b.id AS bookmark_db_id,
+          CASE
+            WHEN (
+              p.image_url LIKE '%/uploads/videos/%' OR
+              EXISTS (
+                SELECT 1
+                FROM post_images pi
+                WHERE pi.post_id = p.post_id
+                  AND (
+                    pi.image_url LIKE '%/uploads/videos/%' OR
+                    pi.image_url REGEXP '\\.(mp4|mov|avi|mkv|webm|m4v|ogg)(\\?|#|$)'
+                  )
+              )
+            ) THEN 'video'
+            ELSE 'post'
+          END AS bookmark_type,
+          p.post_id AS entity_id,
           b.user_id,
           b.post_id,
+          p.user_id AS owner_user_id,
           b.created_at AS bookmarked_at,
           p.title AS post_title,
           p.content AS post_content,
@@ -2809,6 +3049,7 @@ app.get('/api/chats/search', async (req, res) => {
           COALESCE(c.name, CONCAT('Категория #', p.category_id)) AS post_category,
           u.name AS post_author_name,
           u.avatar_url AS post_author_avatar,
+          (SELECT COUNT(*) FROM post_views pv WHERE pv.post_id = p.post_id AND pv.user_id <> p.user_id) AS post_views,
           (SELECT COUNT(*) FROM post_likes pl WHERE pl.post_id = p.post_id) AS post_likes,
           (SELECT COUNT(*) FROM comments cm WHERE cm.post_id = p.post_id) AS post_comments
         FROM bookmarks b
@@ -2816,8 +3057,37 @@ app.get('/api/chats/search', async (req, res) => {
         JOIN users u ON u.user_id = p.user_id
         LEFT JOIN categories c ON c.category_id = p.category_id
         WHERE b.user_id = ?
-        ORDER BY b.created_at DESC
       `, [user_id]);
+
+      const [photoBookmarks] = await db.execute(`
+        SELECT
+          CONCAT('photo-', gb.id) AS bookmark_id,
+          gb.id AS bookmark_db_id,
+          'photo' AS bookmark_type,
+          gb.gallery_id AS entity_id,
+          gb.user_id,
+          NULL AS post_id,
+          g.user_id AS owner_user_id,
+          gb.created_at AS bookmarked_at,
+          COALESCE(NULLIF(TRIM(g.description), ''), 'Фотография') AS post_title,
+          g.description AS post_content,
+          g.image_url,
+          g.created_at AS post_created_at,
+          NULL AS category_id,
+          'Фотографии' AS post_category,
+          u.name AS post_author_name,
+          u.avatar_url AS post_author_avatar,
+          (SELECT COUNT(*) FROM gallery_views gv WHERE gv.gallery_id = g.gallery_id AND gv.user_id <> g.user_id) AS post_views,
+          (SELECT COUNT(*) FROM gallery_likes gl WHERE gl.gallery_id = g.gallery_id) AS post_likes,
+          (SELECT COUNT(*) FROM gallery_comments gc WHERE gc.gallery_id = g.gallery_id) AS post_comments
+        FROM gallery_bookmarks gb
+        JOIN user_gallery g ON g.gallery_id = gb.gallery_id
+        JOIN users u ON u.user_id = g.user_id
+        WHERE gb.user_id = ?
+      `, [user_id]);
+
+      const bookmarks = [...postBookmarks, ...photoBookmarks]
+        .sort((a, b) => new Date(b.bookmarked_at) - new Date(a.bookmarked_at));
 
       res.json(bookmarks);
     } catch (error) {
@@ -2828,10 +3098,42 @@ app.get('/api/chats/search', async (req, res) => {
 
   app.post('/api/bookmarks', async (req, res) => {
     try {
-      const { user_id, post_id } = req.body;
+      const { user_id, post_id, gallery_id } = req.body;
 
-      if (!user_id || !post_id) {
-        return res.status(400).json({ error: 'user_id и post_id обязательны' });
+      if (!user_id || (!post_id && !gallery_id)) {
+        return res.status(400).json({ error: 'user_id и post_id или gallery_id обязательны' });
+      }
+
+      if (gallery_id) {
+        const [existingPhotoBookmark] = await db.execute(
+          'SELECT id FROM gallery_bookmarks WHERE user_id = ? AND gallery_id = ?',
+          [user_id, gallery_id]
+        );
+
+        if (existingPhotoBookmark.length > 0) {
+          await db.execute(
+            'DELETE FROM gallery_bookmarks WHERE user_id = ? AND gallery_id = ?',
+            [user_id, gallery_id]
+          );
+
+          return res.json({
+            is_bookmarked: false,
+            bookmark_type: 'photo',
+            message: 'Фото удалено из закладок'
+          });
+        }
+
+        const [photoResult] = await db.execute(
+          'INSERT INTO gallery_bookmarks (user_id, gallery_id) VALUES (?, ?)',
+          [user_id, gallery_id]
+        );
+
+        return res.json({
+          bookmark_id: `photo-${photoResult.insertId}`,
+          is_bookmarked: true,
+          bookmark_type: 'photo',
+          message: 'Фото добавлено в закладки'
+        });
       }
 
       const [existing] = await db.execute(
@@ -2857,8 +3159,9 @@ app.get('/api/chats/search', async (req, res) => {
       );
 
       res.json({
-        bookmark_id: result.insertId,
+        bookmark_id: `post-${result.insertId}`,
         is_bookmarked: true,
+        bookmark_type: 'post',
         message: 'Пост добавлен в закладки'
       });
     } catch (error) {
@@ -2876,10 +3179,26 @@ app.get('/api/chats/search', async (req, res) => {
         return res.status(400).json({ error: 'user_id обязателен' });
       }
 
-      const [result] = await db.execute(
-        'DELETE FROM bookmarks WHERE id = ? AND user_id = ?',
-        [bookmarkId, user_id]
-      );
+      let result;
+
+      if (String(bookmarkId).startsWith('photo-')) {
+        const photoBookmarkId = String(bookmarkId).replace('photo-', '');
+        [result] = await db.execute(
+          'DELETE FROM gallery_bookmarks WHERE id = ? AND user_id = ?',
+          [photoBookmarkId, user_id]
+        );
+      } else if (String(bookmarkId).startsWith('post-')) {
+        const postBookmarkId = String(bookmarkId).replace('post-', '');
+        [result] = await db.execute(
+          'DELETE FROM bookmarks WHERE id = ? AND user_id = ?',
+          [postBookmarkId, user_id]
+        );
+      } else {
+        [result] = await db.execute(
+          'DELETE FROM bookmarks WHERE id = ? AND user_id = ?',
+          [bookmarkId, user_id]
+        );
+      }
 
       if (result.affectedRows === 0) {
         return res.status(404).json({ error: 'Закладка не найдена' });
@@ -2901,6 +3220,7 @@ app.get('/api/chats/search', async (req, res) => {
       }
 
       await db.execute('DELETE FROM bookmarks WHERE user_id = ?', [user_id]);
+      await db.execute('DELETE FROM gallery_bookmarks WHERE user_id = ?', [user_id]);
       res.json({ success: true, message: 'Все закладки удалены' });
     } catch (error) {
       console.error('Error clearing bookmarks:', error);
@@ -3089,6 +3409,53 @@ app.get('/api/chats/search', async (req, res) => {
           } catch (error) {
             console.error('Ошибка лайка через REST:', error);
             res.status(500).json({ error: 'Не удалось обработать лайк' });
+          }
+        });
+
+        app.post('/api/posts/:postId/view', async (req, res) => {
+          try {
+            const { postId } = req.params;
+            const { user_id } = req.body;
+
+            if (!postId || !user_id) {
+              return res.status(400).json({ error: 'Отсутствуют обязательные параметры' });
+            }
+
+            const [[post]] = await db.execute(
+              'SELECT post_id, user_id FROM posts WHERE post_id = ? LIMIT 1',
+              [postId]
+            );
+
+            if (!post) {
+              return res.status(404).json({ error: 'Пост не найден' });
+            }
+
+            if (parseInt(post.user_id) !== parseInt(user_id)) {
+              const [existingView] = await db.execute(
+                'SELECT id FROM post_views WHERE post_id = ? AND user_id = ? LIMIT 1',
+                [postId, user_id]
+              );
+
+              if (existingView.length === 0) {
+                await db.execute(
+                  'INSERT INTO post_views (post_id, user_id) VALUES (?, ?)',
+                  [postId, user_id]
+                );
+              }
+            }
+
+            const [viewsResult] = await db.execute(
+              'SELECT COUNT(*) as views_count FROM post_views WHERE post_id = ? AND user_id <> ?',
+              [postId, post.user_id]
+            );
+
+            return res.json({
+              success: true,
+              views_count: viewsResult[0]?.views_count || 0
+            });
+          } catch (error) {
+            console.error('Error tracking post view:', error);
+            return res.status(500).json({ error: 'Database error: ' + error.message });
           }
         });
 
@@ -3992,6 +4359,11 @@ app.get('/api/chats/search', async (req, res) => {
                   [post.post_id]
                 );
 
+                const [views] = await db.execute(
+                  'SELECT COUNT(*) as count FROM post_views WHERE post_id = ? AND user_id <> ?',
+                  [post.post_id, post.user_id]
+                );
+
                 const [userLike] = await db.execute(
                   'SELECT 1 as is_liked FROM post_likes WHERE post_id = ? AND user_id = ?',
                   [post.post_id, current_user_id]
@@ -4001,6 +4373,7 @@ app.get('/api/chats/search', async (req, res) => {
                   ...post,
                   likes_count: likes[0]?.count || 0,
                   comments_count: comments[0]?.count || 0,
+                  views_count: views[0]?.count || 0,
                   is_liked: userLike.length > 0
                 };
               })

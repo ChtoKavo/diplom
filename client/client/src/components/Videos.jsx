@@ -1,30 +1,99 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { 
-  FiPlay, FiPause, FiVolume2, FiVolumeX, FiHeart, 
-  FiShare2, FiDownload, FiClock, FiEye, FiThumbsUp,
-  FiUser, FiGrid, FiList, FiSearch, FiPlus, FiSkipBack,
-  FiSkipForward, FiMaximize, FiMinimize, FiSettings
+import { useLocation, useNavigate } from 'react-router-dom';
+import {
+  FiPlay, FiPause, FiVolume2, FiVolumeX, FiHeart,
+  FiShare2, FiDownload, FiClock, FiEye,
+  FiUser, FiGrid, FiList, FiSearch, FiPlus, FiBookmark,
+  FiMaximize, FiMinimize, FiSettings
 } from 'react-icons/fi';
-import { BsHeartFill, BsPlayCircle, BsThreeDotsVertical } from 'react-icons/bs';
-import { MdVideoLibrary, MdPlaylistPlay, MdHighQuality } from 'react-icons/md';
+import { BsHeartFill, BsPlayCircle, BsThreeDotsVertical, BsBookmarkFill } from 'react-icons/bs';
+import { MdVideoLibrary, MdHighQuality } from 'react-icons/md';
 import { PiPictureInPictureBold } from 'react-icons/pi';
+import {
+  clearVideoUploadState,
+  getVideoUploadState,
+  subscribeVideoUpload
+} from './videoUploadManager';
+import SocialSidebarLayout from './SocialSidebarLayout';
 import './VideoPlayer.css';
 
-const Videos = ({ currentUser, isMobile }) => {
+const API_BASE_URL = 'http://151.247.196.66:5001';
+const VIDEO_EXTENSIONS_REGEX = /\.(mp4|mov|avi|mkv|webm|m4v|ogg)(\?|#|$)/i;
+const IMAGE_EXTENSIONS_REGEX = /\.(jpg|jpeg|png|gif|webp|bmp|svg)(\?|#|$)/i;
+
+const toAbsoluteUrl = (url = '') => {
+  if (!url) return '';
+  if (/^https?:\/\//i.test(url)) return url;
+  return `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+};
+
+const isVideoUrl = (url = '') => url.includes('/uploads/videos/') || VIDEO_EXTENSIONS_REGEX.test(url);
+const isImageUrl = (url = '') => (
+  url.includes('/uploads/images/') ||
+  url.includes('/uploads/gallery/') ||
+  IMAGE_EXTENSIONS_REGEX.test(url)
+);
+
+const mapPostToVideoItem = (post = {}) => {
+  const mediaUrls = [post.image_url, ...(Array.isArray(post.images) ? post.images : [])].filter(Boolean);
+  const uniqueMedia = [...new Set(mediaUrls)];
+  const videoUrl = uniqueMedia.find(isVideoUrl);
+
+  if (!videoUrl) {
+    return null;
+  }
+
+  const imageUrl = uniqueMedia.find(isImageUrl) || '';
+  const content = String(post.content || '').trim();
+  const fallbackTitle = content
+    ? `${content.slice(0, 70)}${content.length > 70 ? '…' : ''}`
+    : `Видео #${post.post_id}`;
+
+  return {
+    post_id: post.post_id,
+    title: post.title || fallbackTitle,
+    author_name: post.author_name || 'Пользователь',
+    description: content,
+    duration: Number(post.duration) || 0,
+    video_url: toAbsoluteUrl(videoUrl),
+    thumbnail_url: toAbsoluteUrl(imageUrl),
+    views_count: Number(post.views_count) || 0,
+    likes_count: Number(post.likes_count) || 0,
+    comments_count: Number(post.comments_count) || 0,
+    shares_count: Number(post.shares_count) || 0,
+    uploaded_at: post.created_at || new Date().toISOString(),
+    is_liked: Boolean(post.is_liked),
+    is_bookmarked: Boolean(post.is_bookmarked),
+    category: post.category_name || post.category || 'Видео'
+  };
+};
+
+const Videos = ({ currentUser }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const videoRef = useRef(null);
   const progressRef = useRef(null);
   const containerRef = useRef(null);
-  
+  const controlsTimeoutRef = useRef(null);
+  const uploadHandledRef = useRef(false);
+  const viewedVideosRef = useRef(new Set());
+
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  
-  // Состояние плеера
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [uploadState, setUploadState] = useState({
+    active: false,
+    progress: 0,
+    status: 'idle',
+    message: ''
+  });
+
   const [currentVideo, setCurrentVideo] = useState(null);
+  const [isPlayerOpen, setIsPlayerOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
   const [volume, setVolume] = useState(0.7);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -34,127 +103,110 @@ const Videos = ({ currentUser, isMobile }) => {
   const [playbackRate, setPlaybackRate] = useState(1.0);
   const [quality, setQuality] = useState('auto');
   const [showControls, setShowControls] = useState(true);
-  const [controlsTimeout, setControlsTimeout] = useState(null);
   const [likedVideos, setLikedVideos] = useState(new Set());
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' или 'list'
+  const [bookmarkedVideos, setBookmarkedVideos] = useState(new Set());
+  const [viewMode, setViewMode] = useState('list');
   const [playlists, setPlaylists] = useState([
     { id: 1, name: 'Избранное', count: 0 },
     { id: 2, name: 'Образовательные', count: 0 },
     { id: 3, name: 'Развлечения', count: 0 }
   ]);
 
-  const API_BASE_URL = 'http://151.247.196.66:5001';
+  const loadVideos = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError('');
 
-  // Моковые данные для демонстрации
-  const mockVideos = [
-    {
-      post_id: 1,
-      title: 'Как создать современный интерфейс на React',
-      author_name: 'React Mastery',
-      description: 'Подробный гайд по созданию современных интерфейсов с использованием React и Tailwind CSS',
-      duration: 360, // 6 минут
-      video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-      thumbnail_url: 'https://picsum.photos/seed/video1/600/400',
-      views_count: 12500,
-      likes_count: 850,
-      comments_count: 120,
-      shares_count: 45,
-      uploaded_at: '2024-01-15T10:30:00Z',
-      is_liked: false,
-      category: 'Образование'
-    },
-    {
-      post_id: 2,
-      title: 'Путешествие по Японии: Токио и Киото',
-      author_name: 'Travel Explorers',
-      description: 'Незабываемое путешествие по самым красивым местам Японии',
-      duration: 480, // 8 минут
-      video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
-      thumbnail_url: 'https://picsum.photos/seed/video2/600/400',
-      views_count: 25600,
-      likes_count: 2100,
-      comments_count: 350,
-      shares_count: 120,
-      uploaded_at: '2024-01-14T14:20:00Z',
-      is_liked: true,
-      category: 'Путешествия'
-    },
-    {
-      post_id: 3,
-      title: 'Приготовление идеального стейка',
-      author_name: 'Chef Gordon',
-      description: 'Секреты приготовления идеального стейка от шеф-повара',
-      duration: 420, // 7 минут
-      video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-      thumbnail_url: 'https://picsum.photos/seed/video3/600/400',
-      views_count: 18900,
-      likes_count: 1560,
-      comments_count: 280,
-      shares_count: 95,
-      uploaded_at: '2024-01-13T09:15:00Z',
-      is_liked: false,
-      category: 'Кулинария'
-    },
-    {
-      post_id: 4,
-      title: 'Тренировка всего тела за 20 минут',
-      author_name: 'FitLife Gym',
-      description: 'Эффективная тренировка для поддержания формы в домашних условиях',
-      duration: 1200, // 20 минут
-      video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-      thumbnail_url: 'https://picsum.photos/seed/video4/600/400',
-      views_count: 34200,
-      likes_count: 2980,
-      comments_count: 420,
-      shares_count: 180,
-      uploaded_at: '2024-01-12T16:45:00Z',
-      is_liked: true,
-      category: 'Спорт'
-    },
-    {
-      post_id: 5,
-      title: 'Обзор нового MacBook Pro M3',
-      author_name: 'Tech Review',
-      description: 'Детальный обзор нового MacBook Pro с процессором M3',
-      duration: 900, // 15 минут
-      video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-      thumbnail_url: 'https://picsum.photos/seed/video5/600/400',
-      views_count: 45600,
-      likes_count: 3890,
-      comments_count: 560,
-      shares_count: 240,
-      uploaded_at: '2024-01-11T11:30:00Z',
-      is_liked: false,
-      category: 'Технологии'
-    },
-    {
-      post_id: 6,
-      title: 'Как играть на гитаре: Базовые аккорды',
-      author_name: 'Music Lessons',
-      description: 'Урок для начинающих: первые аккорды и простые песни',
-      duration: 600, // 10 минут
-      video_url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-      thumbnail_url: 'https://picsum.photos/seed/video6/600/400',
-      views_count: 17800,
-      likes_count: 1450,
-      comments_count: 210,
-      shares_count: 85,
-      uploaded_at: '2024-01-10T08:45:00Z',
-      is_liked: false,
-      category: 'Музыка'
+      const params = new URLSearchParams({ page: '1', limit: '100' });
+      if (currentUser?.user_id) {
+        params.set('user_id', String(currentUser.user_id));
+      }
+
+      const response = await fetch(`${API_BASE_URL}/api/posts?${params.toString()}`);
+      if (!response.ok) {
+        throw new Error('Ошибка загрузки видео');
+      }
+
+      const data = await response.json();
+      const posts = Array.isArray(data.posts || data) ? (data.posts || data) : [];
+      const loadedVideos = posts.map(mapPostToVideoItem).filter(Boolean);
+
+      setVideos(loadedVideos);
+      setLikedVideos(new Set(loadedVideos.filter(video => video.is_liked).map(video => video.post_id)));
+      setBookmarkedVideos(new Set(loadedVideos.filter(video => video.is_bookmarked).map(video => video.post_id)));
+      return loadedVideos;
+    } catch (loadError) {
+      console.error('Ошибка загрузки видео:', loadError);
+      setError('Не удалось загрузить видео');
+      setVideos([]);
+      setLikedVideos(new Set());
+      setBookmarkedVideos(new Set());
+      return [];
+    } finally {
+      setLoading(false);
     }
-  ];
+  }, [currentUser?.user_id]);
 
   useEffect(() => {
-    // Имитация загрузки
-    setTimeout(() => {
-      setVideos(mockVideos);
-      setLoading(false);
-    }, 1000);
-    
-    // Реальная загрузка
-    // loadVideos();
+    loadVideos();
+  }, [loadVideos]);
+
+  useEffect(() => {
+    setUploadState(getVideoUploadState());
+
+    const unsubscribe = subscribeVideoUpload((nextState) => {
+      setUploadState(nextState);
+    });
+
+    return () => unsubscribe();
   }, []);
+
+  useEffect(() => {
+    const hasUploadIntent = Boolean(location.state?.uploadId);
+    if (hasUploadIntent) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.pathname, location.state, navigate]);
+
+  useEffect(() => {
+    const shouldHandleSuccess =
+      uploadState.status === 'success' &&
+      uploadState.uploadedPostId &&
+      !uploadHandledRef.current;
+
+    if (!shouldHandleSuccess) {
+      return;
+    }
+
+    uploadHandledRef.current = true;
+
+    (async () => {
+      const loaded = await loadVideos();
+      const uploadedVideo = loaded.find(video => video.post_id === uploadState.uploadedPostId);
+      if (uploadedVideo) {
+        setCurrentVideo(uploadedVideo);
+      }
+
+      setTimeout(() => {
+        clearVideoUploadState();
+        uploadHandledRef.current = false;
+      }, 1400);
+    })();
+  }, [loadVideos, uploadState.status, uploadState.uploadedPostId]);
+
+  useEffect(() => {
+    if (!videos.length) {
+      setCurrentVideo(null);
+      setIsPlaying(false);
+      return;
+    }
+
+    setCurrentVideo(prev => {
+      if (!prev) return videos[0];
+      const stillExists = videos.find(video => video.post_id === prev.post_id);
+      return stillExists || videos[0];
+    });
+  }, [videos]);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -164,126 +216,174 @@ const Videos = ({ currentUser, isMobile }) => {
   }, [volume, playbackRate]);
 
   useEffect(() => {
-    // Обработчик для скрытия контролов через 3 секунды бездействия
+    if (!isPlayerOpen || !currentVideo || !videoRef.current) return;
+
+    const videoElement = videoRef.current;
+    videoElement.load();
+    const playPromise = videoElement.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // noop: пользователь может нажать play вручную
+      });
+    }
+  }, [isPlayerOpen, currentVideo?.post_id]);
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === 'Escape' && isPlayerOpen) {
+        setIsPlayerOpen(false);
+        setIsPlaying(false);
+        if (videoRef.current) {
+          videoRef.current.pause();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [isPlayerOpen]);
+
+  useEffect(() => {
     const handleMouseMove = () => {
       setShowControls(true);
-      
-      if (controlsTimeout) {
-        clearTimeout(controlsTimeout);
+
+      if (controlsTimeoutRef.current) {
+        clearTimeout(controlsTimeoutRef.current);
       }
-      
-      const timeout = setTimeout(() => {
+
+      controlsTimeoutRef.current = setTimeout(() => {
         if (isPlaying) {
           setShowControls(false);
         }
       }, 3000);
-      
-      setControlsTimeout(timeout);
     };
-    
+
     const container = containerRef.current;
     if (container && isPlaying) {
       container.addEventListener('mousemove', handleMouseMove);
       handleMouseMove();
     }
-    
+
     return () => {
-      if (controlsTimeout) {
-        clearTimeout(controlsTimeout);
+      if (controlsTimeoutRef.current) {
+        clearTimeout(controlsTimeoutRef.current);
       }
+
       if (container) {
         container.removeEventListener('mousemove', handleMouseMove);
       }
     };
-  }, [isPlaying, controlsTimeout]);
+  }, [isPlaying]);
 
-  const loadVideos = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError('');
-      
-      const response = await fetch(`${API_BASE_URL}/api/posts?media_type=video`);
-      
-      if (!response.ok) {
-        throw new Error('Ошибка загрузки видео');
-      }
-      
-      const data = await response.json();
-      const videosList = Array.isArray(data.posts || data) ? (data.posts || data) : [];
-      
-      setVideos(videosList);
-      
-    } catch (error) {
-      console.error('Ошибка загрузки видео:', error);
-      setError('Не удалось загрузить видео');
-      setVideos([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [API_BASE_URL]);
-
-  // Обработчики видеоплеера
   const handlePlayPause = useCallback(() => {
     if (!videoRef.current) return;
-    
+
     if (isPlaying) {
       videoRef.current.pause();
     } else {
       videoRef.current.play().catch(console.error);
     }
-    setIsPlaying(!isPlaying);
+
     setShowControls(true);
   }, [isPlaying]);
 
   const handleVideoSelect = useCallback((video) => {
     setCurrentVideo(video);
-    setIsPlaying(true);
-    
+    setIsPlayerOpen(true);
+    setCurrentTime(0);
+    setDuration(0);
+    setShowControls(true);
+    setIsBuffering(true);
+  }, []);
+
+  const closePlayerModal = useCallback(() => {
+    setIsPlayerOpen(false);
+    setIsPlaying(false);
+    setIsBuffering(false);
     if (videoRef.current) {
-      setTimeout(() => {
-        videoRef.current.play().catch(console.error);
-      }, 100);
+      videoRef.current.pause();
     }
   }, []);
 
+  const trackVideoView = useCallback(async (video) => {
+    if (!video?.post_id || !currentUser?.user_id) return;
+    if (viewedVideosRef.current.has(video.post_id)) return;
+
+    viewedVideosRef.current.add(video.post_id);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/posts/${video.post_id}/view`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: currentUser.user_id })
+      });
+
+      if (!response.ok) {
+        throw new Error('Ошибка фиксации просмотра');
+      }
+
+      const payload = await response.json();
+      const nextViews = Number(payload.views_count);
+      if (!Number.isFinite(nextViews)) return;
+
+      setVideos(prev => prev.map(item => (
+        item.post_id === video.post_id
+          ? { ...item, views_count: nextViews }
+          : item
+      )));
+
+      setCurrentVideo(prev => (
+        prev?.post_id === video.post_id
+          ? { ...prev, views_count: nextViews }
+          : prev
+      ));
+    } catch (viewError) {
+      console.error('Ошибка отправки просмотра:', viewError);
+      viewedVideosRef.current.delete(video.post_id);
+    }
+  }, [currentUser?.user_id]);
+
   const handleTimeUpdate = useCallback(() => {
     if (videoRef.current) {
-      setCurrentTime(videoRef.current.currentTime);
+      setCurrentTime(videoRef.current.currentTime || 0);
       setDuration(videoRef.current.duration || 0);
     }
   }, []);
 
-  const handleProgressClick = useCallback((e) => {
-    if (!videoRef.current || !progressRef.current) return;
-    
+  const handleProgressClick = useCallback((event) => {
+    if (!videoRef.current || !progressRef.current || !duration) return;
+
     const rect = progressRef.current.getBoundingClientRect();
-    const percent = (e.clientX - rect.left) / rect.width;
+    const percent = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
     videoRef.current.currentTime = percent * duration;
   }, [duration]);
 
-  const handleVolumeChange = useCallback((e) => {
-    const newVolume = parseFloat(e.target.value);
-    setVolume(newVolume);
-    setIsMuted(newVolume === 0);
+  const handleVolumeChange = useCallback((event) => {
+    const nextVolume = parseFloat(event.target.value);
+    setVolume(nextVolume);
+    setIsMuted(nextVolume === 0);
   }, []);
 
   const toggleMute = useCallback(() => {
-    if (isMuted) {
+    if (isMuted || volume === 0) {
       setVolume(0.7);
-    } else {
-      setVolume(0);
+      setIsMuted(false);
+      return;
     }
-    setIsMuted(!isMuted);
-  }, [isMuted]);
+
+    setVolume(0);
+    setIsMuted(true);
+  }, [isMuted, volume]);
 
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
       containerRef.current?.requestFullscreen?.();
       setIsFullscreen(true);
-    } else {
-      document.exitFullscreen?.();
-      setIsFullscreen(false);
+      return;
     }
+
+    document.exitFullscreen?.();
+    setIsFullscreen(false);
   }, []);
 
   const togglePictureInPicture = useCallback(async () => {
@@ -291,107 +391,262 @@ const Videos = ({ currentUser, isMobile }) => {
       try {
         await videoRef.current.requestPictureInPicture();
         setIsPictureInPicture(true);
-      } catch (error) {
-        console.error('Ошибка PiP:', error);
+      } catch (pipError) {
+        console.error('Ошибка PiP:', pipError);
       }
-    } else if (document.pictureInPictureElement) {
+      return;
+    }
+
+    if (document.pictureInPictureElement) {
       try {
         await document.exitPictureInPicture();
         setIsPictureInPicture(false);
-      } catch (error) {
-        console.error('Ошибка выхода из PiP:', error);
+      } catch (pipError) {
+        console.error('Ошибка выхода из PiP:', pipError);
       }
     }
   }, []);
 
-  const toggleLike = useCallback((videoId) => {
+  const toggleLike = useCallback(async (videoId) => {
+    if (!currentUser?.user_id) return;
+
+    const selected = videos.find(video => video.post_id === videoId) || currentVideo;
+    if (!selected) return;
+
+    const wasLiked = likedVideos.has(videoId) || selected.is_liked;
+
     setLikedVideos(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(videoId)) {
-        newSet.delete(videoId);
-      } else {
-        newSet.add(videoId);
-      }
-      return newSet;
+      const next = new Set(prev);
+      if (wasLiked) next.delete(videoId);
+      else next.add(videoId);
+      return next;
     });
-    
-    setVideos(prev => prev.map(video => 
-      video.post_id === videoId 
-        ? { ...video, is_liked: !video.is_liked, likes_count: video.likes_count + (video.is_liked ? -1 : 1) }
+
+    setVideos(prev => prev.map(video => (
+      video.post_id === videoId
+        ? { ...video, is_liked: !wasLiked, likes_count: Math.max(0, video.likes_count + (wasLiked ? -1 : 1)) }
         : video
-    ));
-    
+    )));
+
     if (currentVideo?.post_id === videoId) {
       setCurrentVideo(prev => ({
         ...prev,
-        is_liked: !prev.is_liked,
-        likes_count: prev.likes_count + (prev.is_liked ? -1 : 1)
+        is_liked: !wasLiked,
+        likes_count: Math.max(0, prev.likes_count + (wasLiked ? -1 : 1))
       }));
     }
-  }, [currentVideo]);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/posts/${videoId}/like`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: currentUser.user_id })
+      });
+
+      if (!response.ok) {
+        throw new Error('Ошибка лайка');
+      }
+
+      const payload = await response.json();
+      const isLiked = Boolean(payload.is_liked);
+      const likesCount = Number(payload.likes_count) || 0;
+
+      setLikedVideos(prev => {
+        const next = new Set(prev);
+        if (isLiked) next.add(videoId);
+        else next.delete(videoId);
+        return next;
+      });
+
+      setVideos(prev => prev.map(video => (
+        video.post_id === videoId
+          ? { ...video, is_liked: isLiked, likes_count: likesCount }
+          : video
+      )));
+
+      if (currentVideo?.post_id === videoId) {
+        setCurrentVideo(prev => ({ ...prev, is_liked: isLiked, likes_count: likesCount }));
+      }
+    } catch (likeError) {
+      console.error('Ошибка обновления лайка:', likeError);
+
+      setLikedVideos(prev => {
+        const next = new Set(prev);
+        if (wasLiked) next.add(videoId);
+        else next.delete(videoId);
+        return next;
+      });
+
+      setVideos(prev => prev.map(video => (
+        video.post_id === videoId
+          ? { ...video, is_liked: wasLiked, likes_count: Math.max(0, video.likes_count + (wasLiked ? 1 : -1)) }
+          : video
+      )));
+
+      if (currentVideo?.post_id === videoId) {
+        setCurrentVideo(prev => ({
+          ...prev,
+          is_liked: wasLiked,
+          likes_count: Math.max(0, prev.likes_count + (wasLiked ? 1 : -1))
+        }));
+      }
+    }
+  }, [currentUser?.user_id, currentVideo, likedVideos, videos]);
+
+  const toggleBookmark = useCallback(async (videoId) => {
+    if (!currentUser?.user_id) return;
+
+    const selected = videos.find(video => video.post_id === videoId) || currentVideo;
+    if (!selected) return;
+
+    const wasBookmarked = bookmarkedVideos.has(videoId) || selected.is_bookmarked;
+
+    setBookmarkedVideos(prev => {
+      const next = new Set(prev);
+      if (wasBookmarked) next.delete(videoId);
+      else next.add(videoId);
+      return next;
+    });
+
+    setVideos(prev => prev.map(video => (
+      video.post_id === videoId
+        ? { ...video, is_bookmarked: !wasBookmarked }
+        : video
+    )));
+
+    if (currentVideo?.post_id === videoId) {
+      setCurrentVideo(prev => ({ ...prev, is_bookmarked: !wasBookmarked }));
+    }
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/bookmarks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: currentUser.user_id, post_id: videoId })
+      });
+
+      if (!response.ok) {
+        throw new Error('Ошибка обновления закладки');
+      }
+
+      const payload = await response.json();
+      const isBookmarked = Boolean(payload.is_bookmarked);
+
+      setBookmarkedVideos(prev => {
+        const next = new Set(prev);
+        if (isBookmarked) next.add(videoId);
+        else next.delete(videoId);
+        return next;
+      });
+
+      setVideos(prev => prev.map(video => (
+        video.post_id === videoId
+          ? { ...video, is_bookmarked: isBookmarked }
+          : video
+      )));
+
+      if (currentVideo?.post_id === videoId) {
+        setCurrentVideo(prev => ({ ...prev, is_bookmarked: isBookmarked }));
+      }
+    } catch (bookmarkError) {
+      setBookmarkedVideos(prev => {
+        const next = new Set(prev);
+        if (wasBookmarked) next.add(videoId);
+        else next.delete(videoId);
+        return next;
+      });
+
+      setVideos(prev => prev.map(video => (
+        video.post_id === videoId
+          ? { ...video, is_bookmarked: wasBookmarked }
+          : video
+      )));
+
+      if (currentVideo?.post_id === videoId) {
+        setCurrentVideo(prev => ({ ...prev, is_bookmarked: wasBookmarked }));
+      }
+    }
+  }, [bookmarkedVideos, currentUser?.user_id, currentVideo, videos]);
 
   const formatTime = useCallback((seconds) => {
-    if (!seconds || isNaN(seconds)) return '0:00';
-    
-    const hours = Math.floor(seconds / 3600);
-    const mins = Math.floor((seconds % 3600) / 60);
-    const secs = Math.floor(seconds % 60);
-    
+    if (!seconds || Number.isNaN(seconds)) return '0:00';
+
+    const totalSeconds = Math.floor(seconds);
+    const hours = Math.floor(totalSeconds / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+
     if (hours > 0) {
       return `${hours}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
     }
+
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   }, []);
 
   const formatCount = useCallback((count) => {
-    if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
-    if (count >= 1000) return `${(count / 1000).toFixed(1)}K`;
-    return count.toString();
+    const safeCount = Number(count) || 0;
+    if (safeCount >= 1000000) return `${(safeCount / 1000000).toFixed(1)}M`;
+    if (safeCount >= 1000) return `${(safeCount / 1000).toFixed(1)}K`;
+    return safeCount.toString();
   }, []);
 
-  const filteredVideos = videos.filter(video => 
-    video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    video.author_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    video.category?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredVideos = videos.filter(video => {
+    const query = searchQuery.trim().toLowerCase();
+    const matchesQuery = !query ||
+      String(video.title || '').toLowerCase().includes(query) ||
+      String(video.author_name || '').toLowerCase().includes(query) ||
+      String(video.category || '').toLowerCase().includes(query);
+
+    const matchesCategory = selectedCategory === 'all' || video.category === selectedCategory;
+    return matchesQuery && matchesCategory;
+  });
 
   const handlePlaybackRateChange = useCallback((rate) => {
     setPlaybackRate(rate);
   }, []);
 
-  const handleQualityChange = useCallback((quality) => {
-    setQuality(quality);
-    // Здесь можно добавить логику изменения качества видео
+  const handleQualityChange = useCallback((nextQuality) => {
+    setQuality(nextQuality);
   }, []);
 
   const handleDownload = useCallback((video) => {
     const link = document.createElement('a');
     link.href = video.video_url;
-    link.download = `${video.title}.mp4`;
+    link.download = `${video.title || 'video'}.mp4`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   }, []);
 
-  const handleShare = useCallback((video) => {
+  const handleShare = useCallback(async (video) => {
+    const shareUrl = `${window.location.origin}/videos?video=${video.post_id}`;
     if (navigator.share) {
-      navigator.share({
-        title: video.title,
-        text: video.description || `Смотрите "${video.title}" от ${video.author_name}`,
-        url: window.location.href,
-      });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-      alert('Ссылка на видео скопирована');
+      try {
+        await navigator.share({
+          title: video.title,
+          text: video.description || `Смотрите "${video.title}" от ${video.author_name}`,
+          url: shareUrl
+        });
+      } catch (shareError) {
+        console.error('Ошибка шаринга:', shareError);
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch (clipboardError) {
+      console.error('Ошибка копирования ссылки:', clipboardError);
     }
   }, []);
 
-  const handleAddToPlaylist = useCallback((playlistId, videoId) => {
-    setPlaylists(prev => prev.map(playlist => 
-      playlist.id === playlistId 
+  const handleAddToPlaylist = useCallback((playlistId) => {
+    if (!playlistId) return;
+    setPlaylists(prev => prev.map(playlist => (
+      playlist.id === playlistId
         ? { ...playlist, count: playlist.count + 1 }
         : playlist
-    ));
+    )));
   }, []);
 
   const formatDate = useCallback((dateString) => {
@@ -400,27 +655,45 @@ const Videos = ({ currentUser, isMobile }) => {
       const now = new Date();
       const diffMs = now - date;
       const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      
+
       if (diffDays < 1) return 'Сегодня';
       if (diffDays < 2) return 'Вчера';
       if (diffDays < 7) return `${diffDays} дней назад`;
-      
+
       return date.toLocaleDateString('ru-RU', {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
       });
-    } catch (error) {
+    } catch (dateError) {
       return 'Недавно';
     }
   }, []);
 
-  const categories = [...new Set(videos.map(v => v.category).filter(Boolean))];
+  const categories = [...new Set(videos.map(video => video.category).filter(Boolean))];
 
   return (
+    <SocialSidebarLayout currentUser={currentUser} activeItem="videos">
     <div className="vk-videos-container">
       {/* Header */}
       <div className="vk-videos-header">
+        {uploadState.active && (
+          <div className={`vk-upload-status vk-upload-status-${uploadState.status}`}>
+            <div className="vk-upload-status-row">
+              <span>{uploadState.message}</span>
+              {uploadState.status === 'uploading' && <strong>{uploadState.progress}%</strong>}
+            </div>
+            {uploadState.status === 'uploading' && (
+              <div className="vk-upload-progress-track">
+                <div
+                  className="vk-upload-progress-fill"
+                  style={{ width: `${uploadState.progress}%` }}
+                ></div>
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="vk-header-main">
           <div className="vk-header-title">
             <MdVideoLibrary className="vk-header-icon" />
@@ -466,6 +739,14 @@ const Videos = ({ currentUser, isMobile }) => {
           </div>
           
           <div className="vk-view-controls">
+            <button
+              className="vk-upload-video-btn"
+              onClick={() => navigate('/videos/upload')}
+              title="Загрузить видео"
+            >
+              <FiPlus />
+              Загрузить
+            </button>
             <button 
               className={`vk-view-btn ${viewMode === 'grid' ? 'active' : ''}`}
               onClick={() => setViewMode('grid')}
@@ -486,236 +767,148 @@ const Videos = ({ currentUser, isMobile }) => {
 
       {/* Main Content */}
       <div className="vk-videos-content">
-        {/* Video Player */}
-        {currentVideo && (
-          <div 
-            className="vk-video-player-wrapper"
-            ref={containerRef}
-            onDoubleClick={toggleFullscreen}
-          >
-            <div className="vk-video-player">
-              {/* Video Element */}
-              <video
-                ref={videoRef}
-                src={currentVideo.video_url}
-                className="vk-video-element"
-                onTimeUpdate={handleTimeUpdate}
-                onLoadedMetadata={handleTimeUpdate}
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
-                onClick={handlePlayPause}
-              />
-              
-              {/* Video Overlay Controls */}
-              <div 
-                className={`vk-video-overlay ${showControls ? 'show' : ''}`}
-                onClick={(e) => e.stopPropagation()}
+        {isPlayerOpen && currentVideo && (
+          <div className="vk-video-modal-overlay" onClick={closePlayerModal}>
+            <div className="vk-video-modal" onClick={(e) => e.stopPropagation()}>
+              <button className="vk-video-modal-close" onClick={closePlayerModal}>×</button>
+
+              <div
+                className="vk-video-player-wrapper"
+                ref={containerRef}
+                onDoubleClick={toggleFullscreen}
               >
-                {/* Play/Pause Button */}
-                <button 
-                  className="vk-video-play-btn"
-                  onClick={handlePlayPause}
-                >
-                  {isPlaying ? <FiPause /> : <FiPlay />}
-                </button>
-                
-                {/* Video Controls Bar */}
-                <div className="vk-video-controls">
-                  {/* Progress Bar */}
-                  <div 
-                    className="vk-progress-container"
-                    ref={progressRef}
-                    onClick={handleProgressClick}
+                <div className="vk-video-player">
+                  <video
+                    ref={videoRef}
+                    src={currentVideo.video_url}
+                    poster={currentVideo.thumbnail_url || undefined}
+                    preload="auto"
+                    className="vk-video-element"
+                    onTimeUpdate={handleTimeUpdate}
+                    onLoadedMetadata={handleTimeUpdate}
+                    onLoadedData={() => setIsBuffering(false)}
+                    onCanPlay={() => setIsBuffering(false)}
+                    onWaiting={() => setIsBuffering(true)}
+                    onPlay={() => {
+                      setIsPlaying(true);
+                      setIsBuffering(false);
+                      trackVideoView(currentVideo);
+                    }}
+                    onPause={() => setIsPlaying(false)}
+                    onEnded={() => setIsPlaying(false)}
+                    onClick={handlePlayPause}
+                    autoPlay
+                  />
+
+                  {isBuffering && (
+                    <div className="vk-video-loading-overlay">
+                      <div className="vk-loading-spinner"></div>
+                    </div>
+                  )}
+
+                  <div
+                    className={`vk-video-overlay ${showControls ? 'show' : ''}`}
+                    onClick={(e) => e.stopPropagation()}
                   >
-                    <div 
-                      className="vk-progress-bar"
-                      style={{ width: `${(currentTime / duration) * 100 || 0}%` }}
-                    ></div>
-                    <div 
-                      className="vk-progress-thumb"
-                      style={{ left: `${(currentTime / duration) * 100 || 0}%` }}
-                    ></div>
-                    <div className="vk-buffer-bar"></div>
-                  </div>
-                  
-                  {/* Time and Controls */}
-                  <div className="vk-controls-bottom">
-                    <div className="vk-time-info">
-                      <span className="vk-current-time">{formatTime(currentTime)}</span>
-                      <span className="vk-time-separator">/</span>
-                      <span className="vk-duration">{formatTime(duration)}</span>
-                    </div>
-                    
-                    <div className="vk-controls-left">
-                      <button 
-                        className="vk-control-btn"
-                        onClick={handlePlayPause}
-                      >
-                        {isPlaying ? <FiPause /> : <FiPlay />}
+                    {!isPlaying && (
+                      <button className="vk-video-play-btn" onClick={handlePlayPause}>
+                        <FiPlay />
                       </button>
-                      
-                      <div className="vk-volume-control">
-                        <button 
-                          className="vk-control-btn"
-                          onClick={toggleMute}
-                        >
-                          {isMuted || volume === 0 ? <FiVolumeX /> : <FiVolume2 />}
-                        </button>
-                        <input
-                          type="range"
-                          min="0"
-                          max="1"
-                          step="0.01"
-                          value={volume}
-                          onChange={handleVolumeChange}
-                          className="vk-volume-slider"
-                        />
+                    )}
+
+                    <div className="vk-video-controls">
+                      <div className="vk-progress-container" ref={progressRef} onClick={handleProgressClick}>
+                        <div
+                          className="vk-progress-bar"
+                          style={{ width: `${(currentTime / duration) * 100 || 0}%` }}
+                        ></div>
+                        <div
+                          className="vk-progress-thumb"
+                          style={{ left: `${(currentTime / duration) * 100 || 0}%` }}
+                        ></div>
+                        <div className="vk-buffer-bar"></div>
                       </div>
-                    </div>
-                    
-                    <div className="vk-controls-right">
-                      <select 
-                        className="vk-playback-rate"
-                        value={playbackRate}
-                        onChange={(e) => handlePlaybackRateChange(parseFloat(e.target.value))}
-                      >
-                        <option value="0.25">0.25x</option>
-                        <option value="0.5">0.5x</option>
-                        <option value="0.75">0.75x</option>
-                        <option value="1.0">1x</option>
-                        <option value="1.25">1.25x</option>
-                        <option value="1.5">1.5x</option>
-                        <option value="2.0">2x</option>
-                      </select>
-                      
-                      <button 
-                        className="vk-control-btn"
-                        onClick={togglePictureInPicture}
-                        title="Картинка в картинке"
-                      >
-                        <PiPictureInPictureBold />
-                      </button>
-                      
-                      <button 
-                        className="vk-control-btn"
-                        onClick={toggleFullscreen}
-                        title={isFullscreen ? 'Выйти из полноэкранного режима' : 'Полноэкранный режим'}
-                      >
-                        {isFullscreen ? <FiMinimize /> : <FiMaximize />}
-                      </button>
-                      
-                      <button className="vk-control-btn settings-btn">
-                        <FiSettings />
-                        <div className="vk-settings-menu">
-                          <div className="vk-settings-title">Настройки</div>
-                          <div className="vk-quality-settings">
-                            <div className="vk-settings-label">Качество</div>
-                            <div className="vk-quality-options">
-                              {['auto', '1080p', '720p', '480p', '360p'].map(q => (
-                                <button
-                                  key={q}
-                                  className={`vk-quality-btn ${quality === q ? 'active' : ''}`}
-                                  onClick={() => handleQualityChange(q)}
-                                >
-                                  <MdHighQuality />
-                                  {q === 'auto' ? 'Авто' : q}
-                                </button>
-                              ))}
-                            </div>
+
+                      <div className="vk-controls-bottom">
+                        <div className="vk-time-info">
+                          <span className="vk-current-time">{formatTime(currentTime)}</span>
+                          <span className="vk-time-separator">/</span>
+                          <span className="vk-duration">{formatTime(duration)}</span>
+                        </div>
+
+                        <div className="vk-controls-left">
+                          <button className="vk-control-btn" onClick={handlePlayPause}>
+                            {isPlaying ? <FiPause /> : <FiPlay />}
+                          </button>
+
+                          <div className="vk-volume-control">
+                            <button className="vk-control-btn" onClick={toggleMute}>
+                              {isMuted || volume === 0 ? <FiVolumeX /> : <FiVolume2 />}
+                            </button>
+                            <input
+                              type="range"
+                              min="0"
+                              max="1"
+                              step="0.01"
+                              value={volume}
+                              onChange={handleVolumeChange}
+                              className="vk-volume-slider"
+                            />
                           </div>
                         </div>
-                      </button>
+
+                        <div className="vk-controls-right">
+                          <select
+                            className="vk-playback-rate"
+                            value={playbackRate}
+                            onChange={(e) => handlePlaybackRateChange(parseFloat(e.target.value))}
+                          >
+                            <option value="0.25">0.25x</option>
+                            <option value="0.5">0.5x</option>
+                            <option value="0.75">0.75x</option>
+                            <option value="1.0">1x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                            <option value="2.0">2x</option>
+                          </select>
+
+                          <button className="vk-control-btn" onClick={togglePictureInPicture} title="Картинка в картинке">
+                            <PiPictureInPictureBold />
+                          </button>
+
+                          <button
+                            className="vk-control-btn"
+                            onClick={toggleFullscreen}
+                            title={isFullscreen ? 'Выйти из полноэкранного режима' : 'Полноэкранный режим'}
+                          >
+                            {isFullscreen ? <FiMinimize /> : <FiMaximize />}
+                          </button>
+
+                          <button className="vk-control-btn settings-btn">
+                            <FiSettings />
+                            <div className="vk-settings-menu">
+                              <div className="vk-settings-title">Настройки</div>
+                              <div className="vk-quality-settings">
+                                <div className="vk-settings-label">Качество</div>
+                                <div className="vk-quality-options">
+                                  {['auto', '1080p', '720p', '480p', '360p'].map(q => (
+                                    <button
+                                      key={q}
+                                      className={`vk-quality-btn ${quality === q ? 'active' : ''}`}
+                                      onClick={() => handleQualityChange(q)}
+                                    >
+                                      <MdHighQuality />
+                                      {q === 'auto' ? 'Авто' : q}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            </div>
-            
-            {/* Video Info */}
-            <div className="vk-video-info">
-              <h2 className="vk-video-title">{currentVideo.title}</h2>
-              
-              <div className="vk-video-meta">
-                <div className="vk-video-stats">
-                  <div className="vk-stat">
-                    <FiEye className="vk-stat-icon" />
-                    <span>{formatCount(currentVideo.views_count)} просмотров</span>
-                  </div>
-                  <div className="vk-stat">
-                    <FiClock className="vk-stat-icon" />
-                    <span>{formatDate(currentVideo.uploaded_at)}</span>
-                  </div>
-                  <div className="vk-stat">
-                    {currentVideo.category && (
-                      <span className="vk-category-badge">{currentVideo.category}</span>
-                    )}
-                  </div>
-                </div>
-                
-                <div className="vk-video-actions">
-                  <button 
-                    className={`vk-action-btn ${likedVideos.has(currentVideo.post_id) || currentVideo.is_liked ? 'liked' : ''}`}
-                    onClick={() => toggleLike(currentVideo.post_id)}
-                  >
-                    {likedVideos.has(currentVideo.post_id) || currentVideo.is_liked ? (
-                      <BsHeartFill className="vk-action-icon" />
-                    ) : (
-                      <FiHeart className="vk-action-icon" />
-                    )}
-                    <span>{formatCount(currentVideo.likes_count)}</span>
-                  </button>
-                  
-                  <button 
-                    className="vk-action-btn"
-                    onClick={() => handleShare(currentVideo)}
-                  >
-                    <FiShare2 className="vk-action-icon" />
-                    <span>{formatCount(currentVideo.shares_count)}</span>
-                  </button>
-                  
-                  <button 
-                    className="vk-action-btn"
-                    onClick={() => handleDownload(currentVideo)}
-                  >
-                    <FiDownload className="vk-action-icon" />
-                    <span>Скачать</span>
-                  </button>
-                  
-                  <div className="vk-add-to-playlist">
-                    <select 
-                      className="vk-playlist-select"
-                      onChange={(e) => handleAddToPlaylist(parseInt(e.target.value), currentVideo.post_id)}
-                      defaultValue=""
-                    >
-                      <option value="" disabled>Добавить в плейлист...</option>
-                      {playlists.map(playlist => (
-                        <option key={playlist.id} value={playlist.id}>
-                          {playlist.name} ({playlist.count})
-                        </option>
-                      ))}
-                    </select>
-                    <button className="vk-add-btn">
-                      <FiPlus />
-                    </button>
-                  </div>
-                </div>
-              </div>
-              
-              {currentVideo.description && (
-                <div className="vk-video-description">
-                  <p>{currentVideo.description}</p>
-                </div>
-              )}
-              
-              {/* Author Info */}
-              <div className="vk-author-info">
-                <div className="vk-author-avatar">
-                  <FiUser className="vk-avatar-icon" />
-                </div>
-                <div className="vk-author-details">
-                  <div className="vk-author-name">{currentVideo.author_name}</div>
-                  <button className="vk-subscribe-btn">Подписаться</button>
                 </div>
               </div>
             </div>
@@ -726,23 +919,23 @@ const Videos = ({ currentUser, isMobile }) => {
         <div className="vk-videos-list-section">
           <div className="vk-section-header">
             <h3>
-              {currentVideo ? 'Рекомендуем посмотреть' : 'Все видео'}
+              Все видео
               <span className="vk-videos-count"> ({filteredVideos.length})</span>
             </h3>
             
             {categories.length > 0 && (
               <div className="vk-categories-filter">
                 <button 
-                  className={`vk-category-btn ${!searchQuery ? 'active' : ''}`}
-                  onClick={() => setSearchQuery('')}
+                  className={`vk-category-btn ${selectedCategory === 'all' ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory('all')}
                 >
                   Все
                 </button>
                 {categories.map(category => (
                   <button
                     key={category}
-                    className={`vk-category-btn ${searchQuery === category ? 'active' : ''}`}
-                    onClick={() => setSearchQuery(category)}
+                    className={`vk-category-btn ${selectedCategory === category ? 'active' : ''}`}
+                    onClick={() => setSelectedCategory(category)}
                   >
                     {category}
                   </button>
@@ -773,12 +966,11 @@ const Videos = ({ currentUser, isMobile }) => {
             <div className="vk-videos-empty">
               <MdVideoLibrary className="vk-empty-icon" />
               <h4>Видео не найдены</h4>
-              <p>{searchQuery ? 'Попробуйте другой запрос' : 'Начните добавлять видео в постах'}</p>
+              <p>{searchQuery || selectedCategory !== 'all' ? 'Попробуйте другой фильтр' : 'Начните добавлять видео в постах'}</p>
             </div>
           ) : (
             <div className={`vk-videos-${viewMode}`}>
               {filteredVideos
-                .filter(video => video.post_id !== currentVideo?.post_id)
                 .map((video, index) => (
                   <div 
                     key={video.post_id} 
@@ -845,6 +1037,17 @@ const Videos = ({ currentUser, isMobile }) => {
                           )}
                           <span>{formatCount(video.likes_count)}</span>
                         </button>
+
+                        <button
+                          className="vk-more-btn vk-bookmark-btn"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleBookmark(video.post_id);
+                          }}
+                          title={bookmarkedVideos.has(video.post_id) || video.is_bookmarked ? 'Убрать из закладок' : 'Добавить в закладки'}
+                        >
+                          {bookmarkedVideos.has(video.post_id) || video.is_bookmarked ? <BsBookmarkFill /> : <FiBookmark />}
+                        </button>
                         
                         <button 
                           className="vk-more-btn"
@@ -865,6 +1068,7 @@ const Videos = ({ currentUser, isMobile }) => {
         </div>
       </div>
     </div>
+    </SocialSidebarLayout>
   );
 };
 
