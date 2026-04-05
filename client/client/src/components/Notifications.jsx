@@ -107,7 +107,7 @@ const Notifications = ({ currentUser, socket }) => {
   };
 
   return (
-    <div className="friends-page">
+    <div className="friends-page notifications-page">
       {/* Sidebar */}
       <div className="friends-sidebar">
         {currentUser && (
@@ -211,7 +211,7 @@ const Notifications = ({ currentUser, socket }) => {
           </div>
         </header>
 
-        <div className="notifications-content">
+        <div className="notifications">
           <div className="notifications-header">
             <h3>Уведомления</h3>
             {unreadCount > 0 && (

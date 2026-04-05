@@ -14,8 +14,10 @@ const ChatSelector = ({ currentUser }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [modalSearchQuery, setModalSearchQuery] = useState('');
   const [users, setUsers] = useState([]);
   const [showUserSearch, setShowUserSearch] = useState(false);
+  const [isSearchingUsers, setIsSearchingUsers] = useState(false);
   const [userAvatars, setUserAvatars] = useState({});
   const [userStatuses, setUserStatuses] = useState({});
   const [socket, setSocket] = useState(null);
@@ -56,6 +58,21 @@ const ChatSelector = ({ currentUser }) => {
     };
     loadCurrentUserAvatar();
   }, [currentUser?.user_id, API_BASE_URL]);
+
+  useEffect(() => {
+    if (!showUserSearch) return;
+
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setShowUserSearch(false);
+        setModalSearchQuery('');
+        setUsers([]);
+      }
+    };
+
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [showUserSearch]);
 
   const handleProfileClick = () => {
     navigate(`/profile/${currentUser?.user_id}`);
@@ -174,6 +191,7 @@ const ChatSelector = ({ currentUser }) => {
     }
 
     try {
+      setIsSearchingUsers(true);
       const response = await fetch(`${API_BASE_URL}/users/search/${encodeURIComponent(query)}`);
       if (!response.ok) throw new Error('Ошибка поиска пользователей');
       const data = await response.json();
@@ -189,6 +207,8 @@ const ChatSelector = ({ currentUser }) => {
     } catch (error) {
       console.error('Ошибка поиска пользователей:', error);
       setError('Ошибка поиска пользователей');
+    } finally {
+      setIsSearchingUsers(false);
     }
   };
 
@@ -238,7 +258,7 @@ const ChatSelector = ({ currentUser }) => {
         
         const newChat = await response.json();
         setShowUserSearch(false);
-        setSearchQuery('');
+        setModalSearchQuery('');
         setUsers([]);
         navigate(`/chat/${newChat.chat_id}`);
       }
@@ -326,6 +346,15 @@ const ChatSelector = ({ currentUser }) => {
     }
     return null;
   };
+
+  const filteredChats = chats.filter((chat) => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return true;
+
+    const participantName = getOtherParticipants(chat).toLowerCase();
+    const lastMessage = (chat.last_message || '').toLowerCase();
+    return participantName.includes(query) || lastMessage.includes(query);
+  });
 
   const renderAvatar = (chat) => {
     const avatarUrl = getParticipantAvatar(chat);
@@ -433,20 +462,33 @@ const ChatSelector = ({ currentUser }) => {
       <div className="friends-main">
         <div className="friends-header">
           <h1>Сообщения</h1>
-          
-          <div className="search-box">
-            <FiSearch className="search-icon" />
-            <input 
-              type="text" 
-              placeholder="Поиск сообщений..."
-              className="search-input"
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                searchUsers(e.target.value);
+
+          <div className="chat-header-controls">
+            <div className="search-box">
+              <FiSearch className="search-icon" />
+              <input 
+                type="text" 
+                placeholder="Поиск сообщений..."
+                className="search-input"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                }}
+              />
+            </div>
+
+            <button
+              type="button"
+              className="new-chat-btn"
+              onClick={() => {
+                setShowUserSearch(true);
+                setModalSearchQuery('');
+                setUsers([]);
               }}
-              onClick={() => setShowUserSearch(true)}
-            />
+            >
+              <FiPlus />
+              Новый чат
+            </button>
           </div>
         </div>
 
@@ -457,20 +499,24 @@ const ChatSelector = ({ currentUser }) => {
                 <div className="loading-spinner"></div>
                 <p>Загружаем сообщения...</p>
               </div>
-            ) : chats.length === 0 ? (
+            ) : filteredChats.length === 0 ? (
               <div className="empty-state">
                 <div className="empty-icon">💬</div>
                 <h2>Нет сообщений</h2>
                 <p>Начните общение, создав новый чат</p>
                 <button 
                   className="primary-btn"
-                  onClick={() => setShowUserSearch(true)}
+                  onClick={() => {
+                    setShowUserSearch(true);
+                    setModalSearchQuery('');
+                    setUsers([]);
+                  }}
                 >
                   <FiPlus /> Начать общение
                 </button>
               </div>
             ) : (
-              chats.map(chat => (
+              filteredChats.map(chat => (
                 <div 
                   key={chat.chat_id}
                   className="chat-item"
@@ -513,15 +559,22 @@ const ChatSelector = ({ currentUser }) => {
 
       {/* Модальное окно поиска */}
       {showUserSearch && (
-        <div className="vk-modal-overlay">
-          <div className="vk-modal">
+        <div
+          className="vk-modal-overlay"
+          onClick={() => {
+            setShowUserSearch(false);
+            setModalSearchQuery('');
+            setUsers([]);
+          }}
+        >
+          <div className="vk-modal" onClick={(e) => e.stopPropagation()}>
             <div className="vk-modal-header">
               <h3>Новый чат</h3>
               <button 
                 className="vk-modal-close"
                 onClick={() => {
                   setShowUserSearch(false);
-                  setSearchQuery('');
+                  setModalSearchQuery('');
                   setUsers([]);
                 }}
               >
@@ -530,15 +583,15 @@ const ChatSelector = ({ currentUser }) => {
             </div>
             
             <div className="vk-modal-content">
-              <div className="search-box">
-                <FiSearch className="search-icon" />
+              <div className="modal-search-box">
+                <FiSearch className="modal-search-icon" />
                 <input
                   type="text"
                   placeholder="Введите имя или email..."
-                  className="search-input"
-                  value={searchQuery}
+                  className="modal-search-input"
+                  value={modalSearchQuery}
                   onChange={(e) => {
-                    setSearchQuery(e.target.value);
+                    setModalSearchQuery(e.target.value);
                     searchUsers(e.target.value);
                   }}
                   autoFocus
@@ -546,7 +599,12 @@ const ChatSelector = ({ currentUser }) => {
               </div>
               
               <div className="search-results">
-                {users.length > 0 ? (
+                {isSearchingUsers ? (
+                  <div className="modal-empty-state">
+                    <div className="loading-spinner"></div>
+                    <p>Ищем пользователей...</p>
+                  </div>
+                ) : users.length > 0 ? (
                   <div className="users-grid">
                     {users.map(user => (
                       <div 
@@ -574,15 +632,13 @@ const ChatSelector = ({ currentUser }) => {
                       </div>
                     ))}
                   </div>
-                ) : searchQuery.trim() ? (
-                  <div className="empty-state">
-                    <div className="empty-icon">🔍</div>
+                ) : modalSearchQuery.trim() ? (
+                  <div className="modal-empty-state">
                     <h3>Пользователи не найдены</h3>
                     <p>Попробуйте другой запрос</p>
                   </div>
                 ) : (
-                  <div className="empty-state">
-                    <div className="empty-icon">💬</div>
+                  <div className="modal-empty-state">
                     <h3>Начните поиск</h3>
                     <p>Введите имя или email пользователя</p>
                   </div>

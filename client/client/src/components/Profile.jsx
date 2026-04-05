@@ -960,7 +960,7 @@ const Profile = ({ currentUser }) => {
   }
 
   return (
-    <div className="friends-page">
+    <div className="friends-page profile-page">
       {/* Sidebar */}
       <div className="friends-sidebar">
         {currentUser && (

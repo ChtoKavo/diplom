@@ -19,6 +19,14 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
 
   const API_BASE_URL = 'http://151.247.196.66:5001';
 
+  const renderBackground = () => (
+    <div className="register-background" aria-hidden="true">
+      <div className="sphere-1"></div>
+      <div className="sphere-2"></div>
+      <div className="sphere-3"></div>
+    </div>
+  );
+
   // Категории для выбора
   const availableCategories = [
     { id: 1, name: 'Искусство', icon: '🎨' },
@@ -202,7 +210,8 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
 
   const renderPersonalInfoForm = () => (
     <div className="register-container">
-      <div className="header-sphere1">
+      {renderBackground()}
+      <div className="header-sphere">
         <div className="header-content">
           <button 
             className="back-button"
@@ -300,7 +309,8 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
 
   const renderCredentialsForm = () => (
     <div className="register-container">
-      <div className="header-sphere1">
+      {renderBackground()}
+      <div className="header-sphere">
         <div className="header-content">
           <button 
             className="back-button"
@@ -381,7 +391,8 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
 
   const renderCategoriesForm = () => (
     <div className="register-container">
-      <div className="header-sphere1">
+      {renderBackground()}
+      <div className="header-sphere">
         <div className="header-content">
           <button 
             className="back-button"
@@ -395,7 +406,7 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
         </div>
       </div>
       
-      <div className="register-form">
+      <div className="register-form categories-step-form">
         <div className="categories-header">
           <div className="categories-description">
             Выберите категории, которые вас интересуют:
@@ -453,7 +464,8 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
 
     return (
       <div className="register-container">
-        <div className="header-sphere1">
+        {renderBackground()}
+        <div className="header-sphere">
           <div className="header-content">
             <button 
               className="back-button"

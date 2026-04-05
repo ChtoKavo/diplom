@@ -56,12 +56,12 @@ const Login = ({ onLogin, onSwitchToRegister }) => {
   return (
     <div className="login-container">
       <div className="login-background">
-        <div className="sphere-12"></div>
-        <div className="sphere-22"></div>
-        <div className="sphere-32"></div>
+        <div className="sphere-1"></div>
+        <div className="sphere-2"></div>
+        <div className="sphere-3"></div>
       </div>
       
-      <div className="header-sphere1">
+      <div className="header-sphere">
         <div className="header-content">
           <h1 className="login-title">Вход</h1>
         </div>

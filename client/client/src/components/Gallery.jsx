@@ -981,9 +981,9 @@ const ImageModal = ({
 
   return (
     <div className="vk-image-modal" onClick={onClose}>
-      <div className="vk-modal-content" onClick={(e) => e.stopPropagation()}>
+      <div className="vk-gallery-modal-content" onClick={(e) => e.stopPropagation()}>
         {/* Close Button */}
-        <button className="vk-modal-close" onClick={onClose}>
+        <button className="vk-gallery-modal-close" onClick={onClose}>
           <FiX />
         </button>
 

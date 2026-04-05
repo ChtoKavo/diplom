@@ -209,6 +209,15 @@ html, body {
         inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
+.login-form::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 167, 5, 0.12);
+    pointer-events: none;
+}
+
 @keyframes formSlideIn {
     from {
         opacity: 0;
@@ -392,6 +401,10 @@ html, body {
     transition: width 0.3s ease;
 }
 
+.header-content {
+    box-shadow: 0 10px 28px rgba(45, 42, 60, 0.12);
+}
+
 .forgot-link:hover {
     color: #ff8c00;
 }
@@ -411,6 +424,7 @@ html, body {
     border-radius: 50px;
     font-size: 16px;
     font-weight: 700;
+    letter-spacing: 0.2px;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     margin-top: 20px;

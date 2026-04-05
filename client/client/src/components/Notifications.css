@@ -148,6 +148,11 @@
 }
 
 /* ===== MAIN CONTAINER ===== */
+.notifications-page .vk-main-content {
+  margin-left: 320px !important;
+  width: calc(100% - 320px);
+}
+
 .notifications {
   display: flex;
   flex-direction: column;
@@ -894,7 +899,38 @@
 }
 
 /* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1700px) {
+  .notifications-page.friends-page {
+    display: block !important;
+    min-height: auto !important;
+  }
+
+  .notifications-page .friends-sidebar {
+    display: none !important;
+  }
+
+  .notifications-page .vk-main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 16px 20px !important;
+    height: auto !important;
+    min-height: calc(100vh - 80px) !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .notifications {
+    margin: var(--space-lg) auto !important;
+    max-width: 1180px !important;
+  }
+}
+
 @media (max-width: 1024px) {
+  .notifications-page .vk-main-content {
+    margin-left: 0 !important;
+    padding: var(--space-lg);
+  }
+
   .notifications {
     margin: var(--space-lg);
     max-width: none;

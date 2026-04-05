@@ -52,9 +52,11 @@
 
   .social-layout-scope .friends-main {
     margin-left: 0;
-    min-height: auto;
-    max-height: none;
-    overflow: visible;
+    min-height: calc(100vh - 96px);
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
     padding-bottom: 0;
   }
 }

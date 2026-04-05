@@ -848,6 +848,7 @@ html, body {
 /* Стили для формы подтверждения */
 .confirm-form {
   max-width: 500px !important;
+    margin-top: 78px !important;
 }
 
 .confirm-header {
@@ -976,6 +977,194 @@ html, body {
 
 .confirm-terms {
   margin: 0 !important;
+}
+
+/* ===== VISUAL POLISH (NO COLOR CHANGE) ===== */
+.register-form {
+    position: relative;
+    isolation: isolate;
+}
+
+.register-form::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 22px;
+    pointer-events: none;
+    border: 1px solid rgba(255, 167, 5, 0.12);
+    z-index: -1;
+}
+
+.register-form .register-button,
+.register-form .confirm-button {
+    letter-spacing: 0.2px;
+}
+
+.categories-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 0 2px;
+}
+
+.categories-description {
+    margin: 0;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.selected-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 126px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2D2A3C;
+    background: rgba(255, 167, 5, 0.14);
+    border: 1px solid rgba(255, 167, 5, 0.28);
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+}
+
+.categories-step-form {
+    margin-top: 78px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .selected-count {
+        color: #ffe6b5;
+        background: rgba(255, 167, 5, 0.22);
+        border-color: rgba(255, 167, 5, 0.5);
+        text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    }
+}
+
+.categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.category-card {
+    position: relative;
+    min-height: 106px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 167, 5, 0.26);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(245, 245, 245, 0.96));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 8px 18px rgba(45, 42, 60, 0.08);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 167, 5, 0.52);
+    box-shadow: 0 14px 26px rgba(255, 167, 5, 0.16);
+}
+
+.category-card.selected {
+    background: linear-gradient(135deg, #FFA705 0%, #ff8c00 100%);
+    border-color: transparent;
+    box-shadow: 0 16px 30px rgba(255, 167, 5, 0.34);
+}
+
+.category-card .category-icon {
+    font-size: 30px;
+    line-height: 1;
+    margin: 0;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+}
+
+.category-card .category-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    color: #2D2A3C;
+}
+
+.category-card.selected .category-name {
+    color: #ffffff;
+}
+
+.category-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFA705;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 576px) {
+    .categories-step-form {
+        margin-top: 70px;
+    }
+
+    .confirm-form {
+        margin-top: 70px !important;
+    }
+
+    .categories-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .selected-count {
+        min-width: 0;
+        height: 30px;
+        padding: 0 10px;
+    }
+
+    .categories-grid {
+        gap: 10px;
+    }
+
+    .category-card {
+        min-height: 92px;
+        padding: 12px 8px;
+    }
+
+    .category-card .category-icon {
+        font-size: 24px;
+    }
+
+    .category-card .category-name {
+        font-size: 13px;
+    }
 }
 
 .terms-text {

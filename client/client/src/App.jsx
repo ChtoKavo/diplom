@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation, Link } from 'react-router-dom';
+import { FiImage, FiVideo, FiBookmark } from 'react-icons/fi';
 import Login from './components/Login';
 import Register from './components/Register';
 import ChatSelector from './components/ChatSelector';
@@ -16,6 +17,7 @@ import Videos from './components/Videos';
 import { VideoUpload } from './components/VideoUpload';
 import Bookmarks from './components/Bookmarks';
 import ProfileEdit from './components/ProfileEdit';
+import { FiLogOut } from 'react-icons/fi';
 import './App.css';
 
 // Image paths for public assets
@@ -86,12 +88,12 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
     else if (path === '/admin') setActiveTab('admin');
   }, [location.pathname, setActiveTab]);
 
-  // Автоматически закрываем сайдбар при навигации на мобильных устройствах
+  // Автоматически закрываем сайдбар только при смене маршрута на мобильных устройствах
   useEffect(() => {
-    if (isMobile && sidebarOpen) {
+    if (isMobile) {
       setSidebarOpen(false);
     }
-  }, [location.pathname, isMobile, sidebarOpen, setSidebarOpen]);
+  }, [location.pathname, isMobile, setSidebarOpen]);
 
   // Обработчик для просмотра профилей других пользователей
   const handleViewProfile = (userId) => {
@@ -184,7 +186,10 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
             {isMobile && (
               <button 
                 className="sidebar-toggle"
-                onClick={() => setSidebarOpen(true)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSidebarOpen(prev => !prev);
+                }}
                 title="Меню"
               >
                 <span className="toggle-icon">☰</span>
@@ -274,9 +279,11 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
               </div>
             )}
 
-            <button onClick={handleLogout} className="logout-btn" title="Выход">
-              🚪
-            </button>
+            {!isMobile && (
+              <button onClick={handleLogout} className="logout-btn" title="Выход">
+                <FiLogOut />
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -367,6 +374,27 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
             <span className="sidebar-icon"><img src={Notification} alt="" /></span>
             <span className="sidebar-label">Уведомления</span>
           </button>
+          <button
+            className={`sidebar-item ${activeTab === 'gallery' ? 'active' : ''}`}
+            onClick={() => navigate('/gallery')}
+          >
+            <span className="sidebar-icon"><FiImage /></span>
+            <span className="sidebar-label">Фотографии</span>
+          </button>
+          <button
+            className={`sidebar-item ${activeTab === 'videos' ? 'active' : ''}`}
+            onClick={() => navigate('/videos')}
+          >
+            <span className="sidebar-icon"><FiVideo /></span>
+            <span className="sidebar-label">Видео</span>
+          </button>
+          <button
+            className={`sidebar-item ${activeTab === 'bookmarks' ? 'active' : ''}`}
+            onClick={() => navigate('/bookmarks')}
+          >
+            <span className="sidebar-icon"><FiBookmark /></span>
+            <span className="sidebar-label">Закладки</span>
+          </button>
           <button 
             className={`sidebar-item ${activeTab === 'profile' ? 'active' : ''}`}
             onClick={handleViewMyProfile}
@@ -383,6 +411,14 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
               <span className="sidebar-label">Админ-панель</span>
             </button>
           )}
+
+          <button
+            className="sidebar-item logout-item"
+            onClick={handleLogout}
+          >
+            <span className="sidebar-icon"><FiLogOut /></span>
+            <span className="sidebar-label">Выход</span>
+          </button>
         </nav>
       </aside>
 
