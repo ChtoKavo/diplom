@@ -9,15 +9,15 @@
   --primary-soft-bg: rgba(255, 107, 53, 0.1);
   
   /* Background Colors */
-  --bg-primary: #1a1a2e;
-  --bg-secondary: #16213e;
-  --bg-tertiary: #0f3460;
-  --bg-hover: #1e2a47;
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-tertiary: #1a1a24;
+  --bg-hover: #22222e;
   
   /* Text Colors */
   --text-primary: #ffffff;
-  --text-secondary: #b8b9c0;
-  --text-muted: #8a8d96;
+  --text-secondary: #a0a0b0;
+  --text-muted: #707080;
   
   /* Status Colors */
   --like-color: #e53e3e;
@@ -30,8 +30,8 @@
   --friend-accept-bg: rgba(214, 158, 46, 0.15);
   
   /* UI Elements */
-  --border-color: #2a2a3c;
-  --border-light: #2d2a3c;
+  --border-color: #2a2a35;
+  --border-light: #2d2a35;
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.2);
   --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.3);
@@ -68,20 +68,6 @@
   --z-modal: 200;
   --z-tooltip: 300;
   --z-toast: 400;
-}
-
-/* ===== DARK THEME ENHANCEMENTS ===== */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-tertiary: #1a1a24;
-    --bg-hover: #22222e;
-    --border-color: #2a2a35;
-    --text-primary: #ffffff;
-    --text-secondary: #a0a0b0;
-    --text-muted: #707080;
-  }
 }
 
 /* ===== ANIMATIONS ===== */

@@ -1304,7 +1304,6 @@
 }
 
 /* 19. ТЕМНАЯ ТЕМА */
-@media (prefers-color-scheme: dark) {
     .feed {
         background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
     }

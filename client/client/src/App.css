@@ -46,8 +46,7 @@ body {
 }
 
 /* 🌙 Темная тема (унифицирована с основным цветом) */
-@media (prefers-color-scheme: dark) {
-  :root {
+:root {
     --primary-dark: #1E1E1ECC;
     --primary-darker: #1A1A1ACC;
     --primary-light: #2A2A2ACC;
@@ -63,12 +62,11 @@ body {
     --border-hover: rgba(255, 255, 255, 0.15);
     --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.4);
     --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.5);
-  }
-  
-  body {
+}
+
+body {
     background-color: #1E1E1E;
     color: var(--text-primary);
-  }
 }
 
 /* Ensure paragraphs are left-aligned by default */

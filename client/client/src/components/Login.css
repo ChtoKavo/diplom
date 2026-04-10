@@ -30,7 +30,7 @@ html, body {
     align-items: center;
     height: 100vh;
     width: 100vw;
-    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    background: linear-gradient(135deg, #07101f 0%, #0e1529 100%);
     overflow: hidden;
 }
 
@@ -62,7 +62,7 @@ html, body {
 .sphere-1 {
     height: 800px;
     width: 800px;
-    background: radial-gradient(circle at 30% 30%, #2D2A3C 0%, #3a3750 50%, #2D2A3C 100%);
+    background: radial-gradient(circle at 30% 30%, #131a2c 0%, #19203d 50%, #131a2c 100%);
     z-index: 3;
     animation-delay: 0s;
 }
@@ -70,7 +70,7 @@ html, body {
 .sphere-2 {
     height: 1000px;
     width: 1000px;
-    background: radial-gradient(circle at 70% 70%, #D3D3D3 0%, #e0e0e0 50%, #D3D3D3 100%);
+    background: radial-gradient(circle at 70% 70%, rgba(9, 18, 38, 0.85) 0%, rgba(20, 32, 59, 0.6) 50%, rgba(9, 18, 38, 0.9) 100%);
     z-index: 2;
     animation-delay: -5s;
 }
@@ -78,7 +78,7 @@ html, body {
 .sphere-3 {
     height: 1200px;
     width: 1200px;
-    background: radial-gradient(circle at 50% 50%, #F3F3F3 0%, #ffffff 50%, #F3F3F3 100%);
+    background: radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0.95) 100%);
     z-index: 1;
     animation-delay: -10s;
 }
@@ -155,12 +155,12 @@ html, body {
     width: 100%;
     max-width: 420px;
     padding: 12px 24px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(12, 20, 38, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-radius: 25px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     animation: headerSlideDown 0.6s ease;
 }
 
@@ -178,13 +178,13 @@ html, body {
 .login-title {
     font-size: 28px;
     font-weight: 800;
-    color: #2D2A3C;
+    color: #e2e8f0;
     margin: 0;
     line-height: 1.2;
     flex-grow: 1;
     text-align: center;
     letter-spacing: -0.5px;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
 /* 6. ФОРМА ВХОДА (как в регистрации) */
@@ -200,13 +200,13 @@ html, body {
     align-items: center;
     margin-top: 100px;
     animation: formSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(10, 16, 32, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 
-        0 20px 50px rgba(0, 0, 0, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        0 24px 70px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .login-form::before {
@@ -239,14 +239,14 @@ html, body {
 .form-header h2 {
     font-size: 28px;
     font-weight: 700;
-    color: #2D2A3C;
+    color: #e2e8f0;
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 }
 
 .form-header p {
     font-size: 14px;
-    color: #666276;
+    color: #a0aec0;
 }
 
 .form-header p a {
@@ -257,7 +257,7 @@ html, body {
 }
 
 .form-header p a:hover {
-    color: #ff8c00;
+    color: #ffb35b;
     text-decoration: underline;
 }
 
@@ -363,7 +363,7 @@ html, body {
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    color: #666276;
+    color: #cbd5e1;
     font-size: 14px;
     user-select: none;
 }
@@ -378,7 +378,7 @@ html, body {
 }
 
 .remember-me:hover {
-    color: #2D2A3C;
+    color: #fbd38d;
 }
 
 .forgot-link {
@@ -491,9 +491,9 @@ html, body {
 
 /* 10. СООБЩЕНИЕ ОБ ОШИБКЕ (как в регистрации) */
 .error-message {
-    color: #dc3545;
-    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
-    border: 2px solid #f5c6cb;
+    color: #ffe8e8;
+    background: linear-gradient(135deg, #2d1114 0%, #2a1319 100%);
+    border: 1px solid rgba(248, 113, 113, 0.25);
     padding: 14px;
     border-radius: 12px;
     margin: 16px 0;
@@ -502,7 +502,7 @@ html, body {
     font-size: 14px;
     font-weight: 500;
     animation: errorShake 0.4s ease-in-out;
-    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.1);
+    box-shadow: 0 6px 20px rgba(255, 87, 87, 0.18);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -510,11 +510,11 @@ html, body {
 }
 
 .error-message.success {
-    color: #155724;
-    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
-    border-color: #c3e6cb;
+    color: #e6fffa;
+    background: linear-gradient(135deg, #0f2a24 0%, #123731 100%);
+    border-color: rgba(56, 189, 248, 0.25);
     animation: successPulse 0.6s ease-in-out;
-    box-shadow: 0 4px 15px rgba(21, 87, 36, 0.1);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.18);
 }
 
 .error-message::before {
@@ -675,7 +675,6 @@ html, body {
 }
 
 /* 14. ТЕМНАЯ ТЕМА (как в регистрации) */
-@media (prefers-color-scheme: dark) {
     .login-container {
         background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
     }
@@ -724,7 +723,6 @@ html, body {
     .terms {
         color: #707080;
     }
-}
 
 /* 15. АДАПТИВНОСТЬ (как в регистрации) */
 @media (max-width: 768px) {

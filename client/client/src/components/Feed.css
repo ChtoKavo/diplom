@@ -4,34 +4,20 @@
   --orange-primary: #FFA705;
   --orange-dark: #FF8C00;
   --orange-darker: #FF7B00;
-  --vk-gray-bg: #F0F2F5;
-  --vk-white: #FFFFFF;
-  --vk-border: #E7E8EC;
-  --vk-text-primary: #000000;
-  --vk-text-secondary: #656565;
-  --vk-text-light: #939393;
+  --vk-gray-bg: #0f141e;
+  --vk-white: #1a2436;
+  --vk-border: #2a3f5f;
+  --vk-text-primary: #e2e8f0;
+  --vk-text-secondary: #a0aec0;
+  --vk-text-light: #7a8fa0;
   --vk-like-red: #FF3347;
-  --vk-shadow: 0 1px 0 0 #DCE1E6, 0 0 0 1px #E7E8EC;
-  --vk-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --vk-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 165, 5, 0.1);
+  --vk-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* 🌙 DARK THEME */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --vk-gray-bg: #0f141e;
-    --vk-white: #1a2436;
-    --vk-border: #2a3f5f;
-    --vk-text-primary: #e2e8f0;
-    --vk-text-secondary: #a0aec0;
-    --vk-text-light: #7a8fa0;
-    --vk-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 165, 5, 0.1);
-    --vk-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.6);
-  }
-  
-  body {
+body {
     background-color: #0f141e;
     color: #e2e8f0;
-  }
 }
 
 /* ===== RESET & BASE ===== */
