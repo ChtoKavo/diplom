@@ -3,7 +3,7 @@ import './Login.css';
 
 const Login = ({ onLogin, onSwitchToRegister }) => {
   const [formData, setFormData] = useState({
-    email: '',
+    login: '',
     password: ''
   });
   const [error, setError] = useState('');
@@ -25,12 +25,18 @@ const Login = ({ onLogin, onSwitchToRegister }) => {
     setError('');
 
     try {
+      const payload = {
+        login: formData.login,
+        password: formData.password,
+        email: formData.login
+      };
+
       const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(payload)
       });
 
       const data = await response.json();
@@ -72,13 +78,13 @@ const Login = ({ onLogin, onSwitchToRegister }) => {
           <div className="form-group">
             <input
               className='inputlol'
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
+              type="text"
+              id="login"
+              name="login"
+              value={formData.login}
               onChange={handleChange}
               required
-              placeholder="Введите ваш email*"
+              placeholder="Введите ваш логин*"
               disabled={loading}
             />
           </div>

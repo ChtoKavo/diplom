@@ -2181,15 +2181,16 @@ app.get('/api/chats/search', async (req, res) => {
 
         app.post('/auth/login', async (req, res) => {
           try {
-            const { email, password } = req.body;
+            const { login, username, nick, email, password } = req.body;
+            const identifier = login || username || nick || email;
             
-            if (!email || !password) {
-              return res.status(400).json({ error: 'Email и пароль обязательны' });
+            if (!identifier || !password) {
+              return res.status(400).json({ error: 'Логин и пароль обязательны' });
             }
 
             const [users] = await db.execute(
-              'SELECT user_id, name, surname, nick, email, password, role, is_confirmed FROM users WHERE email = ?',
-              [email]
+              'SELECT user_id, name, surname, nick, email, password, role, is_confirmed FROM users WHERE nick = ? OR email = ?',
+              [identifier, identifier]
             );
 
             if (users.length === 0) {

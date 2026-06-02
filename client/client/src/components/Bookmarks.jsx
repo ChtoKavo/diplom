@@ -117,7 +117,7 @@ const Bookmarks = ({ currentUser }) => {
     }
 
     if (bookmark.bookmark_type === 'video') {
-      navigate('/videos');
+      navigate('/');
       return;
     }
 

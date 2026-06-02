@@ -9,7 +9,7 @@ import Prof from '../../public/Profile.png';
 import Notification from '../../public/nofications.png';
 import { 
   FiHome, FiUsers, FiMessageCircle, FiBell,
-  FiImage, FiMusic, FiVideo, FiBookmark,
+  FiImage, FiMusic, FiBookmark,
   FiMoreVertical
 } from 'react-icons/fi';
 import useSidebarCounts from './useSidebarCounts';
@@ -39,14 +39,6 @@ const Profile = ({ currentUser }) => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [galleryLoading, setGalleryLoading] = useState(false);
   
-  // Состояние для контекстного меню
-  const [contextMenu, setContextMenu] = useState({
-    visible: false,
-    x: 0,
-    y: 0,
-    image: null
-  });
-
   const fileInputRef = useRef(null);
   const bannerInputRef = useRef(null);
   const galleryInputRef = useRef(null);
@@ -63,7 +55,7 @@ const Profile = ({ currentUser }) => {
   });
 
   const API_BASE_URL = 'http://151.247.196.66:5001';
-  const { friendsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
+  const { friendsCount, friendRequestsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
 
   // Определяем, это свой профиль или чужой - теперь используем userId из URL
   const targetUserId = userId || currentUser?.user_id;
@@ -317,56 +309,26 @@ const Profile = ({ currentUser }) => {
   };
 
   // Функции для контекстного меню
-  const handleImageRightClick = (e, image) => {
-    e.preventDefault();
-    
-    if (!isOwnProfile) return; // Только для своего профиля
-    
-    setContextMenu({
-      visible: true,
-      x: e.clientX,
-      y: e.clientY,
-      image: image
-    });
-  };
-
-  const closeContextMenu = () => {
-    setContextMenu({
-      visible: false,
-      x: 0,
-      y: 0,
-      image: null
-    });
-  };
-
-  const handleDeleteImage = async () => {
-    if (!contextMenu.image) return;
-    
-    if (!window.confirm('Вы уверены, что хотите удалить это изображение?')) {
-      closeContextMenu();
-      return;
-    }
+  const handleDeleteImage = async (imageToDelete) => {
+    const targetImage = imageToDelete || selectedImage;
+    if (!targetImage) return;
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/gallery/${contextMenu.image.gallery_id}`, {
+      const response = await fetch(`${API_BASE_URL}/api/gallery/${targetImage.gallery_id}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ userId: currentUser.user_id })
       });
-      
+
       if (response.ok) {
-        // Обновляем галерею после удаления
         loadGallery();
-        closeContextMenu();
-        
-        // Закрываем модальное окно если оно открыто
-        if (selectedImage && selectedImage.gallery_id === contextMenu.image.gallery_id) {
+
+        if (selectedImage && selectedImage.gallery_id === targetImage.gallery_id) {
           setSelectedImage(null);
         }
-        
-        // Закрываем модальное окно галереи если там не осталось фото
+
         if (gallery.length <= 1) {
           closeGalleryModal();
         }
@@ -388,20 +350,6 @@ const Profile = ({ currentUser }) => {
       checkFollowStatus();
     }
   }, [user, isOwnProfile]);
-
-  // Обработчик закрытия контекстного меню при клике вне его
-  useEffect(() => {
-    const handleClickOutside = () => {
-      if (contextMenu.visible) {
-        closeContextMenu();
-      }
-    };
-
-    document.addEventListener('click', handleClickOutside);
-    return () => {
-      document.removeEventListener('click', handleClickOutside);
-    };
-  }, [contextMenu.visible]);
 
   // Обработчики изменений в форме
   const handleGalleryImageChange = (e) => {
@@ -1001,7 +949,7 @@ const Profile = ({ currentUser }) => {
           >
             <FiUsers className="sidebar-nav-icon" />
             <span className="sidebar-nav-text">Друзья</span>
-            {friendsCount > 0 && <span className="sidebar-nav-badge">{friendsCount}</span>}
+            {friendRequestsCount > 0 && <span className="sidebar-nav-badge">{friendRequestsCount}</span>}
           </button>
           <button 
             className="sidebar-nav-item"
@@ -1028,13 +976,6 @@ const Profile = ({ currentUser }) => {
           </button>
           <button 
             className="sidebar-nav-item"
-            onClick={() => navigate('/videos')}
-          >
-            <FiVideo className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Видео</span>
-          </button>
-          <button 
-            className="sidebar-nav-item"
             onClick={() => navigate('/bookmarks')}
           >
             <FiBookmark className="sidebar-nav-icon" />
@@ -1054,23 +995,13 @@ const Profile = ({ currentUser }) => {
       <div className="vk-main-content">
         <div className="profile-container">
 
-      <div className={`profile-banner ${isOwnProfile ? 'editable-banner' : ''}`}>
+        <div className={`profile-banner ${isOwnProfile ? 'editable-banner' : ''}`}>
         <div 
           className="banner-overlay"
           style={{
             backgroundImage: bannerPreview ? `url(${bannerPreview})` : (user?.banner_url ? `url(${API_BASE_URL}${user.banner_url})` : 'none')
           }}
         >
-          {isOwnProfile && (
-            <button 
-              type="button" 
-              className="banner-edit-button"
-              onClick={handleBannerClick}
-              title="Сменить фон профиля"
-            >
-              📸 Сменить фон
-            </button>
-          )}
         </div>
         
         <input
@@ -1270,7 +1201,6 @@ const Profile = ({ currentUser }) => {
                     key={photo.gallery_id || index} 
                     className="gallery-item"
                     onClick={() => openImageModal(photo)}
-                    onContextMenu={(e) => handleImageRightClick(e, photo)}
                   >
                     <img 
                       src={`${API_BASE_URL}${photo.image_url}`} 
@@ -1520,7 +1450,6 @@ const Profile = ({ currentUser }) => {
                       key={photo.gallery_id} 
                       className="gallery-modal-item"
                       onClick={() => openImageModal(photo)}
-                      onContextMenu={(e) => handleImageRightClick(e, photo)}
                     >
                       <img 
                         src={`${API_BASE_URL}${photo.image_url}`} 
@@ -1529,12 +1458,7 @@ const Profile = ({ currentUser }) => {
                       />
                       
                       {/* Индикатор возможности удаления для своих фото */}
-                      {isOwnProfile && (
-                        <div className="gallery-item-overlay">
-                          <span className="right-click-hint">ПКМ для удаления</span>
                         </div>
-                      )}
-                    </div>
                   ))}
                 </div>
               ) : (
@@ -1558,14 +1482,7 @@ const Profile = ({ currentUser }) => {
               {isOwnProfile && (
                 <button 
                   className="delete-image-button"
-                  onClick={() => {
-                    setContextMenu({
-                      visible: true,
-                      x: 100,
-                      y: 100,
-                      image: selectedImage
-                    });
-                  }}
+                  onClick={() => handleDeleteImage(selectedImage)}
                   title="Удалить изображение"
                 >
                   🗑️ Удалить
@@ -1576,32 +1493,8 @@ const Profile = ({ currentUser }) => {
               <img 
                 src={`${API_BASE_URL}${selectedImage.image_url}`} 
                 alt="Просмотр фото"
-                onContextMenu={(e) => handleImageRightClick(e, selectedImage)}
               />
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Контекстное меню для удаления изображений */}
-      {contextMenu.visible && (
-        <div 
-          className="context-menu"
-          style={{
-            position: 'fixed',
-            left: contextMenu.x,
-            top: contextMenu.y,
-            zIndex: 1000
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="context-menu-item" onClick={handleDeleteImage}>
-            <span className="context-menu-icon">🗑️</span>
-            Удалить изображение
-          </div>
-          <div className="context-menu-item" onClick={closeContextMenu}>
-            <span className="context-menu-icon">✕</span>
-            Отмена
           </div>
         </div>
       )}

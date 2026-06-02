@@ -107,7 +107,7 @@ export function VideoUpload({ currentUser }) {
   return (
     <div className="video-upload-page">
       <div className="video-upload-card">
-        <button className="video-upload-back" onClick={() => navigate('/videos')}>
+        <button className="video-upload-back" onClick={() => navigate('/')}
           <FiArrowLeft />
           Назад к видео
         </button>

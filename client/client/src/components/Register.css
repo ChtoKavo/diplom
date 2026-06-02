@@ -817,20 +817,20 @@ html, body {
 
 .personal-terms .terms-text {
   font-size: 13px;
-  color: #474453;
+  color: #8a869c;
 }
 
 .personal-terms .terms-link {
-  color: #FFA705;
+  color: #8a869c;
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px dashed #FFA705;
+  border-bottom: none;
   cursor: pointer;
 }
 
 .personal-terms .terms-link:hover {
-  color: #ff8c00;
-  border-bottom-style: solid;
+  color: #8a869c;
+  border-bottom: none;
 }
 
 /* Темная тема для чекбокса */
@@ -1173,13 +1173,13 @@ html, body {
   color: #FFA705;
   font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px dashed #FFA705;
+  border-bottom: none;
   cursor: pointer;
 }
 
 .terms-link:hover {
   color: #ff8c00;
-  border-bottom-style: solid;
+  border-bottom: none;
 }
 
 .confirm-actions {

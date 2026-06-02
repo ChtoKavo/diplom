@@ -7,7 +7,6 @@
         const path = require('path');
         const multer = require('multer');
         const fs = require('fs');
-        // const nodemailer = require('nodemailer'); // ❌ ОТКЛЮЧЕНО - не требуется
         const bodyParser = require('body-parser');
 
 
@@ -16,7 +15,7 @@
         const app = express();
         const server = http.createServer(app);
 
-        // ===== MIDDLEWARE ДЛЯ CORS (САМЫЙ ПЕРВЫЙ, перед всеми route handlers) =====
+        
         app.use((req, res, next) => {
           const origin = req.headers.origin;
           if (origin) {
@@ -28,11 +27,10 @@
           res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, user-id, x-user-id');
           res.setHeader('Access-Control-Allow-Credentials', 'true');
           res.setHeader('Access-Control-Expose-Headers', 'Content-Range, X-Content-Range');
-          res.removeHeader('Vary');  // Удаляем Vary header, который блокирует CORS
+          res.removeHeader('Vary');  
           next();
         });
 
-        // ===== HANDLER ДЛЯ PREFLIGHT ЗАПРОСОВ =====
         app.all('/', (req, res, next) => {
           if (req.method === 'OPTIONS') {
             return res.status(200).end();
@@ -40,7 +38,13 @@
           next();
         });
 
-        // Создаем папки если они не существуют
+        app.use((req, res, next) => {
+          if (req.method === 'OPTIONS') {
+            return res.sendStatus(204);
+          }
+          next();
+        });
+
   const ensureDirectories = () => {
     const directories = [
       'uploads',
@@ -200,7 +204,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
         // =========================== НАСТРОЙКА SOCKET.IO ============================
         const io = socketIo(server, {
           cors: {
-            origin: "*",
+            origin: "http://151.247.196.66:3000",
             credentials: true,
             methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
             allowedHeaders: ["Content-Type", "Authorization"]
@@ -1093,6 +1097,41 @@ app.use(bodyParser.urlencoded({ extended: true }));
           }
         });
 
+
+        const requireAdmin = async (req, res, next) => {
+          try {
+            const userId = req.headers['x-user-id'] || req.query.userId || req.query.current_user_id || req.body?.user_id;
+
+            if (!userId) {
+              return res.status(401).json({ error: 'Требуется авторизация администратора' });
+            }
+
+            const [users] = await db.execute(
+              'SELECT user_id, role, is_active FROM users WHERE user_id = ?',
+              [userId]
+            );
+
+            if (users.length === 0) {
+              return res.status(401).json({ error: 'Пользователь не найден' });
+            }
+
+            if (users[0].role !== 'admin') {
+              return res.status(403).json({ error: 'Доступ запрещён: требуется роль администратора' });
+            }
+
+            if (users[0].is_active === 0) {
+              return res.status(403).json({ error: 'Доступ запрещён: пользователь заблокирован' });
+            }
+
+            req.adminUser = users[0];
+            next();
+          } catch (error) {
+            console.error('Ошибка проверки прав администратора:', error);
+            res.status(500).json({ error: 'Ошибка проверки прав администратора' });
+          }
+        };
+
+        app.use('/admin', requireAdmin);
 
         // =========================== API ДЛЯ АДМИНИСТРАТОРА ============================
 
@@ -2823,15 +2862,16 @@ app.get('/api/chats/search', async (req, res) => {
 
         app.post('/auth/login', async (req, res) => {
           try {
-            const { email, password } = req.body;
-            
-            if (!email || !password) {
-              return res.status(400).json({ error: 'Email и пароль обязательны' });
+            const { login, username, nick, password } = req.body;
+            const identifier = login || username || nick;
+
+            if (!identifier || !password) {
+              return res.status(400).json({ error: 'Логин и пароль обязательны' });
             }
 
             const [users] = await db.execute(
-              'SELECT user_id, name, surname, nick, email, password, role, is_confirmed FROM users WHERE email = ?',
-              [email]
+              'SELECT user_id, name, surname, nick, email, password, role, is_confirmed FROM users WHERE nick = ? OR email = ?',
+              [identifier, identifier]
             );
 
             if (users.length === 0) {
@@ -3462,7 +3502,7 @@ app.get('/api/chats/search', async (req, res) => {
   // В server.js измените endpoint для создания постов
   app.post('/api/posts', upload.array('media', 5), async (req, res) => { // Используем upload.array вместо upload.single
     try {
-      const { user_id, title, content, category_id = 1, is_public = 'true' } = req.body;
+      const { user_id, title, content, category_id, is_public = 'true' } = req.body;
       
       if (!user_id || !content) {
         return res.status(400).json({ error: 'user_id и content обязательны' });
@@ -3480,7 +3520,7 @@ app.get('/api/chats/search', async (req, res) => {
       }
 
       const isPublicBool = is_public === 'false' ? false : true;
-      const categoryId = parseInt(category_id) || 1;
+      const categoryId = category_id ? parseInt(category_id) : null;
 
       // Сохраняем первый URL изображения в image_url для обратной совместимости
       const firstImageUrl = image_urls.length > 0 ? image_urls[0] : null;

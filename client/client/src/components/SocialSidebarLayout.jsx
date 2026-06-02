@@ -6,7 +6,6 @@ import {
   FiMessageCircle,
   FiBell,
   FiImage,
-  FiVideo,
   FiBookmark,
   FiMoreVertical
 } from 'react-icons/fi';
@@ -19,7 +18,7 @@ const API_BASE_URL = 'http://151.247.196.66:5001';
 const SocialSidebarLayout = ({ currentUser, activeItem, children }) => {
   const navigate = useNavigate();
   const currentUserId = currentUser?.user_id;
-  const { friendsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUserId);
+  const { friendsCount, friendRequestsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUserId);
 
   const avatarSrc = currentUser?.avatar_url
     ? `${API_BASE_URL}${currentUser.avatar_url}`
@@ -52,7 +51,7 @@ const SocialSidebarLayout = ({ currentUser, activeItem, children }) => {
           <button className={`sidebar-nav-item ${activeItem === 'friends' ? 'active' : ''}`} onClick={() => navigate('/friends')}>
             <FiUsers className="sidebar-nav-icon" />
             <span>Друзья</span>
-            {friendsCount > 0 && <span className="sidebar-nav-badge">{friendsCount}</span>}
+            {friendRequestsCount > 0 && <span className="sidebar-nav-badge">{friendRequestsCount}</span>}
           </button>
           <button className={`sidebar-nav-item ${activeItem === 'chats' ? 'active' : ''}`} onClick={() => navigate('/chats')}>
             <FiMessageCircle className="sidebar-nav-icon" />
@@ -67,10 +66,6 @@ const SocialSidebarLayout = ({ currentUser, activeItem, children }) => {
           <button className={`sidebar-nav-item ${activeItem === 'gallery' ? 'active' : ''}`} onClick={() => navigate('/gallery')}>
             <FiImage className="sidebar-nav-icon" />
             <span>Фотографии</span>
-          </button>
-          <button className={`sidebar-nav-item ${activeItem === 'videos' ? 'active' : ''}`} onClick={() => navigate('/videos')}>
-            <FiVideo className="sidebar-nav-icon" />
-            <span>Видео</span>
           </button>
           <button className={`sidebar-nav-item ${activeItem === 'bookmarks' ? 'active' : ''}`} onClick={() => navigate('/bookmarks')}>
             <FiBookmark className="sidebar-nav-icon" />

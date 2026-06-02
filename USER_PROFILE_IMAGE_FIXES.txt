@@ -1,0 +1,72 @@
+Цель: в UserProfileScreen гарантировать, что аватар пользователя из route.params сохраняется, если серверный профиль не содержит изображения.
+
+Проблема
+---------
+В текущем компоненте `UserProfileScreen`:
+- сначала создается `user` на основе `route.params.user`;
+- затем вызывается `profileAPI.getUserProfile(userId)`;
+- если сервер возвращает объект `response.data`, он полностью записывается в `fullUserData`;
+- если в `response.data.avatar` нет значения, то `displayUser.avatar` становится пустым,
+  и вместо изображения показывается placeholder.
+
+Нужно
+-----
+1) При сохранении данных из API сохранить `avatar` из `route.params.user`, если `response.data.avatar` пустой.
+2) В `displayUser` использовать значения из `fullUserData`, но при необходимости подставлять поля из `user`.
+3) Если сервер вернул поле с другим именем (`avatar_url`, `photo`, `image`), нужно явно сопоставить это поле с `avatar`.
+
+Рекомендуемые изменения
+-----------------------
+В части кода, где обрабатывается ответ API, заменить блок:
+
+if (response?.data) {
+  const cardColorFromAPI = response.data.cardColor || user?.cardColor || '#FF6B6B';
+  setFullUserData({
+    ...response.data,
+    cardColor: cardColorFromAPI,
+  });
+}
+
+на:
+
+if (response?.data) {
+  const apiAvatar = response.data.avatar || response.data.avatar_url || response.data.image || null;
+  const cardColorFromAPI = response.data.cardColor || user?.cardColor || '#FF6B6B';
+
+  setFullUserData({
+    ...response.data,
+    avatar: apiAvatar || user?.avatar || null,
+    cardColor: cardColorFromAPI,
+  });
+}
+
+И/или изменить вычисление `displayUser`:
+
+const displayUser = {
+  id: fullUserData?.id ?? user?.id,
+  username: fullUserData?.username ?? user?.username,
+  email: fullUserData?.email ?? user?.email,
+  avatar: fullUserData?.avatar || user?.avatar || null,
+  status: fullUserData?.status || user?.status || 'Статус не указан',
+  bio: fullUserData?.bio || user?.bio || '',
+  cardColor: fullUserData?.cardColor || user?.cardColor || '#FF6B6B',
+};
+
+Дополнительно
+-------------
+Если API возвращает путь вида `/uploads/avatars/123.png`, а компонент ожидает полный URL, нужно также конвертировать путь:
+
+const avatarUrl = apiAvatar
+  ? apiAvatar.startsWith('http')
+    ? apiAvatar
+    : `${API_BASE_URL}${apiAvatar}`
+  : user?.avatar || null;
+
+Проверка
+--------
+- Откройте профиль другого пользователя;
+- Если в `route.params.user.avatar` есть изображение, оно должно отображаться,
+  даже когда серверный ответ не содержит `avatar`.
+- При наличии изображения в `response.data.avatar` используется именно оно.
+
+Файл создан для правок, сам компонент в репозитории при этом не изменялся.

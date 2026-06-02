@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation, Link } from 'react-router-dom';
-import { FiImage, FiVideo, FiBookmark } from 'react-icons/fi';
+import { FiImage, FiBookmark } from 'react-icons/fi';
 import Login from './components/Login';
 import Register from './components/Register';
 import ChatSelector from './components/ChatSelector';
@@ -13,8 +13,6 @@ import AdminPanel from './components/AdminPanel';
 import Search from './components/Search';
 import Gallery from './components/Gallery';
 import Music from './components/Music';
-import Videos from './components/Videos';
-import { VideoUpload } from './components/VideoUpload';
 import Bookmarks from './components/Bookmarks';
 import ProfileEdit from './components/ProfileEdit';
 import { FiLogOut } from 'react-icons/fi';
@@ -199,14 +197,10 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
               <img src={Logo} alt="Logo" className="logo-image" />
             </div>
             
-            {/* Поле поиска */}
+            {/* Поиск */}
             {!isMobile && (
               <div className="header-search">
-                <input
-                  type="text"
-                  placeholder="Поиск по постам, людям, сообществам..."
-                  className="header-search-input"
-                />
+                <Search currentUser={currentUser} />
               </div>
             )}
             
@@ -319,6 +313,15 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
             <span className="mobile-nav-icon"><img src={Notification} alt="Уведомления" /></span>
             <span className="mobile-nav-label">Уведомления</span>
           </button>
+          {currentUser?.role === 'admin' && (
+            <button 
+              className={`mobile-nav-item ${activeTab === 'admin' ? 'active' : ''}`}
+              onClick={() => handleTabChange('admin')}
+            >
+              <span className="mobile-nav-icon"><img src={Setting} alt="Админ" /></span>
+              <span className="mobile-nav-label">Админ</span>
+            </button>
+          )}
           <button 
             className={`mobile-nav-item ${activeTab === 'profile' ? 'active' : ''}`}
             onClick={handleViewMyProfile}
@@ -329,12 +332,14 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
         </div>
       )}
 
-      {/* Боковое меню как отдельное окно */}
-      <div className={`sidebar-overlay ${sidebarOpen ? 'active' : ''}`} 
-           onClick={() => setSidebarOpen(false)}>
-      </div>
-      
-      <aside className={`sidebar ${sidebarOpen ? 'active' : ''}`}>
+       {/* Боковое меню как отдельное окно (скрываем на странице админки) */}
+       {activeTab !== 'admin' && (
+         <>
+        <div className={`sidebar-overlay ${sidebarOpen ? 'active' : ''}`} 
+          onClick={() => setSidebarOpen(false)}>
+        </div>
+          
+        <aside className={`sidebar ${sidebarOpen ? 'active' : ''}`}>
         <div className="sidebar-header">
           <h3>Навигация</h3>
           <button 
@@ -381,13 +386,7 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
             <span className="sidebar-icon"><FiImage /></span>
             <span className="sidebar-label">Фотографии</span>
           </button>
-          <button
-            className={`sidebar-item ${activeTab === 'videos' ? 'active' : ''}`}
-            onClick={() => navigate('/videos')}
-          >
-            <span className="sidebar-icon"><FiVideo /></span>
-            <span className="sidebar-label">Видео</span>
-          </button>
+          {/* Videos navigation removed */}
           <button
             className={`sidebar-item ${activeTab === 'bookmarks' ? 'active' : ''}`}
             onClick={() => navigate('/bookmarks')}
@@ -421,6 +420,8 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
           </button>
         </nav>
       </aside>
+        </>
+      )}
 
       {/* Основной контент с маршрутизацией */}
       <main className={`main-content ${isMobile ? 'mobile' : ''}`}>
@@ -442,8 +443,6 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
           <Route path="/notifications" element={<Notifications currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/gallery" element={<Gallery currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/music" element={<Music currentUser={currentUser} isMobile={isMobile} />} />
-          <Route path="/videos" element={<Videos currentUser={currentUser} isMobile={isMobile} />} />
-          <Route path="/videos/upload" element={<VideoUpload currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/bookmarks" element={<Bookmarks currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/profile/edit" element={<ProfileEdit currentUser={currentUser} />} />
           <Route 
@@ -467,8 +466,8 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
           <Route 
             path="/admin" 
             element={
-              currentUser.role === 'admin' 
-                ? <AdminPanel currentUser={currentUser} isMobile={isMobile} /> 
+              currentUser?.role === 'admin' 
+                ? <AdminPanel currentUser={currentUser} isMobile={isMobile} onBack={() => navigate('/')} /> 
                 : <Navigate to="/" replace />
             } 
           />

@@ -5,13 +5,14 @@ import './Feed.css';
 import './Friends.css';
 import { 
   FiHeart, FiMessageCircle, FiShare2, FiMoreVertical, FiMoreHorizontal,
-  FiImage, FiVideo, FiMusic, FiMapPin, FiSmile,
+  FiImage, FiMusic, FiMapPin, FiSmile,
   FiSend, FiSearch, FiBell, FiHome, FiUsers,
   FiBookmark, FiEye, FiRepeat, FiCalendar
 } from 'react-icons/fi';
+import useSidebarCounts from './useSidebarCounts';
 import { 
   AiFillHeart, AiOutlineHeart, AiOutlineComment,
-  AiOutlineShareAlt, AiOutlineEye, AiOutlineMore
+  AiOutlineMore
 } from 'react-icons/ai';
 
 const Feed = ({ currentUser, socket }) => {
@@ -26,9 +27,7 @@ const Feed = ({ currentUser, socket }) => {
   const [activeTab, setActiveTab] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sidebarAvatar, setSidebarAvatar] = useState(currentUser?.avatar_url);
-  const [friendsCount, setFriendsCount] = useState(0);
-  const [unreadMessagesCount, setUnreadMessagesCount] = useState(0);
-  const [unreadNotificationsCount, setUnreadNotificationsCount] = useState(0);
+  const { friendsCount, friendRequestsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
   const loaderRef = useRef(null);
   const navigate = useNavigate();
 
@@ -61,62 +60,6 @@ const Feed = ({ currentUser, socket }) => {
     };
 
     loadCurrentUserAvatar();
-  }, [currentUser?.user_id, API_BASE_URL]);
-
-  useEffect(() => {
-    const loadSidebarCounters = async () => {
-      try {
-        if (!currentUser?.user_id) {
-          setFriendsCount(0);
-          setUnreadMessagesCount(0);
-          setUnreadNotificationsCount(0);
-          return;
-        }
-
-        const [friendsRes, chatsRes, notificationsRes] = await Promise.allSettled([
-          fetch(`${API_BASE_URL}/api/users/${currentUser.user_id}/friends`),
-          fetch(`${API_BASE_URL}/chats/${currentUser.user_id}`),
-          fetch(`${API_BASE_URL}/api/users/${currentUser.user_id}/notifications`)
-        ]);
-
-        if (friendsRes.status === 'fulfilled' && friendsRes.value.ok) {
-          const friends = await friendsRes.value.json();
-          setFriendsCount(Array.isArray(friends) ? friends.length : 0);
-        } else {
-          setFriendsCount(0);
-        }
-
-        if (chatsRes.status === 'fulfilled' && chatsRes.value.ok) {
-          const chats = await chatsRes.value.json();
-          const totalUnread = Array.isArray(chats)
-            ? chats.reduce((sum, chat) => sum + (Number(chat?.unread_count) || 0), 0)
-            : 0;
-          setUnreadMessagesCount(totalUnread);
-        } else {
-          setUnreadMessagesCount(0);
-        }
-
-        if (notificationsRes.status === 'fulfilled' && notificationsRes.value.ok) {
-          const notifications = await notificationsRes.value.json();
-          const unread = Array.isArray(notifications)
-            ? notifications.filter(notification => !notification?.is_read).length
-            : 0;
-          setUnreadNotificationsCount(unread);
-        } else {
-          setUnreadNotificationsCount(0);
-        }
-      } catch (error) {
-        console.error('Ошибка загрузки счетчиков бокового меню:', error);
-        setFriendsCount(0);
-        setUnreadMessagesCount(0);
-        setUnreadNotificationsCount(0);
-      }
-    };
-
-    loadSidebarCounters();
-    const intervalId = setInterval(loadSidebarCounters, 30000);
-
-    return () => clearInterval(intervalId);
   }, [currentUser?.user_id, API_BASE_URL]);
 
   useEffect(() => {
@@ -225,18 +168,6 @@ const Feed = ({ currentUser, socket }) => {
 
   const normalizeValue = (value) => (typeof value === 'string' ? value.toLowerCase() : '');
 
-  const isFriendsPost = (post) => {
-    const privacy = normalizeValue(post?.privacy || post?.visibility || post?.audience);
-    return (
-      privacy === 'friends' ||
-      post?.is_friends_only ||
-      post?.friends_only ||
-      post?.is_friend_post ||
-      post?.author_is_friend ||
-      (!post?.is_public && post?.user_id !== currentUser?.user_id)
-    );
-  };
-
   const isCommunityPost = (post) => {
     const sourceType = normalizeValue(post?.source_type || post?.post_type || post?.author_type);
     return (
@@ -256,10 +187,6 @@ const Feed = ({ currentUser, socket }) => {
 
   const getTabPosts = () => {
     switch (activeTab) {
-      case 'friends':
-        return posts.filter(isFriendsPost);
-      case 'communities':
-        return posts.filter(isCommunityPost);
       case 'popular':
         return [...posts].sort((a, b) => getPopularityScore(b) - getPopularityScore(a));
       case 'all':
@@ -287,8 +214,6 @@ const Feed = ({ currentUser, socket }) => {
   });
 
   const getEmptyStateDescription = () => {
-    if (activeTab === 'friends') return 'Постов от друзей пока нет';
-    if (activeTab === 'communities') return 'Постов от сообществ пока нет';
     if (activeTab === 'popular') return 'Пока нет популярных постов';
     return 'Будьте первым, кто поделится новостью!';
   };
@@ -379,7 +304,6 @@ const Feed = ({ currentUser, socket }) => {
       formData.append('title', newPost.content.substring(0, 100));
       formData.append('content', newPost.content);
       formData.append('is_public', newPost.privacy === 'public' ? '1' : '0');
-      formData.append('category_id', '1');
       
       newPost.images.forEach((image) => {
         formData.append('media', image);
@@ -615,7 +539,7 @@ const Feed = ({ currentUser, socket }) => {
           >
             <FiUsers className="sidebar-nav-icon" />
             <span className="sidebar-nav-text">Друзья</span>
-            {friendsCount > 0 && <span className="sidebar-nav-badge">{friendsCount}</span>}
+            {friendRequestsCount > 0 && <span className="sidebar-nav-badge">{friendRequestsCount}</span>}
           </button>
           <button 
             className="sidebar-nav-item"
@@ -642,13 +566,6 @@ const Feed = ({ currentUser, socket }) => {
           </button>
           <button 
             className="sidebar-nav-item"
-            onClick={() => navigate('/videos')}
-          >
-            <FiVideo className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Видео</span>
-          </button>
-          <button 
-            className="sidebar-nav-item"
             onClick={() => navigate('/bookmarks')}
           >
             <FiBookmark className="sidebar-nav-icon" />
@@ -672,7 +589,7 @@ const Feed = ({ currentUser, socket }) => {
             <FiSearch className="vk-search-icon" />
             <input 
               type="text" 
-              placeholder="Поиск по новостям, людям, сообществам..."
+              placeholder="Поиск по новостям и людям..."
               className="vk-search-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -702,18 +619,8 @@ const Feed = ({ currentUser, socket }) => {
           >
             Все
           </button>
-          <button 
-            className={`vk-tab ${activeTab === 'friends' ? 'active' : ''}`}
-            onClick={() => setActiveTab('friends')}
-          >
-            Друзья
-          </button>
-          <button 
-            className={`vk-tab ${activeTab === 'communities' ? 'active' : ''}`}
-            onClick={() => setActiveTab('communities')}
-          >
-            Сообщества
-          </button>
+          {/* Friends tab removed */}
+          {/* Communities tab removed */}
           <button 
             className={`vk-tab ${activeTab === 'popular' ? 'active' : ''}`}
             onClick={() => setActiveTab('popular')}
@@ -747,14 +654,6 @@ const Feed = ({ currentUser, socket }) => {
             <button className="vk-media-btn">
               <FiImage className="vk-media-icon" />
               <span>Фото/Видео</span>
-            </button>
-            <button className="vk-media-btn">
-              <FiSmile className="vk-media-icon" />
-              <span>Чувства</span>
-            </button>
-            <button className="vk-media-btn">
-              <FiMapPin className="vk-media-icon" />
-              <span>Место</span>
             </button>
           </div>
         </div>
@@ -925,15 +824,6 @@ const Feed = ({ currentUser, socket }) => {
                   <span>Фото/Видео</span>
                 </label>
                 
-                <button className="vk-attachment-option">
-                  <FiMapPin className="vk-attachment-icon" />
-                  <span>Место</span>
-                </button>
-                
-                <button className="vk-attachment-option">
-                  <FiSmile className="vk-attachment-icon" />
-                  <span>Чувства</span>
-                </button>
                 
                 <button className="vk-attachment-option">
                   <FiCalendar className="vk-attachment-icon" />
@@ -979,51 +869,8 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
   const [likesCount, setLikesCount] = useState(post.likes_count || 0);
   const [showOptions, setShowOptions] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(post.is_bookmarked || false);
-  const [viewsCount, setViewsCount] = useState(Number(post.views_count) || 0);
   const postRef = useRef(null);
   const hasTrackedViewRef = useRef(false);
-
-  useEffect(() => {
-    setViewsCount(Number(post.views_count) || 0);
-    hasTrackedViewRef.current = false;
-  }, [post.post_id, post.views_count]);
-
-  useEffect(() => {
-    if (!currentUser?.user_id || !post?.post_id || !postRef.current) return;
-
-    const trackPostView = async () => {
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/posts/${post.post_id}/view`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ user_id: currentUser.user_id })
-        });
-
-        if (!res.ok) return;
-        const data = await res.json();
-        const nextViews = Number(data.views_count);
-        if (Number.isFinite(nextViews)) {
-          setViewsCount(nextViews);
-        }
-      } catch (error) {
-        console.error('Ошибка фиксации просмотра поста:', error);
-      }
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry?.isIntersecting || hasTrackedViewRef.current) return;
-
-        hasTrackedViewRef.current = true;
-        trackPostView();
-      },
-      { threshold: 0.6 }
-    );
-
-    observer.observe(postRef.current);
-    return () => observer.disconnect();
-  }, [API_BASE_URL, currentUser?.user_id, post?.post_id]);
 
   useEffect(() => {
     const loadAuthorAvatar = async () => {
@@ -1248,14 +1095,7 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
             <AiOutlineComment className="vk-stat-icon" />
             <span className="vk-stat-count">{post.comments_count || 0}</span>
           </div>
-          <div className="vk-stat">
-            <AiOutlineEye className="vk-stat-icon" />
-            <span className="vk-stat-count">{viewsCount}</span>
-          </div>
-          <div className="vk-stat">
-            <FiRepeat className="vk-stat-icon" />
-            <span className="vk-stat-count">{post.shares_count || 0}</span>
-          </div>
+          {/* views and shares removed */}
         </div>
 
         {/* Post Actions */}
@@ -1283,10 +1123,7 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
             </span>
           </button>
           
-          <button className="vk-action-btn">
-            <AiOutlineShareAlt className="vk-action-icon" />
-            <span className="vk-action-text">Поделиться</span>
-          </button>
+          {/* share action removed */}
 
           <button
             className={`vk-action-btn ${isBookmarked ? 'vk-action-bookmarked' : ''}`}
@@ -1312,7 +1149,7 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
             ) : (
               <FiBookmark className="vk-action-icon" />
             )}
-            <span className="vk-action-text">{isBookmarked ? 'В избранном' : 'В избранное'}</span>
+            <span className="vk-action-text">{isBookmarked ? 'В закладках' : 'В закладки'}</span>
           </button>
         </div>
 

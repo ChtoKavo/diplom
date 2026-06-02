@@ -938,11 +938,11 @@ const Gallery = ({ currentUser, isMobile }) => {
   );
 };
 
-const ImageModal = ({ 
-  image, 
-  onClose, 
-  onLike, 
-  onBookmark, 
+const ImageModal = ({
+  image,
+  onClose,
+  onLike,
+  onBookmark,
   onShare,
   onDelete,
   newComment,
@@ -957,20 +957,22 @@ const ImageModal = ({
   const commentsContainerRef = useRef(null);
 
   useEffect(() => {
-    // Фокусируемся на поле ввода комментария при открытии
     if (commentInputRef.current) {
       setTimeout(() => {
         commentInputRef.current?.focus();
-      }, 300);
+      }, 250);
     }
   }, []);
 
   useEffect(() => {
-    // Прокручиваем к новым комментариям
     if (commentsContainerRef.current) {
-      commentsContainerRef.current.scrollTop = 0;
+      commentsContainerRef.current.scrollTop = commentsContainerRef.current.scrollHeight;
     }
   }, [image.comments]);
+
+  const imageSrc = (image.image_url || image.thumbnail_url || '').startsWith('http')
+    ? (image.image_url || image.thumbnail_url)
+    : `${API_BASE_URL}${image.image_url || image.thumbnail_url}`;
 
   const handleCommentKeyPress = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -981,234 +983,197 @@ const ImageModal = ({
 
   return (
     <div className="vk-image-modal" onClick={onClose}>
-      <div className="vk-gallery-modal-content" onClick={(e) => e.stopPropagation()}>
-        {/* Close Button */}
+      <div className="vk-image-modal-card" onClick={(e) => e.stopPropagation()}>
         <button className="vk-gallery-modal-close" onClick={onClose}>
           <FiX />
         </button>
 
-        {/* Image Container */}
-        <div className="vk-modal-image-container">
-          <img
-            src={(image.image_url || '').startsWith('http') ? image.image_url : `${API_BASE_URL}${image.image_url}`}
-            alt={image.title}
-            className="vk-modal-image"
-            onError={(e) => {
-              console.error('Error loading image in modal:', image.image_url);
-            }}
-          />
-        </div>
-
-        {/* Side Panel */}
-        <div className="vk-modal-side-panel">
-          {/* Header - Author Info */}
-          <div className="vk-author-section">
-            <div className="vk-author-info">
-              <div className="vk-author-avatar">
-                {image.user_avatar ? (
-                  <img src={(image.user_avatar || '').startsWith('http') ? image.user_avatar : `${API_BASE_URL}${image.user_avatar}`} alt={image.user_name} />
-                ) : (
-                  <div className="vk-avatar-fallback">
-                    {image.user_name?.charAt(0).toUpperCase()}
-                  </div>
-                )}
-              </div>
-              <div className="vk-author-details">
-                <h3 className="vk-author-name">{image.user_name}</h3>
-                <div className="vk-post-date">
-                  <FiCalendar className="vk-date-icon" />
-                  {formatDate(image.created_at)} в {formatTime(image.created_at)}
-                </div>
-              </div>
-            </div>
-            
-            <button className="vk-more-btn">
-              <FiMoreVertical />
-            </button>
-            {isOwnProfile && onDelete && (
-              <button className="vk-delete-modal-btn" onClick={onDelete} title="Удалить фото">
-                <FiTrash2 />
-              </button>
-            )}
-          </div>
-
-          {/* Image Info */}
-          <div className="vk-image-details">
-            <h2 className="vk-image-title">{image.title}</h2>
-            {image.description && (
-              <p className="vk-image-description">{image.description}</p>
-            )}
-          </div>
-
-          {/* Stats */}
-          <div className="vk-stats-section">
-            <div className="vk-stat-row">
-              <div className="vk-stat-item">
-                <div className="vk-stat-icon">
-                  <FiHeart />
-                </div>
-                <div className="vk-stat-content">
-                  <span className="vk-stat-number">{(image.likes_count || 0).toLocaleString()}</span>
-                  <span className="vk-stat-label">Лайков</span>
-                </div>
-              </div>
-              
-              <div className="vk-stat-item">
-                <div className="vk-stat-icon">
-                  <FiMessageCircle />
-                </div>
-                <div className="vk-stat-content">
-                  <span className="vk-stat-number">{(image.comments_count || 0).toLocaleString()}</span>
-                  <span className="vk-stat-label">Комментариев</span>
-                </div>
-              </div>
-              
-              <div className="vk-stat-item">
-                <div className="vk-stat-icon">
-                  <FiEye />
-                </div>
-                <div className="vk-stat-content">
-                  <span className="vk-stat-number">{(image.views_count || 0).toLocaleString()}</span>
-                  <span className="vk-stat-label">Просмотров</span>
-                </div>
-              </div>
+        <div className="vk-image-modal-body">
+          <div className="vk-image-panel">
+            <div className="vk-image-frame">
+              <img
+                src={imageSrc}
+                alt={image.title || 'Фото'}
+                className="vk-modal-image"
+              />
             </div>
           </div>
 
-          {/* Actions */}
-          <div className="vk-actions-section">
-            <button 
-              className={`vk-action-btn ${image.is_liked ? 'liked' : ''}`}
-              onClick={onLike}
-              title={image.is_liked ? 'Убрать лайк' : 'Поставить лайк'}
-            >
-              {image.is_liked ? (
-                <BsHeartFill className="vk-action-icon" />
-              ) : (
-                <FiHeart className="vk-action-icon" />
-              )}
-              <span className="vk-action-text">Нравится</span>
-            </button>
-            
-            <button 
-              className="vk-action-btn"
-              onClick={() => commentInputRef.current?.focus()}
-              title="Комментировать"
-            >
-              <FiMessageCircle className="vk-action-icon" />
-              <span className="vk-action-text">Комментировать</span>
-            </button>
-            
-            <button 
-              className="vk-action-btn"
-              onClick={onShare}
-              title="Поделиться"
-            >
-              <FiShare2 className="vk-action-icon" />
-              <span className="vk-action-text">Поделиться</span>
-            </button>
-            
-            <button 
-              className={`vk-action-btn ${image.is_bookmarked ? 'bookmarked' : ''}`}
-              onClick={onBookmark}
-              title={image.is_bookmarked ? 'Убрать из сохранённых' : 'Сохранить'}
-            >
-              {image.is_bookmarked ? (
-                <BsBookmarkFill className="vk-action-icon" />
-              ) : (
-                <FiBookmark className="vk-action-icon" />
-              )}
-            </button>
-          </div>
-
-          {/* Comments Section */}
-          <div className="vk-comments-section">
-            <div className="vk-comments-header">
-              <h4>Комментарии ({image.comments_count})</h4>
-            </div>
-            
-            {/* Comments List */}
-            <div 
-              className="vk-comments-list"
-              ref={commentsContainerRef}
-            >
-              {image.comments.length === 0 ? (
-                <div className="vk-no-comments">
-                  <FiMessageCircle className="vk-no-comments-icon" />
-                  <p>Пока нет комментариев</p>
-                  <p className="vk-no-comments-hint">
-                    {isOwnProfile 
-                      ? 'Ваши друзья могут оставить комментарий' 
-                      : 'Будьте первым, кто оставит комментарий!'}
-                  </p>
-                </div>
-              ) : (
-                image.comments.map((comment) => (
-                  <div key={comment.comment_id} className="vk-comment-item">
-                    <div className="vk-comment-avatar">
-                      {comment.user_avatar ? (
-                        <img src={(comment.user_avatar || '').startsWith('http') ? comment.user_avatar : `${API_BASE_URL}${comment.user_avatar}`} alt={comment.user_name} />
-                      ) : (
-                        <div className="vk-avatar-fallback small">
-                          {comment.user_name?.charAt(0).toUpperCase()}
-                        </div>
-                      )}
-                    </div>
-                    
-                    <div className="vk-comment-content">
-                      <div className="vk-comment-header">
-                        <span className="vk-comment-author">{comment.user_name}</span>
-                        <span className="vk-comment-time">{formatDate(comment.created_at)}</span>
-                      </div>
-                      <p className="vk-comment-text">{comment.content}</p>
-                      
-                      <div className="vk-comment-actions">
-                        <button className="vk-comment-like-btn">
-                          <FiThumbsUp />
-                          <span>{comment.likes_count}</span>
-                        </button>
-                        <button className="vk-comment-reply-btn">Ответить</button>
-                      </div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-
-            {/* Add Comment */}
-            {currentUser && (
-              <div className="vk-add-comment">
-                <div className="vk-comment-avatar">
-                  {currentUser?.avatar_url ? (
-                    <img src={(currentUser.avatar_url || '').startsWith('http') ? currentUser.avatar_url : `${API_BASE_URL}${currentUser.avatar_url}`} alt={currentUser.name} />
+          <div className="vk-image-meta-panel">
+            <div className="vk-modal-header">
+              <div className="vk-author-info">
+                <div className="vk-author-avatar">
+                  {image.user_avatar ? (
+                    <img
+                      src={(image.user_avatar || '').startsWith('http') ? image.user_avatar : `${API_BASE_URL}${image.user_avatar}`}
+                      alt={image.user_name}
+                    />
                   ) : (
-                    <div className="vk-avatar-fallback small">
-                      {currentUser?.name?.charAt(0).toUpperCase() || 'U'}
+                    <div className="vk-avatar-fallback">
+                      {image.user_name?.charAt(0).toUpperCase()}
                     </div>
                   )}
                 </div>
-                
-                <div className="vk-comment-input-wrapper">
-                  <input
-                    ref={commentInputRef}
-                    type="text"
-                    value={newComment}
-                    onChange={(e) => setNewComment(e.target.value)}
-                    onKeyPress={handleCommentKeyPress}
-                    placeholder="Добавьте комментарий..."
-                    className="vk-comment-input"
-                  />
-                  <button 
-                    className="vk-comment-send-btn"
-                    onClick={onAddComment}
-                    disabled={!newComment.trim()}
-                    title="Отправить комментарий"
-                  >
-                    <FiSend />
-                  </button>
+                <div className="vk-author-details">
+                  <h3 className="vk-author-name">{image.user_name}</h3>
+                  <div className="vk-post-date">
+                    <FiCalendar className="vk-date-icon" />
+                    <span>{formatDate(image.created_at)} в {formatTime(image.created_at)}</span>
+                  </div>
                 </div>
               </div>
-            )}
+              <div className="vk-header-actions">
+                {isOwnProfile && onDelete && (
+                  <button className="vk-delete-modal-btn" onClick={onDelete} title="Удалить фото">
+                    <FiTrash2 />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="vk-image-details">
+              <h2 className="vk-image-title">{image.title || 'Фото'}</h2>
+              {image.description && (
+                <p className="vk-image-description">{image.description}</p>
+              )}
+            </div>
+
+            <div className="vk-action-row">
+              <button
+                className={`vk-action-btn ${image.is_liked ? 'liked' : ''}`}
+                onClick={onLike}
+                title={image.is_liked ? 'Убрать лайк' : 'Поставить лайк'}
+              >
+                {image.is_liked ? <BsHeartFill className="vk-action-icon" /> : <FiHeart className="vk-action-icon" />}
+                <span>{image.likes_count || 0}</span>
+              </button>
+
+              <button
+                className="vk-action-btn"
+                onClick={() => commentInputRef.current?.focus()}
+                title="Комментировать"
+              >
+                <FiMessageCircle className="vk-action-icon" />
+                <span>{image.comments_count || 0}</span>
+              </button>
+
+              <button
+                className="vk-action-btn"
+                onClick={onShare}
+                title="Поделиться"
+              >
+                <FiShare2 className="vk-action-icon" />
+                <span>Поделиться</span>
+              </button>
+
+              <button
+                className={`vk-action-btn ${image.is_bookmarked ? 'bookmarked' : ''}`}
+                onClick={onBookmark}
+                title={image.is_bookmarked ? 'Убрать из сохранённых' : 'Сохранить'}
+              >
+                {image.is_bookmarked ? <BsBookmarkFill className="vk-action-icon" /> : <FiBookmark className="vk-action-icon" />}
+                <span>Сохранить</span>
+              </button>
+            </div>
+
+            <div className="vk-stats-panel">
+              <div className="vk-stat-small">
+                <span className="vk-stat-number">{image.likes_count || 0}</span>
+                <span className="vk-stat-label">Лайков</span>
+              </div>
+              <div className="vk-stat-small">
+                <span className="vk-stat-number">{image.comments_count || 0}</span>
+                <span className="vk-stat-label">Комментариев</span>
+              </div>
+              <div className="vk-stat-small">
+                <span className="vk-stat-number">{image.views_count || 0}</span>
+                <span className="vk-stat-label">Просмотров</span>
+              </div>
+            </div>
+
+            <div className="vk-comments-section">
+              <div className="vk-comments-header">
+                <h4>Комментарии ({image.comments_count || 0})</h4>
+              </div>
+              <div className="vk-comments-list" ref={commentsContainerRef}>
+                {(!image.comments || image.comments.length === 0) ? (
+                  <div className="vk-no-comments">
+                    <FiMessageCircle className="vk-no-comments-icon" />
+                    <p>Пока нет комментариев</p>
+                    <p className="vk-no-comments-hint">
+                      {isOwnProfile ? 'Ваши друзья могут оставить комментарий' : 'Будьте первым, кто оставит комментарий!'}
+                    </p>
+                  </div>
+                ) : (
+                  image.comments.map((comment) => (
+                    <div key={comment.comment_id} className="vk-comment-item">
+                      <div className="vk-comment-avatar">
+                        {comment.user_avatar ? (
+                          <img
+                            src={(comment.user_avatar || '').startsWith('http') ? comment.user_avatar : `${API_BASE_URL}${comment.user_avatar}`}
+                            alt={comment.user_name}
+                          />
+                        ) : (
+                          <div className="vk-avatar-fallback small">
+                            {comment.user_name?.charAt(0).toUpperCase()}
+                          </div>
+                        )}
+                      </div>
+                      <div className="vk-comment-content">
+                        <div className="vk-comment-header">
+                          <span className="vk-comment-author">{comment.user_name}</span>
+                          <span className="vk-comment-time">{formatDate(comment.created_at)}</span>
+                        </div>
+                        <p className="vk-comment-text">{comment.content}</p>
+                        <div className="vk-comment-actions">
+                          <button className="vk-comment-like-btn">
+                            <FiThumbsUp />
+                            <span>{comment.likes_count || 0}</span>
+                          </button>
+                          <button className="vk-comment-reply-btn">Ответить</button>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {currentUser && (
+                <div className="vk-add-comment">
+                  <div className="vk-comment-avatar">
+                    {currentUser?.avatar_url ? (
+                      <img
+                        src={(currentUser.avatar_url || '').startsWith('http') ? currentUser.avatar_url : `${API_BASE_URL}${currentUser.avatar_url}`}
+                        alt={currentUser.name}
+                      />
+                    ) : (
+                      <div className="vk-avatar-fallback small">
+                        {currentUser?.name?.charAt(0).toUpperCase() || 'U'}
+                      </div>
+                    )}
+                  </div>
+                  <div className="vk-comment-input-wrapper">
+                    <input
+                      ref={commentInputRef}
+                      type="text"
+                      value={newComment}
+                      onChange={(e) => setNewComment(e.target.value)}
+                      onKeyPress={handleCommentKeyPress}
+                      placeholder="Добавьте комментарий..."
+                      className="vk-comment-input"
+                    />
+                    <button
+                      className="vk-comment-send-btn"
+                      onClick={onAddComment}
+                      disabled={!newComment.trim()}
+                      title="Отправить комментарий"
+                    >
+                      <FiSend />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

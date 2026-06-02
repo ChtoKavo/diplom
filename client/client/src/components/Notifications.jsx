@@ -5,7 +5,7 @@ import './Notifications.css';
 import './Friends.css';
 import { 
   FiHome, FiUsers, FiMessageCircle, FiBell,
-  FiImage, FiMusic, FiVideo, FiBookmark,
+  FiImage, FiMusic, FiBookmark,
   FiMoreVertical, FiSearch
 } from 'react-icons/fi';
 import useSidebarCounts from './useSidebarCounts';
@@ -15,7 +15,7 @@ const Notifications = ({ currentUser, socket }) => {
   const [unreadCount, setUnreadCount] = useState(0);
   const [sidebarAvatar, setSidebarAvatar] = useState(null);
   const navigate = useNavigate();
-  const { friendsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
+  const { friendsCount, friendRequestsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
 
   const API_BASE_URL = 'http://151.247.196.66:5001';
 
@@ -61,7 +61,7 @@ const Notifications = ({ currentUser, socket }) => {
       );
       const data = await response.json();
       setNotifications(data);
-      setUnreadCount(data.filter(n => !n.is_read).length);
+      setUnreadCount(data.filter(n => !Boolean(Number(n?.is_read))).length);
     } catch (error) {
       console.error('Ошибка загрузки уведомлений:', error);
     }
@@ -148,7 +148,7 @@ const Notifications = ({ currentUser, socket }) => {
           >
             <FiUsers className="sidebar-nav-icon" />
             <span className="sidebar-nav-text">Друзья</span>
-            {friendsCount > 0 && <span className="sidebar-nav-badge">{friendsCount}</span>}
+            {friendRequestsCount > 0 && <span className="sidebar-nav-badge">{friendRequestsCount}</span>}
           </button>
           <button 
             className="sidebar-nav-item"
@@ -172,13 +172,6 @@ const Notifications = ({ currentUser, socket }) => {
           >
             <FiImage className="sidebar-nav-icon" />
             <span className="sidebar-nav-text">Фотографии</span>
-          </button>
-          <button 
-            className="sidebar-nav-item"
-            onClick={() => navigate('/videos')}
-          >
-            <FiVideo className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Видео</span>
           </button>
           <button 
             className="sidebar-nav-item"
@@ -223,7 +216,7 @@ const Notifications = ({ currentUser, socket }) => {
             {notifications.map(notification => (
               <div
                 key={notification.notification_id}
-                className={`notification-item ${!notification.is_read ? 'unread' : ''}`}
+                className={`notification-item ${!Boolean(Number(notification.is_read)) ? 'unread' : ''}`}
                 onClick={() => markAsRead(notification.notification_id)}
               >
                 <div className="notification-avatar">

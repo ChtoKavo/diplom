@@ -2,6 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import './AdminPanel.css';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://151.247.196.66:5001';
+
 const AdminPanel = ({ currentUser, onBack }) => {
   const [activeTab, setActiveTab] = useState('users');
   const [users, setUsers] = useState([]);
@@ -10,9 +12,28 @@ const AdminPanel = ({ currentUser, onBack }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  const adminFetch = (url, options = {}) => {
+    const headers = {
+      'Content-Type': 'application/json',
+      'x-user-id': String(currentUser?.user_id || ''),
+      ...(options.headers || {})
+    };
+
+    return fetch(`${API_BASE_URL}${url}`, {
+      ...options,
+      headers
+    });
+  };
+
   useEffect(() => {
+    if (!currentUser || currentUser.role !== 'admin') {
+      setError('Доступ запрещён. Требуется роль администратора.');
+      setLoading(false);
+      return;
+    }
+
     loadData();
-  }, [activeTab]);
+  }, [activeTab, currentUser]);
 
   const loadData = async () => {
     try {
@@ -22,8 +43,8 @@ const AdminPanel = ({ currentUser, onBack }) => {
       console.log(`Загрузка данных для вкладки: ${activeTab}`);
       
       switch (activeTab) {
-        case 'users':
-          const usersResponse = await fetch('http://151.247.196.66:5001/admin/users');
+        case 'users': {
+          const usersResponse = await adminFetch('/admin/users');
           if (!usersResponse.ok) {
             const errorData = await usersResponse.json().catch(() => ({ error: 'Unknown error' }));
             throw new Error(`Ошибка загрузки пользователей: ${usersResponse.status} - ${errorData.error}`);
@@ -32,11 +53,12 @@ const AdminPanel = ({ currentUser, onBack }) => {
           console.log('Загружены пользователи:', usersData.length);
           setUsers(usersData);
           break;
+        }
           
-        case 'posts':
-          const postsResponse = await fetch('http://151.247.196.66:5001/admin/posts-simple');
+        case 'posts': {
+          const postsResponse = await adminFetch('/admin/posts-simple');
           if (!postsResponse.ok) {
-            const fallbackResponse = await fetch('http://151.247.196.66:5001/admin/posts?limit=100');
+            const fallbackResponse = await adminFetch('/admin/posts?limit=100');
             if (!fallbackResponse.ok) {
               const errorData = await fallbackResponse.json().catch(() => ({ error: 'Unknown error' }));
               throw new Error(`Ошибка загрузки постов: ${fallbackResponse.status} - ${errorData.error}`);
@@ -50,9 +72,10 @@ const AdminPanel = ({ currentUser, onBack }) => {
             setPosts(Array.isArray(postsData) ? postsData : []);
           }
           break;
+        }
           
-        case 'statistics':
-          const statsResponse = await fetch('http://151.247.196.66:5001/admin/statistics');
+        case 'statistics': {
+          const statsResponse = await adminFetch('/admin/statistics');
           if (!statsResponse.ok) {
             const errorData = await statsResponse.json().catch(() => ({ error: 'Unknown error' }));
             throw new Error(`Ошибка загрузки статистики: ${statsResponse.status} - ${errorData.error}`);
@@ -61,6 +84,7 @@ const AdminPanel = ({ currentUser, onBack }) => {
           console.log('Загружена статистика:', statsData);
           setStatistics(statsData);
           break;
+        }
           
         default:
           break;
@@ -79,11 +103,8 @@ const AdminPanel = ({ currentUser, onBack }) => {
     }
 
     try {
-      const response = await fetch(`http://151.247.196.66:5001/admin/users/${userId}?current_user_id=${currentUser.user_id}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-        }
+      const response = await adminFetch(`/admin/users/${userId}?current_user_id=${currentUser.user_id}`, {
+        method: 'DELETE'
       });
 
       if (!response.ok) {
@@ -111,11 +132,8 @@ const AdminPanel = ({ currentUser, onBack }) => {
     }
 
     try {
-      const response = await fetch(`http://151.247.196.66:5001/admin/posts/${postId}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-        }
+      const response = await adminFetch(`/admin/posts/${postId}`, {
+        method: 'DELETE'
       });
 
       const result = await response.json();
@@ -134,11 +152,8 @@ const AdminPanel = ({ currentUser, onBack }) => {
 
   const handleToggleUserStatus = async (userId, currentStatus) => {
     try {
-      const response = await fetch(`http://151.247.196.66:5001/admin/users/${userId}/status`, {
+      const response = await adminFetch(`/admin/users/${userId}/status`, {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({ is_active: !currentStatus }),
       });
 
@@ -184,10 +199,6 @@ const AdminPanel = ({ currentUser, onBack }) => {
                 <th>ID</th>
                 <th>Имя</th>
                 <th>Email</th>
-                <th>Роль</th>
-                <th>Статус</th>
-                <th>Активен</th>
-                <th>Подтвержден</th>
                 <th>Дата регистрации</th>
                 <th>Действия</th>
               </tr>
@@ -203,26 +214,6 @@ const AdminPanel = ({ currentUser, onBack }) => {
                     </div>
                   </td>
                   <td>{user.email}</td>
-                  <td>
-                    <span className={`role-badge ${user.role}`}>
-                      {user.role === 'admin' ? 'Админ' : 'Пользователь'}
-                    </span>
-                  </td>
-                  <td>
-                    <span className={`status-badge ${user.is_online ? 'online' : 'offline'}`}>
-                      {user.is_online ? 'Онлайн' : 'Офлайн'}
-                    </span>
-                  </td>
-                  <td>
-                    <span className={`status-badge ${user.is_active ? 'active' : 'inactive'}`}>
-                      {user.is_active ? 'Активен' : 'Заблокирован'}
-                    </span>
-                  </td>
-                  <td>
-                    <span className={`status-badge ${user.is_confirmed ? 'confirmed' : 'not-confirmed'}`}>
-                      {user.is_confirmed ? 'Да' : 'Нет'}
-                    </span>
-                  </td>
                   <td>{formatDate(user.created_at)}</td>
                   <td className="actions">
                     {user.user_id !== currentUser.user_id && (
@@ -268,12 +259,9 @@ const AdminPanel = ({ currentUser, onBack }) => {
               <tr>
                 <th>ID</th>
                 <th>Заголовок</th>
-                <th>Содержание</th>
                 <th>Автор</th>
                 <th>Лайки</th>
                 <th>Комментарии</th>
-                <th>Публичный</th>
-                <th>Опубликован</th>
                 <th>Дата создания</th>
                 <th>Действия</th>
               </tr>
@@ -283,13 +271,6 @@ const AdminPanel = ({ currentUser, onBack }) => {
                 <tr key={post.post_id}>
                   <td>{post.post_id}</td>
                   <td className="post-title">{post.title || 'Без заголовка'}</td>
-                  <td className="post-content">
-                    {post.content ? (
-                      <div title={post.content}>
-                        {post.content.length > 50 ? `${post.content.substring(0, 50)}...` : post.content}
-                      </div>
-                    ) : 'Нет содержания'}
-                  </td>
                   <td>
                     <div className="author-info">
                       <div>{post.author_name || 'Неизвестно'}</div>
@@ -298,16 +279,6 @@ const AdminPanel = ({ currentUser, onBack }) => {
                   </td>
                   <td>{post.likes_count || 0}</td>
                   <td>{post.comments_count || 0}</td>
-                  <td>
-                    <span className={`status-badge ${post.is_public ? 'active' : 'inactive'}`}>
-                      {post.is_public ? 'Да' : 'Нет'}
-                    </span>
-                  </td>
-                  <td>
-                    <span className={`status-badge ${post.is_published ? 'active' : 'inactive'}`}>
-                      {post.is_published ? 'Да' : 'Нет'}
-                    </span>
-                  </td>
                   <td>{formatDate(post.created_at)}</td>
                   <td className="actions">
                     <button
@@ -386,7 +357,7 @@ const AdminPanel = ({ currentUser, onBack }) => {
           <button onClick={loadData} className="btn-refresh" disabled={loading}>
             {loading ? '🔄 Загрузка...' : '🔄 Обновить'}
           </button>
-          <button onClick={onBack} className="btn-back">
+          <button onClick={() => onBack ? onBack() : window.history.back()} className="btn-back">
             ← Назад к приложению
           </button>
         </div>

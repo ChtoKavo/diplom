@@ -145,9 +145,9 @@
   gap: 20px;
   flex-shrink: 0;
   position: absolute;
-  bottom: 50%;
+  top: 50%;
   left: 50%;
-  transform: translate(-50%, 50%);
+  transform: translate(-50%, -50%);
   z-index: 20;
   animation: avatarSlideUp 0.8s ease-out;
 }
@@ -1299,9 +1299,10 @@
     margin-left: 0 !important;
     width: 100% !important;
     padding: 16px 20px !important;
-    height: auto !important;
-    min-height: calc(100vh - 80px) !important;
-    overflow: visible !important;
+    height: calc(100vh - 80px) !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
     display: block !important;
   }
 
@@ -1350,12 +1351,16 @@
   }
 
   .profile-avatar-section {
-    position: relative;
-    bottom: -40px;
+    position: absolute;
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
     gap: 16px;
     align-items: center;
+    width: 100%;
+    max-width: 340px;
+    margin: 0;
+    justify-content: center;
   }
 
   .avatar {
@@ -1478,7 +1483,14 @@
   }
 
   .profile-avatar-section {
-    bottom: -35px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 300px;
+    margin: 0;
+    justify-content: center;
   }
 
   .avatar {
@@ -1657,7 +1669,9 @@
   }
 
   .profile-avatar-section {
-    bottom: -28px;
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
   }
 
   .avatar {

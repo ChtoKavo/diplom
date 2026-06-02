@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Profile.css';
 import './Friends.css';
-import { FiArrowLeft, FiHome, FiUsers, FiMessageCircle, FiBell, FiImage, FiMusic, FiVideo, FiBookmark, FiMoreVertical, FiSave, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiHome, FiUsers, FiMessageCircle, FiBell, FiImage, FiMusic, FiBookmark, FiMoreVertical, FiSave, FiX } from 'react-icons/fi';
 import useSidebarCounts from './useSidebarCounts';
 
 const ProfileEdit = ({ currentUser }) => {
@@ -26,7 +26,7 @@ const ProfileEdit = ({ currentUser }) => {
   const bannerInputRef = useRef(null);
 
   const API_BASE_URL = 'http://151.247.196.66:5001';
-  const { friendsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
+  const { friendsCount, friendRequestsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
 
   useEffect(() => {
     loadProfileData();
@@ -192,7 +192,7 @@ const ProfileEdit = ({ currentUser }) => {
           >
             <FiUsers className="sidebar-nav-icon" />
             <span className="sidebar-nav-text">Друзья</span>
-            {friendsCount > 0 && <span className="sidebar-nav-badge">{friendsCount}</span>}
+            {friendRequestsCount > 0 && <span className="sidebar-nav-badge">{friendRequestsCount}</span>}
           </button>
           <button 
             className="sidebar-nav-item"
@@ -219,13 +219,7 @@ const ProfileEdit = ({ currentUser }) => {
           </button>
           <button 
             className="sidebar-nav-item"
-            onClick={() => navigate('/videos')}
-          >
-            <FiVideo className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Видео</span>
-          </button>
-          <button 
-            className="sidebar-nav-item"
+
             onClick={() => navigate('/bookmarks')}
           >
             <FiBookmark className="sidebar-nav-icon" />

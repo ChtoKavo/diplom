@@ -213,6 +213,7 @@
         password VARCHAR(255) NOT NULL,
         phone VARCHAR(20),
         avatar TEXT,
+        profile_banner_image LONGTEXT,
         bio TEXT,
         status VARCHAR(100) DEFAULT 'Онлайн',
         is_online BOOLEAN DEFAULT FALSE,
@@ -223,6 +224,11 @@
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (banned_by) REFERENCES users(id) ON DELETE SET NULL
       )
+    `);
+    
+    db.query(`
+      ALTER TABLE users
+      ADD COLUMN IF NOT EXISTS profile_banner_image LONGTEXT NULL
     `);
     
     // ⭐ Таблица для кодов верификации по SMS
@@ -2736,6 +2742,51 @@
       }
     });
 
+    // ✅ ПОДПИСКА НА СТАТУС ПОЛЬЗОВАТЕЛЯ
+    socket.on('subscribe_user_status', (data) => {
+      const targetUserId = data?.userId ?? data?.user_id ?? data;
+      
+      if (!targetUserId) {
+        console.warn('⚠️ subscribe_user_status: targetUserId не предоставлен');
+        return;
+      }
+      
+      console.log(`📌 Socket ${socket.id} подписался на статус пользователя ${targetUserId}`);
+      
+      // Добавляем socket в комнату для этого пользователя
+      socket.join(`user_${targetUserId}`);
+      
+      // Отправляем текущий статус пользователя
+      db.query(
+        'SELECT id, is_online, last_seen FROM users WHERE id = ?',
+        [targetUserId],
+        (err, results) => {
+          if (!err && results && results.length > 0) {
+            const user = results[0];
+            socket.emit('user_status_snapshot', {
+              userId: user.id,
+              user_id: user.id,
+              is_online: user.is_online,
+              last_seen: user.last_seen
+            });
+          }
+        }
+      );
+    });
+
+    // ✅ ОТПИСКА ОТ СТАТУСА ПОЛЬЗОВАТЕЛЯ
+    socket.on('unsubscribe_user_status', (data) => {
+      const targetUserId = data?.userId ?? data?.user_id ?? data;
+      
+      if (!targetUserId) {
+        console.warn('⚠️ unsubscribe_user_status: targetUserId не предоставлен');
+        return;
+      }
+      
+      console.log(`❌ Socket ${socket.id} отписался от статуса пользователя ${targetUserId}`);
+      socket.leave(`user_${targetUserId}`);
+    });
+
     // ОТКЛЮЧЕНИЕ
     socket.on('disconnect', () => {
       console.log('❌ Socket отключен:', socket.id);
@@ -3525,7 +3576,7 @@
   // Получить список друзей (БЕЗ фильтрации по deleted_chats - друзья всегда видны)
   app.get('/api/friends', authenticateToken, (req, res) => {
     db.query(`
-      SELECT u.id, u.username, u.email, u.avatar, f.status
+      SELECT u.id, u.username, u.email, u.avatar, u.is_online, f.status
       FROM friends f
       JOIN users u ON (f.friend_id = u.id OR f.user_id = u.id)
       WHERE (f.user_id = ? OR f.friend_id = ?) AND u.id != ? AND u.is_admin = FALSE
@@ -3540,7 +3591,7 @@
   // Используется для списка чатов в мессенджере
   app.get('/api/chats/friends', authenticateToken, (req, res) => {
     db.query(`
-      SELECT u.id, u.username, u.email, u.avatar, f.status
+      SELECT u.id, u.username, u.email, u.avatar, u.is_online, f.status
       FROM friends f
       JOIN users u ON (f.friend_id = u.id OR f.user_id = u.id)
       LEFT JOIN deleted_chats dc ON dc.user_id = ? AND dc.friend_id = u.id
@@ -3563,7 +3614,7 @@
     }
     
     db.query(`
-      SELECT u.id, u.username, u.email, u.avatar,
+      SELECT u.id, u.username, u.email, u.avatar, u.is_online,
             f.status as friend_status,
             CASE 
               WHEN f.user_id = ? THEN 'sent'
@@ -3788,7 +3839,37 @@
             }
             
             console.log(`✅ Friend request sent from ${req.user.id} to ${parsedUserId}`);
-            res.json({ success: true, message: 'Заявка в друзья отправлена' });
+            
+            // ⭐ НОВОЕ: Получить информацию о отправителе
+            db.query(
+              'SELECT id, username, avatar, email FROM users WHERE id = ?',
+              [req.user.id],
+              (err, userResults) => {
+                if (err) {
+                  console.error('Error fetching sender info:', err);
+                  return res.json({ success: true, message: 'Заявка в друзья отправлена' });
+                }
+                
+                const senderUser = userResults[0];
+                
+                // ⭐ НОВОЕ: Отправить WebSocket уведомление получателю
+                io.to(`user_${parsedUserId}`).emit('new_friend_request', {
+                  id: req.user.id,
+                  user_id: req.user.id,
+                  userId: req.user.id,
+                  username: senderUser.username,
+                  avatar: senderUser.avatar,
+                  email: senderUser.email,
+                  is_online: true,
+                  status: 'pending',
+                  timestamp: new Date().toISOString()
+                });
+                
+                console.log(`📤 Sent 'new_friend_request' to user_${parsedUserId} from ${req.user.id}`);
+                
+                res.json({ success: true, message: 'Заявка в друзья отправлена' });
+              }
+            );
           }
         );
       });
@@ -3807,7 +3888,37 @@
         if (result.affectedRows === 0) {
           return res.status(404).json({ error: 'Заявка не найдена' });
         }
-        res.json({ message: 'Заявка принята' });
+        
+        // ⭐ НОВОЕ: Получить информацию о принявшем пользователе
+        db.query(
+          'SELECT id, username, avatar, email, is_online FROM users WHERE id = ?',
+          [req.user.id],
+          (err, userResults) => {
+            if (err) {
+              console.error('Error fetching accepter info:', err);
+              return res.json({ message: 'Заявка принята' });
+            }
+            
+            const accepterUser = userResults[0];
+            
+            // ⭐ НОВОЕ: Отправить WebSocket уведомление отправителю заявки
+            io.to(`user_${userId}`).emit('friend_request_accepted', {
+              id: req.user.id,
+              user_id: req.user.id,
+              userId: req.user.id,
+              username: accepterUser.username,
+              avatar: accepterUser.avatar,
+              email: accepterUser.email,
+              is_online: accepterUser.is_online,
+              status: 'accepted',
+              timestamp: new Date().toISOString()
+            });
+            
+            console.log(`📤 Sent 'friend_request_accepted' to user_${userId}`);
+            
+            res.json({ message: 'Заявка принята' });
+          }
+        );
       }
     );
   });
@@ -3815,12 +3926,31 @@
   // Удалить из друзей
   app.delete('/api/friends/:userId', authenticateToken, (req, res) => {
     const { userId } = req.params;
+    const parsedUserId = parseInt(userId);
     
     db.query(
       'DELETE FROM friends WHERE (user_id = ? AND friend_id = ?) OR (user_id = ? AND friend_id = ?)',
-      [req.user.id, userId, userId, req.user.id],
+      [req.user.id, parsedUserId, parsedUserId, req.user.id],
       (err, result) => {
         if (err) return res.status(500).json({ error: 'Ошибка сервера' });
+        
+        // ⭐ НОВОЕ: Отправить WebSocket уведомление обеим сторонам
+        io.to(`user_${parsedUserId}`).emit('friend_removed', {
+          id: req.user.id,
+          user_id: req.user.id,
+          userId: req.user.id,
+          timestamp: new Date().toISOString()
+        });
+        
+        io.to(`user_${req.user.id}`).emit('friend_removed', {
+          id: parsedUserId,
+          user_id: parsedUserId,
+          userId: parsedUserId,
+          timestamp: new Date().toISOString()
+        });
+        
+        console.log(`📤 Sent 'friend_removed' events for users ${req.user.id} and ${parsedUserId}`);
+        
         res.json({ message: 'Удалено из друзей' });
       }
     );
@@ -3929,11 +4059,11 @@
       INNER JOIN messages m ON 
         (m.sender_id = u.id AND m.receiver_id = ?) OR 
         (m.sender_id = ? AND m.receiver_id = u.id)
-      LEFT JOIN friends f ON (
+      INNER JOIN friends f ON (
         (f.user_id = ? AND f.friend_id = u.id)
         OR
         (f.friend_id = ? AND f.user_id = u.id)
-      )
+      ) AND f.status = 'accepted'
       WHERE u.id != ?
       GROUP BY u.id, u.username, u.avatar, u.is_online, u.status, u.bio, u.email, u.created_at
       ORDER BY last_message_time DESC
@@ -4939,15 +5069,48 @@
           }
         );
 
+        const sendEventToUser = (userId, eventName, payload) => {
+          const roomName = `user_${userId}`;
+          const room = io.sockets.adapter.rooms.get(roomName);
+
+          if (room && room.size > 0) {
+            io.to(roomName).emit(eventName, payload);
+            return;
+          }
+
+          const directSockets = userSockets.get(String(userId));
+          if (directSockets && directSockets.length > 0) {
+            directSockets.forEach(socketId => {
+              io.to(socketId).emit(eventName, payload);
+            });
+            return;
+          }
+
+          console.log(`   ⚠️ Нет активных сокетов для ${roomName}, event ${eventName} не доставлен напрямую`);
+        };
+
         const sendResponseAndEvents = (messageData) => {
+          const augmentedMessageData = {
+              ...messageData,
+              chat_type: 'personal',
+              // receiver fields (may come from joined query)
+              receiver_username: messageData.receiver_username || messageData.receiverName || null,
+              receiver_avatar: messageData.receiver_avatar || messageData.receiverAvatar || null,
+              receiver_is_online: messageData.receiver_is_online || messageData.receiverIsOnline || false,
+              // sender fields (ensure client gets author info)
+              sender_username: messageData.sender_username || messageData.senderName || null,
+              sender_avatar: messageData.sender_avatar || messageData.senderAvatar || null,
+              sender_is_online: messageData.sender_is_online || messageData.senderIsOnline || false,
+            };
+
           // Отправляем ответ клиенту
-          res.json(messageData);
+          res.json(augmentedMessageData);
           console.log(`📤 Ответ отправлен клиенту`);
 
           // 🔴 ОТПРАВЛЯЕМ SOCKET.IO СОБЫТИЕ
           console.log(`\n🔌 Socket.io EVENTS:`);
           
-          // ⭐ НОВОЕ: Логируем размер комнат перед emit
+          // ⭐ Логируем размер комнат перед emit
           const senderRoom = io.sockets.adapter.rooms.get(`user_${sender_id}`);
           const receiverRoom = io.sockets.adapter.rooms.get(`user_${receiver_id}`);
           console.log(`   📊 Сокетов в комнате отправителя (user_${sender_id}): ${senderRoom?.size || 0}`);
@@ -4958,12 +5121,12 @@
           }
           
           // Отправляем отправителю
-          io.to(`user_${sender_id}`).emit('new_message', messageData);
-          console.log(`   ✅ Эмит 'new_message' в комнату: user_${sender_id}`);
+          sendEventToUser(sender_id, 'new_message', augmentedMessageData);
+          console.log(`   ✅ Эмит 'new_message' пользователю: user_${sender_id}`);
           
           // Отправляем получателю
-          io.to(`user_${receiver_id}`).emit('new_message', messageData);
-          console.log(`   ✅ Эмит 'new_message' в комнату: user_${receiver_id}`);
+          sendEventToUser(receiver_id, 'new_message', augmentedMessageData);
+          console.log(`   ✅ Эмит 'new_message' пользователю: user_${receiver_id}`);
           
           console.log(`✅ Personal message sent via Socket.io`);
           console.log(`${'='.repeat(70)}\n`);
@@ -5035,13 +5198,18 @@
           SELECT m.*, 
                 su.username as sender_username,
                 su.avatar as sender_avatar,
+                su.is_online as sender_is_online,
+                ru.username as receiver_username,
+                ru.avatar as receiver_avatar,
+                ru.is_online as receiver_is_online,
                 rm.message as reply_to_message,
                 rm.sender_id as reply_to_sender_id,
-                ru.username as reply_to_sender
+                ruo.username as reply_to_sender
           FROM messages m
           JOIN users su ON m.sender_id = su.id
+          JOIN users ru ON m.receiver_id = ru.id
           LEFT JOIN messages rm ON m.reply_to = rm.id
-          LEFT JOIN users ru ON rm.sender_id = ru.id
+          LEFT JOIN users ruo ON rm.sender_id = ruo.id
           WHERE m.id = ?
         `, [insertedMessageId], (err, rows) => {
           if (err) {
@@ -5324,7 +5492,7 @@
       return new Promise((resolve, reject) => {
         // Сначала ищем в личных сообщениях
         db.query(
-          `SELECT m.*, u.username as sender_username, u.avatar as sender_avatar
+          `SELECT m.*, u.username as sender_username, u.avatar as sender_avatar, u.is_online as sender_is_online
            FROM messages m
            JOIN users u ON m.sender_id = u.id
            WHERE m.id = ?`,
@@ -5337,8 +5505,8 @@
             }
             
             // Если не найдено, ищем в групповых сообщениях
-            db.query(
-              `SELECT gm.*, u.username as sender_username, u.avatar as sender_avatar
+              db.query(
+              `SELECT gm.*, u.username as sender_username, u.avatar as sender_avatar, u.is_online as sender_is_online
                FROM group_messages gm
                JOIN users u ON gm.sender_id = u.id
                WHERE gm.id = ?`,
@@ -5402,8 +5570,8 @@
               console.log(`✅ Сообщение переслано в группу ${receiver_id}, новый ID: ${newMessageId}`);
 
               // Получаем полные данные нового сообщения
-              db.query(
-                `SELECT gm.*, u.username as sender_username, u.avatar as sender_avatar
+                db.query(
+                `SELECT gm.*, u.username as sender_username, u.avatar as sender_avatar, u.is_online as sender_is_online
                  FROM group_messages gm
                  JOIN users u ON gm.sender_id = u.id
                  WHERE gm.id = ?`,
@@ -5478,7 +5646,7 @@
 
               // Получаем полные данные нового сообщения
               db.query(
-                `SELECT m.*, u.username as sender_username, u.avatar as sender_avatar
+                `SELECT m.*, u.username as sender_username, u.avatar as sender_avatar, u.is_online as sender_is_online
                  FROM messages m
                  JOIN users u ON m.sender_id = u.id
                  WHERE m.id = ?`,
@@ -5806,7 +5974,7 @@
   // WebSocket соединения
   // Получить профиль пользователя
   app.get('/api/profile', authenticateToken, (req, res) => {
-    db.query('SELECT id, username, email, avatar, bio, status, cardColor FROM users WHERE id = ?', [req.user.id], (err, results) => {
+    db.query('SELECT id, username, email, avatar, profile_banner_image, bio, status, cardColor FROM users WHERE id = ?', [req.user.id], (err, results) => {
       if (err) return res.status(500).json({ error: 'Ошибка сервера' });
       if (results.length === 0) return res.status(404).json({ error: 'Пользователь не найден' });
       res.json(results[0]);
@@ -5815,7 +5983,16 @@
 
   // Обновить профиль
   app.put('/api/profile', authenticateToken, (req, res) => {
-    const { username, bio, status, avatar, cardColor } = req.body;
+    const {
+      username,
+      bio,
+      status,
+      avatar,
+      cardColor,
+      profile_banner_image,
+      profileBannerImage
+    } = req.body;
+    const bannerImage = profile_banner_image ?? profileBannerImage;
     
     // Валидация username ТОЛЬКО если он предоставлен
     if (username !== undefined && username !== null && username.length < 3) {
@@ -5841,6 +6018,10 @@
     if (avatar !== undefined) {
       updates.push('avatar = ?');
       values.push(avatar || null);
+    }
+    if (bannerImage !== undefined) {
+      updates.push('profile_banner_image = ?');
+      values.push(bannerImage || null);
     }
     if (cardColor !== undefined) {
       updates.push('cardColor = ?');

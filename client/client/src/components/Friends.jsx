@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import './Friends.css';
 import { 
   FiHome, FiUsers, FiMessageCircle, FiBell,
-  FiImage, FiMusic, FiVideo, FiBookmark, FiMoreVertical
+  FiImage, FiMusic, FiBookmark, FiMoreVertical
 } from 'react-icons/fi';
 import useSidebarCounts from './useSidebarCounts';
 
@@ -86,6 +86,13 @@ const Friends = ({ currentUserId: propCurrentUserId, onViewProfile }) => {
     };
 
     loadUserProfile();
+  }, [currentUserId]);
+
+  // Загрузка заявок в фоне, чтобы кнопка была доступна на вкладке друзей
+  useEffect(() => {
+    if (currentUserId) {
+      loadFriendRequests();
+    }
   }, [currentUserId]);
 
   // Загрузка данных при изменении вкладки
@@ -526,7 +533,7 @@ const Friends = ({ currentUserId: propCurrentUserId, onViewProfile }) => {
           <button className={`sidebar-nav-item ${activeTab === 'all' ? 'active' : ''}`} onClick={() => setActiveTab('all')}>
             <FiUsers className="sidebar-nav-icon" />
             <span className="sidebar-nav-text">Друзья</span>
-            {friends.length > 0 && <span className="sidebar-nav-badge">{friends.length}</span>}
+            {friendRequests.length > 0 && <span className="sidebar-nav-badge">{friendRequests.length}</span>}
           </button>
           <button className="sidebar-nav-item" onClick={() => navigate('/chats')}>
             <FiMessageCircle className="sidebar-nav-icon" />
@@ -541,10 +548,6 @@ const Friends = ({ currentUserId: propCurrentUserId, onViewProfile }) => {
           <button className="sidebar-nav-item" onClick={() => navigate('/gallery')}>
             <FiImage className="sidebar-nav-icon" />
             <span className="sidebar-nav-text">Фотографии</span>
-          </button>
-          <button className="sidebar-nav-item" onClick={() => navigate('/videos')}>
-            <FiVideo className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Видео</span>
           </button>
           <button className="sidebar-nav-item" onClick={() => navigate('/bookmarks')}>
             <FiBookmark className="sidebar-nav-icon" />
@@ -585,6 +588,15 @@ const Friends = ({ currentUserId: propCurrentUserId, onViewProfile }) => {
               </div>
             )}
             
+            {friendRequests.length > 0 && activeTab !== 'requests' && (
+              <button 
+                className="secondary-btn header-requests-btn"
+                onClick={() => setActiveTab('requests')}
+              >
+                📬 Заявки ({friendRequests.length})
+              </button>
+            )}
+
             {activeTab !== 'find' && (
               <button 
                 className="find-friends-btn"

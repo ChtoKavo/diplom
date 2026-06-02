@@ -42,15 +42,16 @@ body {
 
 /* ===== FEED PAGE LAYOUT OVERRIDES ===== */
 .feed-page .friends-sidebar {
-  position: relative;
-  top: 0;
-  left: auto;
-  bottom: auto;
-  min-height: 100vh;
+  position: sticky;
+  top: 80px;
+  width: 320px;
+  min-height: calc(100vh - 80px);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
 }
 
 .feed-page .vk-main-content {
-  margin-left: 0;
+  margin-left: 320px;
   overflow-y: auto;
   overflow-x: hidden;
   height: calc(100vh - 80px);
