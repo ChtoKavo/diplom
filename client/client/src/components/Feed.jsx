@@ -825,10 +825,7 @@ const Feed = ({ currentUser, socket }) => {
                 </label>
                 
                 
-                <button className="vk-attachment-option">
-                  <FiCalendar className="vk-attachment-icon" />
-                  <span>Событие</span>
-                </button>
+                
               </div>
             </div>
             

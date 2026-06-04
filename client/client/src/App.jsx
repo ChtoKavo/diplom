@@ -332,8 +332,8 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
         </div>
       )}
 
-       {/* Боковое меню как отдельное окно (скрываем на странице админки) */}
-       {activeTab !== 'admin' && (
+      {/* Боковое меню как отдельное окно (скрываем на странице админки и ленты) */}
+       {activeTab !== 'admin' && activeTab !== 'feed' && (
          <>
         <div className={`sidebar-overlay ${sidebarOpen ? 'active' : ''}`} 
           onClick={() => setSidebarOpen(false)}>

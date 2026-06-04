@@ -10,7 +10,7 @@ import Notification from '../../public/nofications.png';
 import { 
   FiHome, FiUsers, FiMessageCircle, FiBell,
   FiImage, FiMusic, FiBookmark,
-  FiMoreVertical
+  FiMoreVertical, FiX, FiTrash2, FiZoomIn, FiChevronLeft, FiChevronRight
 } from 'react-icons/fi';
 import useSidebarCounts from './useSidebarCounts';
 
@@ -29,7 +29,6 @@ const Profile = ({ currentUser }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditPage, setIsEditPage] = useState(false);
   
-  // Новые состояния для друзей, подписчиков и галереи
   const [friends, setFriends] = useState([]);
   const [followers, setFollowers] = useState([]);
   const [gallery, setGallery] = useState([]);
@@ -37,6 +36,7 @@ const Profile = ({ currentUser }) => {
   const [isFollowed, setIsFollowed] = useState(false);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [galleryLoading, setGalleryLoading] = useState(false);
   
   const fileInputRef = useRef(null);
@@ -57,7 +57,6 @@ const Profile = ({ currentUser }) => {
   const API_BASE_URL = 'http://151.247.196.66:5001';
   const { friendsCount, friendRequestsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
 
-  // Определяем, это свой профиль или чужой - теперь используем userId из URL
   const targetUserId = userId || currentUser?.user_id;
   const isOwnProfile = !userId || targetUserId === currentUser?.user_id;
 
@@ -68,7 +67,6 @@ const Profile = ({ currentUser }) => {
     }
   }, [currentUser, userId]);
 
-  // Загрузка аватарки текущего пользователя для сайдбара
   const loadUserAvatar = async () => {
     try {
       if (currentUser?.user_id) {
@@ -85,7 +83,6 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Загрузка профиля пользователя
   const loadUserProfile = async () => {
     try {
       setLoading(true);
@@ -95,7 +92,6 @@ const Profile = ({ currentUser }) => {
         throw new Error('Текущий пользователь не определен');
       }
 
-      // Используем targetUserId из URL или текущего пользователя
       const response = await fetch(`${API_BASE_URL}/api/users/${targetUserId}/profile?t=${Date.now()}`);
       
       if (!response.ok) {
@@ -110,7 +106,6 @@ const Profile = ({ currentUser }) => {
         bio: userData.bio || ''
       });
       
-      // Устанавливаем превью баннера и аватара
       if (userData.banner_url) {
         const bannerUrl = userData.banner_url.includes('http') 
           ? `${userData.banner_url}?t=${Date.now()}`
@@ -137,31 +132,27 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Загрузка друзей и подписчиков
   const loadFriendsData = async () => {
     try {
       if (isOwnProfile) {
-        // Загрузка друзей
         const friendsRes = await fetch(`${API_BASE_URL}/api/users/${targetUserId}/friends`);
         if (friendsRes.ok) {
           const friendsData = await friendsRes.json();
           setFriends(friendsData || []);
         }
         
-        // Загрузка подписчиков
         const followersRes = await fetch(`${API_BASE_URL}/api/users/${targetUserId}/followers`);
         if (followersRes.ok) {
           const followersData = await followersRes.json();
           setFollowers(followersData || []);
         }
       } else {
-        // Для чужого профиля показываем только друзей
         const friendsRes = await fetch(`${API_BASE_URL}/api/users/${targetUserId}/friends`);
         if (friendsRes.ok) {
           const friendsData = await friendsRes.json();
           setFriends(friendsData || []);
         }
-        setFollowers([]); // Подписчики скрыты для чужих профилей
+        setFollowers([]);
       }
     } catch (error) {
       console.error('Error loading friends data:', error);
@@ -170,13 +161,12 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Загрузка галереи
   const loadGallery = async () => {
     try {
       setGalleryLoading(true);
       console.log('Loading gallery for user:', targetUserId);
       
-      const response = await fetch(`${API_BASE_URL}/api/users/${targetUserId}/gallery?limit=3`);
+      const response = await fetch(`${API_BASE_URL}/api/users/${targetUserId}/gallery?limit=50`);
       
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -196,7 +186,6 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Проверка статуса подписки
   const checkFollowStatus = async () => {
     if (!isOwnProfile && currentUser) {
       try {
@@ -214,7 +203,6 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Подписка/отписка
   const handleFollow = async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/api/follow/${targetUserId}`, {
@@ -229,7 +217,6 @@ const Profile = ({ currentUser }) => {
         const result = await response.json();
         setIsFollowed(result.is_following || false);
         
-        // Обновляем список подписчиков
         if (isOwnProfile) {
           loadFriendsData();
         }
@@ -239,7 +226,6 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Загрузка фото в галерею
   const handleGalleryUpload = async (file) => {
     try {
       const formData = new FormData();
@@ -253,7 +239,6 @@ const Profile = ({ currentUser }) => {
       
       if (response.ok) {
         const result = await response.json();
-        // Обновляем галерею
         loadGallery();
         return result;
       } else {
@@ -265,7 +250,6 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Создание поста
   const handleCreatePost = async () => {
     try {
       const formData = new FormData();
@@ -294,7 +278,6 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Просмотр галереи
   const openGalleryModal = () => {
     setIsGalleryModalOpen(true);
   };
@@ -302,47 +285,63 @@ const Profile = ({ currentUser }) => {
   const closeGalleryModal = () => {
     setIsGalleryModalOpen(false);
     setSelectedImage(null);
+    setSelectedImageIndex(0);
   };
 
-  const openImageModal = (image) => {
+  const openImageModal = (image, index) => {
     setSelectedImage(image);
+    setSelectedImageIndex(index);
   };
 
-  // Функции для контекстного меню
+  const navigateGallery = (direction) => {
+    const newIndex = selectedImageIndex + direction;
+    if (newIndex >= 0 && newIndex < gallery.length) {
+      setSelectedImageIndex(newIndex);
+      setSelectedImage(gallery[newIndex]);
+    }
+  };
+
   const handleDeleteImage = async (imageToDelete) => {
     const targetImage = imageToDelete || selectedImage;
     if (!targetImage) return;
 
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/gallery/${targetImage.gallery_id}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ userId: currentUser.user_id })
-      });
+    if (window.confirm('Вы уверены, что хотите удалить это фото?')) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/gallery/${targetImage.gallery_id}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ userId: currentUser.user_id })
+        });
 
-      if (response.ok) {
-        loadGallery();
-
-        if (selectedImage && selectedImage.gallery_id === targetImage.gallery_id) {
-          setSelectedImage(null);
+        if (response.ok) {
+          loadGallery();
+          
+          if (selectedImage && selectedImage.gallery_id === targetImage.gallery_id) {
+            if (gallery.length <= 1) {
+              closeGalleryModal();
+            } else {
+              const newIndex = Math.min(selectedImageIndex, gallery.length - 2);
+              if (newIndex >= 0 && gallery[newIndex]) {
+                setSelectedImage(gallery[newIndex]);
+                setSelectedImageIndex(newIndex);
+              } else {
+                setSelectedImage(null);
+              }
+            }
+          }
+        } else {
+          const errorData = await response.json();
+          setError(errorData.error || 'Ошибка удаления изображения');
         }
-
-        if (gallery.length <= 1) {
-          closeGalleryModal();
-        }
-      } else {
-        const errorData = await response.json();
-        setError(errorData.error || 'Ошибка удаления изображения');
+      } catch (error) {
+        console.error('Error deleting image:', error);
+        setError('Ошибка удаления изображения');
       }
-    } catch (error) {
-      console.error('Error deleting image:', error);
-      setError('Ошибка удаления изображения');
     }
   };
 
-  // Вызов функций загрузки данных
   useEffect(() => {
     if (user) {
       loadFriendsData();
@@ -351,7 +350,6 @@ const Profile = ({ currentUser }) => {
     }
   }, [user, isOwnProfile]);
 
-  // Обработчики изменений в форме
   const handleGalleryImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -366,7 +364,7 @@ const Profile = ({ currentUser }) => {
       }
 
       handleGalleryUpload(file);
-      e.target.value = ''; // Сброс input
+      e.target.value = '';
     }
   };
 
@@ -391,7 +389,6 @@ const Profile = ({ currentUser }) => {
     setPostForm(prev => ({ ...prev, content: e.target.value }));
   };
 
-  // Остальные существующие функции
   const handleEdit = () => {
     setIsEditing(true);
     setEditForm({
@@ -475,7 +472,6 @@ const Profile = ({ currentUser }) => {
             setIsEditing(false);
             setIsEditPage(false);
             
-            // Обновляем текущего пользователя в localStorage
             const savedUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
             const updatedCurrentUser = {
               ...savedUser,
@@ -486,7 +482,6 @@ const Profile = ({ currentUser }) => {
             };
             localStorage.setItem('currentUser', JSON.stringify(updatedCurrentUser));
             
-            // Принудительно обновляем превью
             if (updatedUser.banner_url) {
               const newBannerUrl = `${API_BASE_URL}${updatedUser.banner_url}?t=${Date.now()}`;
               setBannerPreview(newBannerUrl);
@@ -674,12 +669,10 @@ const Profile = ({ currentUser }) => {
     }
   };
 
-  // Кнопка "Назад к друзьям" для чужих профилей
   const handleBackToFriends = () => {
     navigate('/friends');
   };
 
-  // Если пользователь не загружен, показываем заглушку
   if (!currentUser) {
     return (
       <div className="profile-container">
@@ -730,7 +723,6 @@ const Profile = ({ currentUser }) => {
     );
   }
 
-  // Если открыта страница редактирования
   if (isEditPage) {
     return (
       <div className="profile-container">
@@ -909,7 +901,6 @@ const Profile = ({ currentUser }) => {
 
   return (
     <div className="friends-page profile-page">
-      {/* Sidebar */}
       <div className="friends-sidebar">
         {currentUser && (
           <div className="sidebar-user-profile" onClick={() => navigate('/profile')} style={{cursor: 'pointer'}}>
@@ -991,7 +982,6 @@ const Profile = ({ currentUser }) => {
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="vk-main-content">
         <div className="profile-container">
 
@@ -1052,7 +1042,6 @@ const Profile = ({ currentUser }) => {
           )}
           
           <div className="user-name-section">
-            {/* Кнопка подписки для чужого профиля */}
             {!isOwnProfile && (
               <button 
                 className={`follow-button ${isFollowed ? 'unfollow' : 'follow'}`}
@@ -1179,9 +1168,7 @@ const Profile = ({ currentUser }) => {
         </div>
       </div>
 
-      {/* Новые блоки под профилем */}
       <div className="profile-bottom-section">
-        {/* Блок мини-галереи (60%) */}
         <div className="gallery-section">
           <div className="section-header">
             <h3>Галерея</h3>
@@ -1196,11 +1183,11 @@ const Profile = ({ currentUser }) => {
           ) : (
             <>
               <div className="gallery-grid">
-                {Array.isArray(gallery) && gallery.map((photo, index) => (
+                {Array.isArray(gallery) && gallery.slice(0, 3).map((photo, index) => (
                   <div 
                     key={photo.gallery_id || index} 
                     className="gallery-item"
-                    onClick={() => openImageModal(photo)}
+                    onClick={() => openImageModal(photo, index)}
                   >
                     <img 
                       src={`${API_BASE_URL}${photo.image_url}`} 
@@ -1214,13 +1201,15 @@ const Profile = ({ currentUser }) => {
                         }
                       }}
                     />
+                    <div className="gallery-overlay">
+                      <FiZoomIn className="gallery-overlay-icon" />
+                    </div>
                     <div className="gallery-placeholder" style={{display: 'none'}}>
                       <span>Ошибка загрузки</span>
                     </div>
                   </div>
                 ))}
                 
-                {/* Заполнители если фото меньше 3 */}
                 {Array.isArray(gallery) && gallery.length === 0 && !galleryLoading && (
                   <div className="gallery-item placeholder">
                     <div className="gallery-placeholder">
@@ -1228,14 +1217,25 @@ const Profile = ({ currentUser }) => {
                     </div>
                   </div>
                 )}
+                
+                {Array.isArray(gallery) && gallery.length === 1 && !galleryLoading && (
+                  <>
+                    <div className="gallery-item placeholder"></div>
+                    <div className="gallery-item placeholder"></div>
+                  </>
+                )}
+                
+                {Array.isArray(gallery) && gallery.length === 2 && !galleryLoading && (
+                  <div className="gallery-item placeholder"></div>
+                )}
               </div>
               
-              {/* Кнопки галереи */}
               <div className="gallery-buttons">
                 {isOwnProfile && (
                   <button 
                     className="gallery-button upload-button"
                     onClick={() => galleryInputRef.current?.click()}
+                    title="Загрузить новое фото в галерею"
                   >
                     <span className="button-icon">📷</span>
                     <span className="button-text">Загрузить фото</span>
@@ -1244,9 +1244,10 @@ const Profile = ({ currentUser }) => {
                 <button 
                   className="gallery-button view-all-button"
                   onClick={openGalleryModal}
+                  title={`Смотреть все фото (${galleryCount})`}
                 >
-                  <span className="button-icon">👁️</span>
-                  <span className="button-text">Посмотреть всё</span>
+                  <span className="button-icon">🖼️</span>
+                  <span className="button-text">Все фото ({galleryCount})</span>
                 </button>
               </div>
             </>
@@ -1260,7 +1261,6 @@ const Profile = ({ currentUser }) => {
             style={{ display: 'none' }}
           />
           
-          {/* Кнопка создания поста */}
           {isOwnProfile && (
             <div className="create-post-section">
               <div className="post-form">
@@ -1311,13 +1311,11 @@ const Profile = ({ currentUser }) => {
           )}
         </div>
 
-        {/* Блок друзей и подписчиков (40%) */}
         <div className="friends-section">
           <div className="section-header">
             <h3>Друзья и подписчики</h3>
           </div>
           
-          {/* Блок подписчиков (только для своего профиля) */}
           {isOwnProfile && Array.isArray(followers) && followers.length > 0 && (
             <div className="followers-section">
               <h4>Подписчики ({followers.length})</h4>
@@ -1341,12 +1339,10 @@ const Profile = ({ currentUser }) => {
             </div>
           )}
 
-          {/* Разделительная черта */}
           {(isOwnProfile && Array.isArray(followers) && followers.length > 0 && Array.isArray(friends) && friends.length > 0) && (
             <div className="section-divider"></div>
           )}
 
-          {/* Блок друзей */}
           {Array.isArray(friends) && friends.length > 0 && (
             <div className="friends-section-grid">
               <h4>Друзья ({friends.length})</h4>
@@ -1373,7 +1369,6 @@ const Profile = ({ currentUser }) => {
             </div>
           )}
 
-          {/* Сообщение если нет друзей и подписчиков */}
           {(!Array.isArray(friends) || friends.length === 0) && (isOwnProfile && (!Array.isArray(followers) || followers.length === 0)) && (
             <div className="empty-state">
               <p>Пока нет друзей и подписчиков</p>
@@ -1382,7 +1377,6 @@ const Profile = ({ currentUser }) => {
         </div>
       </div>
 
-      {/* Модальное окно дополнительной информации */}
       {isModalOpen && (
         <div className="modal-overlay" onClick={closeModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -1432,68 +1426,127 @@ const Profile = ({ currentUser }) => {
         </div>
       )}
 
-      {/* Модальное окно галереи */}
       {isGalleryModalOpen && (
-        <div className="modal-overlay" onClick={closeGalleryModal}>
+        <div className="modal-overlay gallery-modal-overlay" onClick={closeGalleryModal}>
           <div className="gallery-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h3>Галерея ({galleryCount} фото)</h3>
-              <button className="modal-close" onClick={closeGalleryModal}>
-                ×
-              </button>
+            <div className="gallery-modal-header">
+              <h3>Галерея</h3>
+              <div className="gallery-modal-header-actions">
+                {isOwnProfile && (
+                  <button 
+                    className="gallery-upload-btn"
+                    onClick={() => galleryInputRef.current?.click()}
+                    title="Загрузить фото"
+                  >
+                    <span>📷</span> Загрузить
+                  </button>
+                )}
+                <button className="modal-close-btn" onClick={closeGalleryModal}>
+                  <FiX />
+                </button>
+              </div>
             </div>
+            
             <div className="gallery-modal-body">
               {Array.isArray(gallery) && gallery.length > 0 ? (
                 <div className="full-gallery-grid">
-                  {gallery.map((photo) => (
+                  {gallery.map((photo, index) => (
                     <div 
                       key={photo.gallery_id} 
                       className="gallery-modal-item"
-                      onClick={() => openImageModal(photo)}
+                      onClick={() => openImageModal(photo, index)}
                     >
                       <img 
                         src={`${API_BASE_URL}${photo.image_url}`} 
                         alt="Фото из галереи"
                         loading="lazy"
                       />
-                      
-                      {/* Индикатор возможности удаления для своих фото */}
-                        </div>
+                      <div className="gallery-modal-item-overlay">
+                        <FiZoomIn className="overlay-icon" />
+                      </div>
+                      {isOwnProfile && (
+                        <button 
+                          className="gallery-delete-btn"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteImage(photo);
+                          }}
+                          title="Удалить фото"
+                        >
+                          <FiTrash2 />
+                        </button>
+                      )}
+                    </div>
                   ))}
                 </div>
               ) : (
                 <div className="empty-gallery">
+                  <div className="empty-gallery-icon">📷</div>
                   <p>В галерее пока нет фото</p>
+                  {isOwnProfile && (
+                    <button 
+                      className="empty-gallery-upload-btn"
+                      onClick={() => galleryInputRef.current?.click()}
+                    >
+                      Загрузить первое фото
+                    </button>
+                  )}
                 </div>
               )}
+            </div>
+            
+            <div className="gallery-modal-footer">
+              <span>{galleryCount} фото</span>
             </div>
           </div>
         </div>
       )}
 
-      {/* Модальное окно просмотра изображения */}
       {selectedImage && (
-        <div className="modal-overlay" onClick={closeGalleryModal}>
-          <div className="image-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <button className="modal-close" onClick={closeGalleryModal}>
-                ×
-              </button>
-              {isOwnProfile && (
+        <div className="modal-overlay image-viewer-overlay" onClick={closeGalleryModal}>
+          <div className="image-viewer-content" onClick={(e) => e.stopPropagation()}>
+            <button className="image-viewer-close" onClick={closeGalleryModal}>
+              <FiX />
+            </button>
+            
+            {gallery.length > 1 && (
+              <>
                 <button 
-                  className="delete-image-button"
-                  onClick={() => handleDeleteImage(selectedImage)}
-                  title="Удалить изображение"
+                  className="image-viewer-nav prev"
+                  onClick={() => navigateGallery(-1)}
+                  disabled={selectedImageIndex === 0}
                 >
-                  🗑️ Удалить
+                  <FiChevronLeft />
                 </button>
-              )}
-            </div>
-            <div className="image-modal-body">
+                <button 
+                  className="image-viewer-nav next"
+                  onClick={() => navigateGallery(1)}
+                  disabled={selectedImageIndex === gallery.length - 1}
+                >
+                  <FiChevronRight />
+                </button>
+              </>
+            )}
+            
+            <div className="image-viewer-image-container">
               <img 
                 src={`${API_BASE_URL}${selectedImage.image_url}`} 
                 alt="Просмотр фото"
               />
+            </div>
+            
+            <div className="image-viewer-footer">
+              <div className="image-counter">
+                {selectedImageIndex + 1} / {gallery.length}
+              </div>
+              {isOwnProfile && (
+                <button 
+                  className="image-viewer-delete"
+                  onClick={() => handleDeleteImage(selectedImage)}
+                >
+                  <FiTrash2 /> Удалить фото
+                </button>
+              )}
             </div>
           </div>
         </div>
