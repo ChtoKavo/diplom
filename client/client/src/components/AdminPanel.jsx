@@ -1,16 +1,37 @@
 // AdminPanel.js - полная версия со скроллингом
 import React, { useState, useEffect } from 'react';
+import {
+  FiActivity,
+  FiArrowLeft,
+  FiBarChart2,
+  FiCheckCircle,
+  FiFileText,
+  FiRefreshCw,
+  FiShield,
+  FiSlash,
+  FiTrash2,
+  FiUsers
+} from 'react-icons/fi';
 import './AdminPanel.css';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://151.247.196.66:5001';
 
 const AdminPanel = ({ currentUser, onBack }) => {
-  const [activeTab, setActiveTab] = useState('users');
+  const [activeTab, setActiveTab] = useState(() => currentUser?.role === 'moderator' ? 'posts' : 'users');
   const [users, setUsers] = useState([]);
   const [posts, setPosts] = useState([]);
   const [statistics, setStatistics] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const isAdmin = currentUser?.role === 'admin';
+  const isModerator = currentUser?.role === 'moderator';
+  const isStaff = isAdmin || isModerator;
+
+  const roleLabels = {
+    admin: 'Администратор',
+    moderator: 'Модератор',
+    user: 'Пользователь'
+  };
 
   const adminFetch = (url, options = {}) => {
     const headers = {
@@ -26,14 +47,19 @@ const AdminPanel = ({ currentUser, onBack }) => {
   };
 
   useEffect(() => {
-    if (!currentUser || currentUser.role !== 'admin') {
-      setError('Доступ запрещён. Требуется роль администратора.');
+    if (!currentUser || !isStaff) {
+      setError('Доступ запрещён. Требуется роль администратора или модератора.');
       setLoading(false);
       return;
     }
 
+    if (!isAdmin && activeTab === 'users') {
+      setActiveTab('posts');
+      return;
+    }
+
     loadData();
-  }, [activeTab, currentUser]);
+  }, [activeTab, currentUser, isAdmin, isStaff]);
 
   const loadData = async () => {
     try {
@@ -44,6 +70,11 @@ const AdminPanel = ({ currentUser, onBack }) => {
       
       switch (activeTab) {
         case 'users': {
+          if (!isAdmin) {
+            setActiveTab('posts');
+            break;
+          }
+
           const usersResponse = await adminFetch('/admin/users');
           if (!usersResponse.ok) {
             const errorData = await usersResponse.json().catch(() => ({ error: 'Unknown error' }));
@@ -175,6 +206,30 @@ const AdminPanel = ({ currentUser, onBack }) => {
     }
   };
 
+  const handleChangeUserRole = async (userId, nextRole) => {
+    try {
+      const response = await adminFetch(`/admin/users/${userId}/role`, {
+        method: 'PUT',
+        body: JSON.stringify({ role: nextRole }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        setUsers(users.map(user =>
+          user.user_id === userId
+            ? { ...user, role: nextRole }
+            : user
+        ));
+      } else {
+        alert(`Ошибка при обновлении роли: ${result.error}`);
+      }
+    } catch (changeRoleError) {
+      console.error('Ошибка обновления роли:', changeRoleError);
+      alert('Ошибка при обновлении роли пользователя');
+    }
+  };
+
   const formatDate = (dateString) => {
     if (!dateString) return 'Не указано';
     try {
@@ -186,7 +241,13 @@ const AdminPanel = ({ currentUser, onBack }) => {
 
   const renderUsersTab = () => (
     <div className="admin-section">
-      <h3>Управление пользователями</h3>
+      <div className="admin-section-heading">
+        <div>
+          <h3>Пользователи</h3>
+          <p>Блокировка, роли и базовая информация аккаунтов</p>
+        </div>
+        <span className="admin-section-count">{users.length}</span>
+      </div>
       {users.length === 0 ? (
         <div className="empty-state">
           <p>Пользователи не найдены</p>
@@ -196,9 +257,10 @@ const AdminPanel = ({ currentUser, onBack }) => {
           <table className="admin-table">
             <thead>
               <tr>
-                <th>ID</th>
                 <th>Имя</th>
                 <th>Email</th>
+                <th>Роль</th>
+                <th>Статус</th>
                 <th>Дата регистрации</th>
                 <th>Действия</th>
               </tr>
@@ -206,7 +268,6 @@ const AdminPanel = ({ currentUser, onBack }) => {
             <tbody>
               {users.map(user => (
                 <tr key={user.user_id}>
-                  <td>{user.user_id}</td>
                   <td>
                     <div className="user-info">
                       <div className="user-name">{user.name || 'Не указано'}</div>
@@ -214,6 +275,28 @@ const AdminPanel = ({ currentUser, onBack }) => {
                     </div>
                   </td>
                   <td>{user.email}</td>
+                  <td>
+                    {user.user_id !== currentUser.user_id ? (
+                      <select
+                        className="role-select"
+                        value={user.role || 'user'}
+                        onChange={(event) => handleChangeUserRole(user.user_id, event.target.value)}
+                      >
+                        <option value="user">Пользователь</option>
+                        <option value="moderator">Модератор</option>
+                        <option value="admin">Администратор</option>
+                      </select>
+                    ) : (
+                      <span className={`role-badge ${user.role || 'user'}`}>
+                        {roleLabels[user.role] || 'Пользователь'}
+                      </span>
+                    )}
+                  </td>
+                  <td>
+                    <span className={`status-badge ${user.is_active ? 'active' : 'inactive'}`}>
+                      {user.is_active ? 'Активен' : 'Заблокирован'}
+                    </span>
+                  </td>
                   <td>{formatDate(user.created_at)}</td>
                   <td className="actions">
                     {user.user_id !== currentUser.user_id && (
@@ -222,12 +305,14 @@ const AdminPanel = ({ currentUser, onBack }) => {
                           onClick={() => handleToggleUserStatus(user.user_id, user.is_active)}
                           className={`btn ${user.is_active ? 'btn-warning' : 'btn-success'}`}
                         >
-                          {user.is_active ? 'Заблокировать' : 'Разблокировать'}
+                          {user.is_active ? <FiSlash /> : <FiCheckCircle />}
+                          {user.is_active ? 'Блок' : 'Вернуть'}
                         </button>
                         <button
                           onClick={() => handleDeleteUser(user.user_id)}
                           className="btn-danger"
                         >
+                          <FiTrash2 />
                           Удалить
                         </button>
                       </>
@@ -244,7 +329,13 @@ const AdminPanel = ({ currentUser, onBack }) => {
 
   const renderPostsTab = () => (
     <div className="admin-section">
-      <h3>Управление постами</h3>
+      <div className="admin-section-heading">
+        <div>
+          <h3>{isModerator ? 'Модерация постов' : 'Посты'}</h3>
+          <p>Просмотр публикаций и удаление нарушающих записей</p>
+        </div>
+        <span className="admin-section-count">{posts.length}</span>
+      </div>
       {posts.length === 0 ? (
         <div className="empty-state">
           <p>Посты не найдены</p>
@@ -285,6 +376,7 @@ const AdminPanel = ({ currentUser, onBack }) => {
                       onClick={() => handleDeletePost(post.post_id)}
                       className="btn-danger"
                     >
+                      <FiTrash2 />
                       Удалить
                     </button>
                   </td>
@@ -299,29 +391,40 @@ const AdminPanel = ({ currentUser, onBack }) => {
 
   const renderStatisticsTab = () => (
     <div className="admin-section">
-      <h3>Статистика системы</h3>
+      <div className="admin-section-heading">
+        <div>
+          <h3>Статистика</h3>
+          <p>Короткий обзор активности сайта</p>
+        </div>
+      </div>
       <div className="stats-grid">
         <div className="stat-card">
+          <FiUsers className="stat-card-icon" />
           <h4>Всего пользователей</h4>
           <div className="stat-number">{statistics.totalUsers || 0}</div>
         </div>
         <div className="stat-card">
+          <FiFileText className="stat-card-icon" />
           <h4>Всего постов</h4>
           <div className="stat-number">{statistics.totalPosts || 0}</div>
         </div>
         <div className="stat-card">
+          <FiActivity className="stat-card-icon" />
           <h4>Активных чатов</h4>
           <div className="stat-number">{statistics.activeChats || 0}</div>
         </div>
         <div className="stat-card">
+          <FiCheckCircle className="stat-card-icon" />
           <h4>Онлайн пользователей</h4>
           <div className="stat-number">{statistics.onlineUsers || 0}</div>
         </div>
         <div className="stat-card">
+          <FiUsers className="stat-card-icon" />
           <h4>Новых пользователей (неделя)</h4>
           <div className="stat-number">{statistics.newUsers || 0}</div>
         </div>
         <div className="stat-card">
+          <FiFileText className="stat-card-icon" />
           <h4>Новых постов (неделя)</h4>
           <div className="stat-number">{statistics.newPosts || 0}</div>
         </div>
@@ -334,7 +437,6 @@ const AdminPanel = ({ currentUser, onBack }) => {
             {statistics.recentActivity.map((activity, index) => (
               <li key={index} className="activity-item">
                 <span className={`activity-type ${activity.type}`}>
-                  {activity.type === 'post' ? '📝' : activity.type === 'user' ? '👤' : '💬'}
                   {activity.type}
                 </span>
                 <span className="activity-details">{activity.details}</span>
@@ -352,13 +454,23 @@ const AdminPanel = ({ currentUser, onBack }) => {
   return (
     <div className="admin-panel">
       <div className="admin-header">
-        <h2>⚙️ Панель администратора</h2>
+        <div className="admin-title-block">
+          <div className="admin-title-icon">
+            <FiShield />
+          </div>
+          <div>
+            <h2>{isModerator ? 'Панель модератора' : 'Панель администратора'}</h2>
+            <p>{isModerator ? 'Контроль публикаций и активности' : 'Управление пользователями, постами и ролями'}</p>
+          </div>
+        </div>
         <div className="header-actions">
-          <button onClick={loadData} className="btn-refresh" disabled={loading}>
-            {loading ? '🔄 Загрузка...' : '🔄 Обновить'}
+          <button type="button" onClick={loadData} className="btn-refresh" disabled={loading}>
+            <FiRefreshCw />
+            {loading ? 'Загрузка...' : 'Обновить'}
           </button>
-          <button onClick={() => onBack ? onBack() : window.history.back()} className="btn-back">
-            ← Назад к приложению
+          <button type="button" onClick={() => onBack ? onBack() : window.history.back()} className="btn-back">
+            <FiArrowLeft />
+            Назад
           </button>
         </div>
       </div>
@@ -366,28 +478,36 @@ const AdminPanel = ({ currentUser, onBack }) => {
       {error && (
         <div className="error-message">
           <span>{error}</span>
-          <button onClick={() => setError('')}>×</button>
+          <button type="button" onClick={() => setError('')}>×</button>
         </div>
       )}
 
       <div className="admin-tabs">
+        {isAdmin && (
+          <button
+            type="button"
+            className={`tab-btn ${activeTab === 'users' ? 'active' : ''}`}
+            onClick={() => setActiveTab('users')}
+          >
+            <FiUsers />
+            Пользователи
+          </button>
+        )}
         <button
-          className={`tab-btn ${activeTab === 'users' ? 'active' : ''}`}
-          onClick={() => setActiveTab('users')}
-        >
-          👥 Пользователи
-        </button>
-        <button
+          type="button"
           className={`tab-btn ${activeTab === 'posts' ? 'active' : ''}`}
           onClick={() => setActiveTab('posts')}
         >
-          📝 Посты
+          <FiFileText />
+          Посты
         </button>
         <button
+          type="button"
           className={`tab-btn ${activeTab === 'statistics' ? 'active' : ''}`}
           onClick={() => setActiveTab('statistics')}
         >
-          📊 Статистика
+          <FiBarChart2 />
+          Статистика
         </button>
       </div>
 

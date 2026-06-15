@@ -985,9 +985,11 @@ const PostItem = ({ post, currentUser, onLike, formatDate, socketConnected, API_
       return 'four-images';
     };
 
+    const visibleImages = images.slice(0, 4);
+
     return (
       <div className={`vk-post-images ${getGridClass(images.length)}`}>
-        {images.map((imageUrl, index) => (
+        {visibleImages.map((imageUrl, index) => (
           <div 
             key={index} 
             className="vk-post-image-item"

@@ -13,8 +13,9 @@ import {
   FiMoreVertical, FiX, FiTrash2, FiZoomIn, FiChevronLeft, FiChevronRight
 } from 'react-icons/fi';
 import useSidebarCounts from './useSidebarCounts';
+import { DEFAULT_THEME, THEME_PRESETS, getThemePreset } from '../themePresets';
 
-const Profile = ({ currentUser }) => {
+const Profile = ({ currentUser, theme = DEFAULT_THEME, onThemeChange }) => {
   const { userId } = useParams();
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -59,6 +60,7 @@ const Profile = ({ currentUser }) => {
 
   const targetUserId = userId || currentUser?.user_id;
   const isOwnProfile = !userId || targetUserId === currentUser?.user_id;
+  const activeTheme = getThemePreset(theme);
 
   useEffect(() => {
     if (currentUser) {
@@ -1149,6 +1151,33 @@ const Profile = ({ currentUser }) => {
                 )}
               </div>
 
+              {isOwnProfile && onThemeChange && (
+                <div className="theme-section">
+                  <div className="theme-section-header">
+                    <h4>Цветовая тема</h4>
+                    <span>{activeTheme.label}</span>
+                  </div>
+                  <div className="theme-presets" role="group" aria-label="Выбор цветовой темы">
+                    {THEME_PRESETS.map((preset) => (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        className={`theme-preset-btn ${activeTheme.id === preset.id ? 'active' : ''}`}
+                        onClick={() => onThemeChange(preset.id)}
+                        aria-pressed={activeTheme.id === preset.id}
+                        style={{
+                          '--preset-primary': preset.primary,
+                          '--preset-secondary': preset.dark
+                        }}
+                      >
+                        <span className="theme-preset-swatch" aria-hidden="true" />
+                        <span className="theme-preset-label">{preset.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="stats-section">
                 <div className="stat-item">
                   <span className="stat-number">{user.posts_count || 0}</span>
@@ -1394,7 +1423,13 @@ const Profile = ({ currentUser }) => {
               
               <div className="modal-detail-item">
                 <label>Статус:</label>
-                <span>{user?.role === 'admin' ? 'Администратор' : 'Пользователь'}</span>
+                <span>
+                  {user?.role === 'admin'
+                    ? 'Администратор'
+                    : user?.role === 'moderator'
+                      ? 'Модератор'
+                      : 'Пользователь'}
+                </span>
               </div>
               
               <div className="modal-detail-item">

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation, Link } from 'react-router-dom';
-import { FiImage, FiBookmark } from 'react-icons/fi';
 import Login from './components/Login';
 import Register from './components/Register';
 import ChatSelector from './components/ChatSelector';
@@ -16,6 +15,7 @@ import Music from './components/Music';
 import Bookmarks from './components/Bookmarks';
 import ProfileEdit from './components/ProfileEdit';
 import { FiLogOut } from 'react-icons/fi';
+import { DEFAULT_THEME, THEME_STORAGE_KEY, getThemePreset } from './themePresets';
 import './App.css';
 
 // Image paths for public assets
@@ -27,8 +27,13 @@ const Prof = '/Profile.png';
 const Setting = '/settings.png';
 const Notification = '/nofications.png';
 
+const getInitialTheme = () => {
+  if (typeof window === 'undefined') return DEFAULT_THEME;
+  return getThemePreset(localStorage.getItem(THEME_STORAGE_KEY)).id;
+};
+
 // Компонент для основной части приложения после авторизации
-function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebarOpen, handleLogout }) {
+function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebarOpen, handleLogout, theme, onThemeChange }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [userAvatar, setUserAvatar] = useState(null);
@@ -181,18 +186,6 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
         <div className="header-wrapper">
           {/* Левая часть - логотип и навигация */}
           <div className="header-left">
-            {isMobile && (
-              <button 
-                className="sidebar-toggle"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSidebarOpen(prev => !prev);
-                }}
-                title="Меню"
-              >
-                <span className="toggle-icon">☰</span>
-              </button>
-            )}
             <div className="header-logo">
               <img src={Logo} alt="Logo" className="logo-image" />
             </div>
@@ -257,7 +250,7 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
               </div>
             )}
             
-            {currentUser.role === 'admin' && !isMobile && (
+            {['admin', 'moderator'].includes(currentUser.role) && !isMobile && (
               <button 
                 className={`admin-btn ${activeTab === 'admin' ? 'active' : ''}`}
                 onClick={() => handleTabChange('admin')}
@@ -313,7 +306,7 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
             <span className="mobile-nav-icon"><img src={Notification} alt="Уведомления" /></span>
             <span className="mobile-nav-label">Уведомления</span>
           </button>
-          {currentUser?.role === 'admin' && (
+          {['admin', 'moderator'].includes(currentUser?.role) && (
             <button 
               className={`mobile-nav-item ${activeTab === 'admin' ? 'active' : ''}`}
               onClick={() => handleTabChange('admin')}
@@ -330,97 +323,6 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
             <span className="mobile-nav-label">Профиль</span>
           </button>
         </div>
-      )}
-
-      {/* Боковое меню как отдельное окно (скрываем на странице админки и ленты) */}
-       {activeTab !== 'admin' && activeTab !== 'feed' && (
-         <>
-        <div className={`sidebar-overlay ${sidebarOpen ? 'active' : ''}`} 
-          onClick={() => setSidebarOpen(false)}>
-        </div>
-          
-        <aside className={`sidebar ${sidebarOpen ? 'active' : ''}`}>
-        <div className="sidebar-header">
-          <h3>Навигация</h3>
-          <button 
-            className="sidebar-close"
-            onClick={() => setSidebarOpen(false)}
-          >
-            ×
-          </button>
-        </div>
-        
-        <nav className="sidebar-nav">
-          <button 
-            className={`sidebar-item ${activeTab === 'feed' ? 'active' : ''}`}
-            onClick={() => handleTabChange('feed')}
-          >
-            <span className="sidebar-icon"><img src={Lenta} alt="" /></span>
-            <span className="sidebar-label">Лента</span>
-          </button>
-          <button 
-            className={`sidebar-item ${activeTab === 'messenger' ? 'active' : ''}`}
-            onClick={() => handleTabChange('messenger')}
-          >
-            <span className="sidebar-icon"><img src={Chat} alt="" /></span>
-            <span className="sidebar-label">Мессенджер</span>
-          </button>
-          <button 
-            className={`sidebar-item ${activeTab === 'friends' ? 'active' : ''}`}
-            onClick={() => handleTabChange('friends')}
-          >
-            <span className="sidebar-icon"><img src={Friend} alt="" /></span>
-            <span className="sidebar-label">Друзья</span>
-          </button>
-          <button 
-            className={`sidebar-item ${activeTab === 'notifications' ? 'active' : ''}`}
-            onClick={() => handleTabChange('notifications')}
-          >
-            <span className="sidebar-icon"><img src={Notification} alt="" /></span>
-            <span className="sidebar-label">Уведомления</span>
-          </button>
-          <button
-            className={`sidebar-item ${activeTab === 'gallery' ? 'active' : ''}`}
-            onClick={() => navigate('/gallery')}
-          >
-            <span className="sidebar-icon"><FiImage /></span>
-            <span className="sidebar-label">Фотографии</span>
-          </button>
-          {/* Videos navigation removed */}
-          <button
-            className={`sidebar-item ${activeTab === 'bookmarks' ? 'active' : ''}`}
-            onClick={() => navigate('/bookmarks')}
-          >
-            <span className="sidebar-icon"><FiBookmark /></span>
-            <span className="sidebar-label">Закладки</span>
-          </button>
-          <button 
-            className={`sidebar-item ${activeTab === 'profile' ? 'active' : ''}`}
-            onClick={handleViewMyProfile}
-          >
-            <span className="sidebar-icon"><img src={Prof} alt="" /></span>
-            <span className="sidebar-label">Профиль</span>
-          </button>
-          {currentUser.role === 'admin' && (
-            <button 
-              className={`sidebar-item ${activeTab === 'admin' ? 'active' : ''}`}
-              onClick={() => handleTabChange('admin')}
-            >
-              <span className="sidebar-icon"><img src={Setting} alt="" /></span>
-              <span className="sidebar-label">Админ-панель</span>
-            </button>
-          )}
-
-          <button
-            className="sidebar-item logout-item"
-            onClick={handleLogout}
-          >
-            <span className="sidebar-icon"><FiLogOut /></span>
-            <span className="sidebar-label">Выход</span>
-          </button>
-        </nav>
-      </aside>
-        </>
       )}
 
       {/* Основной контент с маршрутизацией */}
@@ -442,6 +344,7 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
           />
           <Route path="/notifications" element={<Notifications currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/gallery" element={<Gallery currentUser={currentUser} isMobile={isMobile} />} />
+          <Route path="/gallery/:userId" element={<Gallery currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/music" element={<Music currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/bookmarks" element={<Bookmarks currentUser={currentUser} isMobile={isMobile} />} />
           <Route path="/profile/edit" element={<ProfileEdit currentUser={currentUser} />} />
@@ -451,6 +354,8 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
               <Profile 
                 currentUser={currentUser}
                 isMobile={isMobile}
+                theme={theme}
+                onThemeChange={onThemeChange}
               />
             } 
           />
@@ -460,13 +365,15 @@ function MainApp({ currentUser, activeTab, setActiveTab, sidebarOpen, setSidebar
               <Profile 
                 currentUser={currentUser}
                 isMobile={isMobile}
+                theme={theme}
+                onThemeChange={onThemeChange}
               />
             } 
           />
           <Route 
             path="/admin" 
             element={
-              currentUser?.role === 'admin' 
+              ['admin', 'moderator'].includes(currentUser?.role)
                 ? <AdminPanel currentUser={currentUser} isMobile={isMobile} onBack={() => navigate('/')} /> 
                 : <Navigate to="/" replace />
             } 
@@ -486,10 +393,17 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
     loadUserFromStorage();
   }, []);
+
+  useEffect(() => {
+    const nextTheme = getThemePreset(theme).id;
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  }, [theme]);
 
   const loadUserFromStorage = () => {
     try {
@@ -575,6 +489,8 @@ function App() {
                   sidebarOpen={sidebarOpen}
                   setSidebarOpen={setSidebarOpen}
                   handleLogout={handleLogout}
+                  theme={theme}
+                  onThemeChange={setTheme}
                 />
               ) : showRegister ? (
                 <Register 

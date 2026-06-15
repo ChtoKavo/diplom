@@ -1,29 +1,27 @@
 .social-layout-scope {
   display: flex;
   align-items: flex-start;
-  gap: 24px;
-  min-height: auto;
-  background: transparent;
+  gap: 0;
+  min-height: 100vh;
+  background: var(--vk-gray-bg);
 }
 
 .social-layout-scope .friends-sidebar {
-  position: fixed;
-  top: 88px;
-  left: 12px;
-  bottom: 16px;
-  width: 280px;
+  position: sticky;
+  top: 80px;
+  left: 0;
+  width: 320px;
   flex-shrink: 0;
-  max-height: none;
-  border-right: none;
-  border: 1px solid var(--vk-border);
-  border-radius: var(--vk-card-radius);
+  min-height: calc(100vh - 80px);
+  max-height: calc(100vh - 80px);
+  border-radius: 0;
   overflow-y: auto;
 }
 
 .social-layout-scope .friends-main {
-  margin-left: 304px;
-  min-height: calc(100vh - 96px);
-  max-height: calc(100vh - 96px);
+  margin-left: 0;
+  min-height: calc(100vh - 80px);
+  max-height: calc(100vh - 80px);
   background: transparent;
   overflow-y: auto;
   overflow-x: visible;
@@ -37,7 +35,7 @@
 }
 
 .social-layout-scope .friends-main::-webkit-scrollbar-thumb {
-  background: rgba(255, 167, 5, 0.45);
+  background: rgba(var(--theme-primary-rgb), 0.45);
   border-radius: 999px;
 }
 

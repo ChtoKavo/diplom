@@ -885,7 +885,7 @@
 }
 
 /* ===== RESPONSIVE DESIGN ===== */
-@media (max-width: 1700px) {
+@media (max-width: 1200px) {
   .notifications-page.friends-page {
     display: block !important;
     min-height: auto !important;

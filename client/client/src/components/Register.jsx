@@ -1,7 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Register.css';
 
 const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
+  useEffect(() => {
+    const originalTitle = document.title;
+    document.title = 'Регистрация | ChillOut';
+    return () => {
+      document.title = originalTitle;
+    };
+  }, []);
+
   const [formData, setFormData] = useState({
     name: '',
     surname: '',
@@ -166,21 +174,19 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
   const renderPersonalInfoForm = () => (
     <div className="register-container">
       {renderBackground()}
-      <div className="header-sphere">
+      
+      <div className="register-form">
         <div className="header-content">
           <button 
             className="back-button"
             onClick={onSwitchToLogin}
             type="button"
           >
-            ← Назад
+            ←
           </button>
           <h1 className="register-title">Регистрация</h1>
-          <div className="step-indicator">1/3</div>
+          <div className="step-indicator">Шаг 1: Личные данные</div>
         </div>
-      </div>
-      
-      <div className="register-form">
         <form className="form-registration">
           <div className="form-group">
             <input
@@ -252,21 +258,19 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
   const renderCredentialsForm = () => (
     <div className="register-container">
       {renderBackground()}
-      <div className="header-sphere">
+      
+      <div className="register-form">
         <div className="header-content">
           <button 
             className="back-button"
             onClick={prevStep}
             type="button"
           >
-            ← Назад
+            ←
           </button>
-          <h1 className="register-title">Безопасность</h1>
-          <div className="step-indicator">2/3</div>
+          <h1 className="register-title">Регистрация</h1>
+          <div className="step-indicator">Шаг 2: Безопасность</div>
         </div>
-      </div>
-      
-      <div className="register-form">
         <form className="form-registration">
           <div className="form-group">
             <input
@@ -336,21 +340,19 @@ const Register = ({ onRegister, onSwitchToLogin, onSuccess }) => {
   const renderConfirmForm = () => (
     <div className="register-container">
       {renderBackground()}
-      <div className="header-sphere">
+      
+      <div className="register-form confirm-form">
         <div className="header-content">
           <button 
             className="back-button"
             onClick={prevStep}
             type="button"
           >
-            ← Назад
+            ←
           </button>
-          <h1 className="register-title">Подтверждение</h1>
-          <div className="step-indicator">3/3</div>
+          <h1 className="register-title">Регистрация</h1>
+          <div className="step-indicator">Шаг 3: Подтверждение</div>
         </div>
-      </div>
-      
-      <div className="register-form confirm-form">
         <div className="confirm-header">
           <div className="confirm-icon">📋</div>
           <h2 className="confirm-title">Проверьте данные</h2>

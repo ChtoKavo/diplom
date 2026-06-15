@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { 
-  FiImage, FiHeart, FiMessageCircle, FiShare2, FiSend,
+  FiImage, FiHeart, FiMessageCircle, FiSend,
   FiBookmark, FiMoreVertical, FiX, FiUser, FiCalendar,
   FiDownload, FiEye, FiThumbsUp, FiGrid, FiUsers, FiTrash2
 } from 'react-icons/fi';
@@ -14,6 +14,7 @@ const API_BASE_URL = 'http://151.247.196.66:5001';
 
 const Gallery = ({ currentUser, isMobile }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { userId } = useParams();
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -33,6 +34,7 @@ const Gallery = ({ currentUser, isMobile }) => {
   const [selectedUploadAlbumId, setSelectedUploadAlbumId] = useState('');
   const fileInputRef = useRef(null);
   const viewedPhotosRef = useRef(new Set());
+  const openedPhotoFromQueryRef = useRef(null);
 
   const isGlobalGallery = !userId;
   const targetUserId = userId || currentUser?.user_id;
@@ -235,6 +237,27 @@ const Gallery = ({ currentUser, isMobile }) => {
     trackPhotoView(image.gallery_id);
   };
 
+  useEffect(() => {
+    openedPhotoFromQueryRef.current = null;
+  }, [location.search]);
+
+  useEffect(() => {
+    const query = new URLSearchParams(location.search);
+    const photoId = Number(query.get('photo'));
+
+    if (!photoId || !images.length || openedPhotoFromQueryRef.current === photoId) {
+      return;
+    }
+
+    const targetImage = images.find((image) => Number(image.gallery_id) === photoId);
+    if (!targetImage) {
+      return;
+    }
+
+    openedPhotoFromQueryRef.current = photoId;
+    handleImageClick(targetImage);
+  }, [images, location.search]);
+
   const trackPhotoView = async (photoId) => {
     if (!currentUser?.user_id || !photoId) return;
     if (viewedPhotosRef.current.has(photoId)) return;
@@ -366,17 +389,6 @@ const Gallery = ({ currentUser, isMobile }) => {
       if (selectedImage?.gallery_id === imageId) {
         setSelectedImage(prev => ({ ...prev, is_bookmarked: currentBookmarked }));
       }
-    }
-  };
-
-  const handleShare = async (image) => {
-    const url = `${window.location.origin}/gallery/${image.user_id}`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: image.description || 'Фото', url });
-      } catch {}
-    } else {
-      await navigator.clipboard.writeText(url).catch(() => {});
     }
   };
 
@@ -922,7 +934,6 @@ const Gallery = ({ currentUser, isMobile }) => {
           onClose={closeImageModal}
           onLike={() => handleLike(selectedImage.gallery_id, selectedImage.is_liked)}
           onBookmark={() => handleBookmark(selectedImage.gallery_id, selectedImage.is_bookmarked)}
-          onShare={() => handleShare(selectedImage)}
           onDelete={() => handleDeletePhoto(selectedImage.gallery_id)}
           newComment={newComment}
           setNewComment={setNewComment}
@@ -943,7 +954,6 @@ const ImageModal = ({
   onClose,
   onLike,
   onBookmark,
-  onShare,
   onDelete,
   newComment,
   setNewComment,
@@ -982,9 +992,9 @@ const ImageModal = ({
   };
 
   return (
-    <div className="vk-image-modal" onClick={onClose}>
+    <div className="vk-image-modal" onClick={onClose} role="dialog" aria-modal="true">
       <div className="vk-image-modal-card" onClick={(e) => e.stopPropagation()}>
-        <button className="vk-gallery-modal-close" onClick={onClose}>
+        <button type="button" className="vk-gallery-modal-close" onClick={onClose} aria-label="Закрыть фото">
           <FiX />
         </button>
 
@@ -1024,7 +1034,7 @@ const ImageModal = ({
               </div>
               <div className="vk-header-actions">
                 {isOwnProfile && onDelete && (
-                  <button className="vk-delete-modal-btn" onClick={onDelete} title="Удалить фото">
+                  <button type="button" className="vk-delete-modal-btn" onClick={onDelete} title="Удалить фото">
                     <FiTrash2 />
                   </button>
                 )}
@@ -1040,6 +1050,7 @@ const ImageModal = ({
 
             <div className="vk-action-row">
               <button
+                type="button"
                 className={`vk-action-btn ${image.is_liked ? 'liked' : ''}`}
                 onClick={onLike}
                 title={image.is_liked ? 'Убрать лайк' : 'Поставить лайк'}
@@ -1049,6 +1060,7 @@ const ImageModal = ({
               </button>
 
               <button
+                type="button"
                 className="vk-action-btn"
                 onClick={() => commentInputRef.current?.focus()}
                 title="Комментировать"
@@ -1058,15 +1070,7 @@ const ImageModal = ({
               </button>
 
               <button
-                className="vk-action-btn"
-                onClick={onShare}
-                title="Поделиться"
-              >
-                <FiShare2 className="vk-action-icon" />
-                <span>Поделиться</span>
-              </button>
-
-              <button
+                type="button"
                 className={`vk-action-btn ${image.is_bookmarked ? 'bookmarked' : ''}`}
                 onClick={onBookmark}
                 title={image.is_bookmarked ? 'Убрать из сохранённых' : 'Сохранить'}
@@ -1126,11 +1130,11 @@ const ImageModal = ({
                         </div>
                         <p className="vk-comment-text">{comment.content}</p>
                         <div className="vk-comment-actions">
-                          <button className="vk-comment-like-btn">
+                          <button type="button" className="vk-comment-like-btn">
                             <FiThumbsUp />
                             <span>{comment.likes_count || 0}</span>
                           </button>
-                          <button className="vk-comment-reply-btn">Ответить</button>
+                          <button type="button" className="vk-comment-reply-btn">Ответить</button>
                         </div>
                       </div>
                     </div>
@@ -1158,11 +1162,12 @@ const ImageModal = ({
                       type="text"
                       value={newComment}
                       onChange={(e) => setNewComment(e.target.value)}
-                      onKeyPress={handleCommentKeyPress}
+                      onKeyDown={handleCommentKeyPress}
                       placeholder="Добавьте комментарий..."
                       className="vk-comment-input"
                     />
                     <button
+                      type="button"
                       className="vk-comment-send-btn"
                       onClick={onAddComment}
                       disabled={!newComment.trim()}

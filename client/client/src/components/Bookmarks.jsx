@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiBookmark, FiClock, FiFolder, FiTrash2 } from 'react-icons/fi';
+import { FiBookmark, FiClock, FiEye, FiFolder, FiHeart, FiImage, FiMessageCircle, FiTrash2 } from 'react-icons/fi';
 import { BsBookmarkHeartFill, BsBookmarkX } from 'react-icons/bs';
 import SocialSidebarLayout from './SocialSidebarLayout';
 import './Bookmarks.css';
@@ -46,6 +46,7 @@ const Bookmarks = ({ currentUser }) => {
           post_category: item.post_category || (isPhoto ? 'Фотографии' : isVideo ? 'Видео' : 'Без категории'),
           post_title: item.post_title || (isPhoto ? 'Фотография' : isVideo ? 'Видео' : 'Пост'),
           post_content: item.post_content || '',
+          image_url: item.image_url || item.thumbnail_url || '',
           entity_id: item.entity_id || item.post_id,
           owner_user_id: item.owner_user_id || null
         };
@@ -112,7 +113,7 @@ const Bookmarks = ({ currentUser }) => {
 
   const openBookmark = (bookmark) => {
     if (bookmark.bookmark_type === 'photo') {
-      navigate(`/gallery/${bookmark.owner_user_id || currentUser.user_id}`);
+      navigate(`/gallery/${bookmark.owner_user_id || currentUser.user_id}?photo=${bookmark.entity_id}`);
       return;
     }
 
@@ -291,6 +292,9 @@ const BookmarkCard = ({ bookmark, onRemove, onOpen, formatDate }) => {
     : bookmark.bookmark_type === 'video'
       ? 'Открыть видео'
       : 'Открыть пост';
+  const previewUrl = bookmark.image_url
+    ? (String(bookmark.image_url).startsWith('http') ? bookmark.image_url : `${API_BASE_URL}${bookmark.image_url}`)
+    : '';
 
   return (
     <div className="vk-bookmark-card" onClick={() => onOpen(bookmark)}>
@@ -312,16 +316,39 @@ const BookmarkCard = ({ bookmark, onRemove, onOpen, formatDate }) => {
       </div>
 
       <div className="vk-bookmark-body">
+        {previewUrl && (
+          <div className={`vk-bookmark-preview ${bookmark.bookmark_type}`}>
+            <img src={previewUrl} alt={bookmark.post_title || 'Закладка'} />
+            <span className="vk-bookmark-preview-type">
+              {bookmark.bookmark_type === 'photo' ? <FiImage /> : <FiBookmark />}
+              {bookmark.bookmark_type === 'photo' ? 'Фото' : 'Пост'}
+            </span>
+          </div>
+        )}
+
         <h3 className="vk-bookmark-title">{bookmark.post_title || 'Без названия'}</h3>
 
-        <p className="vk-bookmark-content">
-          {renderedContent}
-          {content.length > 150 && (
-            <button className="vk-expand-btn" onClick={toggleExpand}>
-              {isExpanded ? 'Скрыть' : 'Показать больше'}
-            </button>
-          )}
-        </p>
+        {(renderedContent || content.length > 150) && (
+          <p className="vk-bookmark-content">
+            {renderedContent}
+            {content.length > 150 && (
+              <button type="button" className="vk-expand-btn" onClick={toggleExpand}>
+                {isExpanded ? 'Скрыть' : 'Показать больше'}
+              </button>
+            )}
+          </p>
+        )}
+
+        {!previewUrl && bookmark.bookmark_type === 'photo' && (
+          <div className="vk-bookmark-preview vk-bookmark-preview-empty">
+            <FiImage />
+            <span>Фото без превью</span>
+          </div>
+        )}
+
+        {bookmark.bookmark_type !== 'photo' && !content && !previewUrl && (
+          <p className="vk-bookmark-content muted">Нет текста для предпросмотра</p>
+        )}
 
         <div className="vk-bookmark-author">
           <div className="vk-author-avatar">
@@ -344,15 +371,15 @@ const BookmarkCard = ({ bookmark, onRemove, onOpen, formatDate }) => {
 
         <div className="vk-bookmark-stats">
           <div className="vk-stat">
-            <span className="vk-stat-icon">👁️</span>
+            <FiEye className="vk-stat-icon" />
             <span className="vk-stat-value">{bookmark.post_views || 0}</span>
           </div>
           <div className="vk-stat">
-            <span className="vk-stat-icon">❤️</span>
+            <FiHeart className="vk-stat-icon" />
             <span className="vk-stat-value">{bookmark.post_likes || 0}</span>
           </div>
           <div className="vk-stat">
-            <span className="vk-stat-icon">💬</span>
+            <FiMessageCircle className="vk-stat-icon" />
             <span className="vk-stat-value">{bookmark.post_comments || 0}</span>
           </div>
         </div>
@@ -360,6 +387,7 @@ const BookmarkCard = ({ bookmark, onRemove, onOpen, formatDate }) => {
 
       <div className="vk-bookmark-footer">
         <button
+          type="button"
           className="vk-open-post-btn"
           onClick={(event) => {
             event.stopPropagation();

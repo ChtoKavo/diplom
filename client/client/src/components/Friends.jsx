@@ -588,14 +588,12 @@ const Friends = ({ currentUserId: propCurrentUserId, onViewProfile }) => {
               </div>
             )}
             
-            {friendRequests.length > 0 && activeTab !== 'requests' && (
-              <button 
-                className="secondary-btn header-requests-btn"
-                onClick={() => setActiveTab('requests')}
-              >
-                📬 Заявки ({friendRequests.length})
-              </button>
-            )}
+            <button 
+              className={`secondary-btn header-requests-btn ${activeTab === 'requests' ? 'active' : ''}`}
+              onClick={() => setActiveTab('requests')}
+            >
+              📬 Заявки {friendRequests.length > 0 && `(${friendRequests.length})`}
+            </button>
 
             {activeTab !== 'find' && (
               <button 

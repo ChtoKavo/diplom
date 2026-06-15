@@ -1,26 +1,26 @@
 /* components/ChatSelector.css - LIGHT THEME (same vibe as Feed) */
 /* ===== VARIABLES ===== */
 .chat-selector-page {
-  --orange-primary: #FFA705;
-  --orange-dark: #FF8C00;
+  --orange-primary: var(--theme-primary);
+  --orange-dark: var(--theme-primary-dark);
   --bg-primary: #0f141e;
-  --bg-secondary: #1a2436;
+  --bg-secondary: rgba(30, 30, 30, 0.95);
   --bg-card: #22324b;
-  --bg-hover: #243650;
-  --bg-active: rgba(255, 167, 5, 0.15);
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-active: rgba(255, 255, 255, 0.08);
   --text-primary: #e2e8f0;
   --text-secondary: #a0aec0;
   --text-muted: #8fa0b3;
   --text-dim: #7a8fa0;
-  --border-light: #2a3f5f;
+  --border-light: rgba(255, 255, 255, 0.1);
   --border-hover: #365279;
-  --border-active: rgba(255, 167, 5, 0.35);
-  --shadow-soft: 0 1px 0 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 165, 5, 0.08);
+  --border-active: rgba(var(--theme-primary-rgb), 0.35);
+  --shadow-soft: 0 1px 0 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(var(--theme-primary-rgb), 0.08);
   --shadow-medium: 0 10px 28px rgba(0, 0, 0, 0.45);
   --card-radius: 8px;
   --sidebar-width: 320px;
   --chat-height: 600px;
-  --orange-gradient: linear-gradient(135deg, #FFA705, #FF8C00);
+  --orange-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
 }
 
 /* ===== ANIMATIONS ===== */
@@ -47,18 +47,23 @@
 /* ===== SIDEBAR STYLES ===== */
 .chat-selector-page .friends-sidebar {
   width: var(--sidebar-width);
-  background-color: var(--bg-secondary);
+  background: var(--bg-secondary);
   border-right: 1px solid var(--border-light);
+  box-shadow: 8px 0 40px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 80px;
+  min-height: calc(100vh - 80px);
+  max-height: calc(100vh - 80px);
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(10px);
+  overflow-y: auto;
 }
 
 .sidebar-user-profile {
-  padding: 24px 20px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   border-bottom: 1px solid var(--border-light);
   transition: all 0.3s ease;
 }
@@ -68,11 +73,11 @@
 }
 
 .sidebar-user-avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--card-radius);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--orange-primary);
 }
 
 .sidebar-user-avatar img {
@@ -84,13 +89,13 @@
 .sidebar-avatar-fallback {
   width: 100%;
   height: 100%;
-  background-color: var(--bg-card);
+  background: var(--orange-gradient);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
   font-weight: 500;
-  color: var(--text-muted);
+  color: white;
 }
 
 .sidebar-user-info {
@@ -106,7 +111,7 @@
 
 .sidebar-user-status {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--orange-primary);
 }
 
 .sidebar-nav-menu {
@@ -179,7 +184,7 @@
   gap: 12px;
   padding: 12px 16px;
   background: transparent;
-  border: 1px solid var(--border-light);
+  border: none;
   border-radius: var(--card-radius);
   color: var(--text-muted);
   font-size: 14px;
@@ -191,13 +196,14 @@
 
 .sidebar-settings-btn:hover {
   background-color: var(--bg-hover);
-  border-color: var(--border-hover);
   color: var(--text-primary);
 }
 
 /* ===== MAIN CONTENT ===== */
 .chat-selector-page .friends-main {
+  margin-left: 0;
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   overflow: visible;

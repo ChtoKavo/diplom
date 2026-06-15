@@ -2,13 +2,14 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import io from 'socket.io-client';
 import './Messenger.css';
-import './Friends.css';
+import SocialSidebarLayout from './SocialSidebarLayout';
 import { 
-  FiHome, FiUsers, FiBookmark, FiMoreVertical, FiMessageCircle,
-  FiMusic, FiImage, FiBell, FiArrowLeft, FiSend,
-  FiPaperclip, FiMic, FiMoreHorizontal
+  FiArrowLeft,
+  FiSend,
+  FiPaperclip,
+  FiMessageCircle,
+  FiMoreHorizontal
 } from 'react-icons/fi';
-import useSidebarCounts from './useSidebarCounts';
 
 const Messenger = ({ currentUser }) => {
   const { chatId } = useParams();
@@ -22,14 +23,8 @@ const Messenger = ({ currentUser }) => {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [onlineUsers, setOnlineUsers] = useState(new Set());
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [filePreview, setFilePreview] = useState(null);
-  const [uploadingFile, setUploadingFile] = useState(false);
-  const [contextMenu, setContextMenu] = useState(null);
-  const [editingMessage, setEditingMessage] = useState(null);
-  const [editText, setEditText] = useState('');
+  const [uploadingFile] = useState(false);
   const [participantAvatars, setParticipantAvatars] = useState({});
-  const [sidebarAvatar, setSidebarAvatar] = useState(currentUser?.avatar_url);
   
   const messagesEndRef = useRef(null);
   const messageInputRef = useRef(null);
@@ -38,11 +33,6 @@ const Messenger = ({ currentUser }) => {
   const initialScrollDoneRef = useRef(false);
 
   const API_BASE_URL = 'http://151.247.196.66:5001';
-  const { friendsCount, friendRequestsCount, unreadMessagesCount, unreadNotificationsCount } = useSidebarCounts(currentUser?.user_id);
-
-  const handleProfileClick = () => {
-    navigate(`/profile/${currentUser?.user_id}`);
-  };
 
   const scrollToBottom = useCallback((behavior = 'auto') => {
     const container = messagesContainerRef.current;
@@ -382,7 +372,7 @@ const Messenger = ({ currentUser }) => {
 
   if (!currentUser) {
     return (
-      <div className="friends-page messenger-page">
+      <div className="messenger-page messenger-standalone-state">
         <div className="error-state">
           <h2>Ошибка</h2>
           <p>Войдите в систему для использования мессенджера</p>
@@ -393,11 +383,15 @@ const Messenger = ({ currentUser }) => {
 
   if (!activeChat) {
     return (
-      <div className="friends-page messenger-page">
-        <div className="loading-state">
-          <div className="loading-spinner"></div>
-          <p>Загрузка чата...</p>
-        </div>
+      <div className="messenger-page">
+        <SocialSidebarLayout currentUser={currentUser} activeItem="chats">
+          <div className="messenger-chat-shell messenger-chat-shell--state">
+            <div className="loading-state">
+              <div className="loading-spinner"></div>
+              <p>Загрузка чата...</p>
+            </div>
+          </div>
+        </SocialSidebarLayout>
       </div>
     );
   }
@@ -407,77 +401,13 @@ const Messenger = ({ currentUser }) => {
   const otherParticipantName = getOtherParticipants(activeChat);
 
   return (
-    <div className="friends-page messenger-page">
-      {/* Боковая панель */}
-      <div className="friends-sidebar">
-        {currentUser && (
-          <div className="sidebar-user-profile" onClick={handleProfileClick} style={{cursor: 'pointer'}}>
-            <div className="sidebar-user-avatar">
-              {sidebarAvatar ? (
-                <img 
-                  src={`${API_BASE_URL}${sidebarAvatar}`} 
-                  alt={currentUser.name}
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                  }}
-                />
-              ) : (
-                <div className="sidebar-avatar-fallback">
-                  {currentUser?.name?.charAt(0)?.toUpperCase() || 'U'}
-                </div>
-              )}
-            </div>
-            <div className="sidebar-user-info">
-              <div className="sidebar-user-name">{currentUser?.name || 'Пользователь'}</div>
-              <div className="sidebar-user-status">online</div>
-            </div>
-          </div>
-        )}
-        
-        <nav className="sidebar-nav-menu">
-          <button className="sidebar-nav-item" onClick={() => navigate('/')}>
-            <FiHome className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Новости</span>
-          </button>
-          <button className="sidebar-nav-item" onClick={() => navigate('/friends')}>
-            <FiUsers className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Друзья</span>
-            {friendRequestsCount > 0 && <span className="sidebar-nav-badge">{friendRequestsCount}</span>}
-          </button>
-          <button className="sidebar-nav-item active" onClick={() => navigate('/chats')}>
-            <FiMessageCircle className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Сообщения</span>
-            {unreadMessagesCount > 0 && <span className="sidebar-nav-badge">{unreadMessagesCount}</span>}
-          </button>
-          <button className="sidebar-nav-item" onClick={() => navigate('/notifications')}>
-            <FiBell className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Уведомления</span>
-            {unreadNotificationsCount > 0 && <span className="sidebar-nav-badge">{unreadNotificationsCount}</span>}
-          </button>
-          <button className="sidebar-nav-item" onClick={() => navigate('/gallery')}>
-            <FiImage className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Фотографии</span>
-          </button>
-          <button className="sidebar-nav-item" onClick={() => navigate('/bookmarks')}>
-            <FiBookmark className="sidebar-nav-icon" />
-            <span className="sidebar-nav-text">Закладки</span>
-          </button>
-        </nav>
-
-        <div className="sidebar-footer">
-          <button className="sidebar-settings-btn">
-            <FiMoreVertical className="sidebar-settings-icon" />
-            <span>Еще</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Основной контент */}
-      <div className="friends-main">
+    <div className="messenger-page">
+      <SocialSidebarLayout currentUser={currentUser} activeItem="chats">
+      <div className="messenger-chat-shell">
         {/* Заголовок чата */}
         <div className="friends-header chat-header-modern">
           <div className="chat-header-left">
-            <button className="back-button" onClick={() => navigate('/chats')}>
+            <button type="button" className="back-button" onClick={() => navigate('/chats')}>
               <FiArrowLeft />
             </button>
             
@@ -506,7 +436,7 @@ const Messenger = ({ currentUser }) => {
           </div>
           
           <div className="chat-header-actions">
-            <button className="header-action-btn">
+            <button type="button" className="header-action-btn">
               <FiMoreHorizontal />
             </button>
           </div>
@@ -522,7 +452,7 @@ const Messenger = ({ currentUser }) => {
               </div>
             ) : messages.length === 0 ? (
               <div className="empty-state">
-                <div className="empty-icon">💬</div>
+                <FiMessageCircle className="empty-icon" />
                 <h2>Нет сообщений</h2>
                 <p>Начните общение первым!</p>
               </div>
@@ -604,7 +534,7 @@ const Messenger = ({ currentUser }) => {
                 type="text"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
-                onKeyPress={handleKeyPress}
+                onKeyDown={handleKeyPress}
                 placeholder="Написать сообщение..."
                 className="message-input"
                 disabled={sending || uploadingFile}
@@ -626,6 +556,7 @@ const Messenger = ({ currentUser }) => {
           </form>
         </div>
       </div>
+      </SocialSidebarLayout>
 
       <input
         type="file"
@@ -637,7 +568,7 @@ const Messenger = ({ currentUser }) => {
       {error && (
         <div className="error-toast">
           <span>{error}</span>
-          <button onClick={() => setError('')}>×</button>
+          <button type="button" onClick={() => setError('')}>×</button>
         </div>
       )}
     </div>

@@ -2,12 +2,12 @@
 /* ===== DESIGN SYSTEM ===== */
 :root {
   /* Primary Orange Colors */
-  --orange-primary: #FFA705;
-  --orange-dark: #FF8C00;
-  --orange-darker: #FF7B00;
-  --orange-gradient: linear-gradient(135deg, #FFA705, #FF8C00);
-  --orange-soft-bg: rgba(255, 167, 5, 0.15);
-  --orange-shadow: 0 4px 12px rgba(255, 167, 5, 0.3);
+  --orange-primary: var(--theme-primary);
+  --orange-dark: var(--theme-primary-dark);
+  --orange-darker: var(--theme-primary-darker);
+  --orange-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
+  --orange-soft-bg: rgba(var(--theme-primary-rgb), 0.15);
+  --orange-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
 
   /* VK Colors */
   --vk-gray-bg: #0f141e;
@@ -18,7 +18,7 @@
   --vk-text-light: #7a8fa0;
 
   /* Shadows & Effects */
-  --vk-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 165, 5, 0.1);
+  --vk-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(var(--theme-primary-rgb), 0.1);
   --vk-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.6);
   --vk-card-radius: 12px;
   --vk-sidebar-width: 280px;
@@ -104,8 +104,9 @@
 /* ===== SIDEBAR ===== */
 .friends-sidebar {
   width: 320px;
-  background-color: var(--vk-white);
-  border-right: 1px solid var(--vk-border);
+  background: var(--bg-secondary, rgba(30, 30, 30, 0.95));
+  border-right: 1px solid var(--border-light, rgba(255, 255, 255, 0.1));
+  box-shadow: 8px 0 40px rgba(0, 0, 0, 0.4);
   position: fixed;
   top: 80px;
   left: 0;
@@ -194,7 +195,7 @@
 }
 
 .sidebar-user-profile:hover {
-  background-color: var(--vk-gray-bg);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .sidebar-user-avatar {
@@ -283,12 +284,12 @@
 }
 
 .sidebar-nav-item:hover {
-  background-color: var(--vk-gray-bg);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--vk-text-primary);
 }
 
 .sidebar-nav-item.active {
-  background-color: var(--orange-soft-bg);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--orange-primary);
   border-left: 3px solid var(--orange-primary);
   padding-left: calc(var(--space-lg) - 3px);
@@ -363,7 +364,7 @@
 }
 
 .sidebar-settings-btn:hover {
-  background-color: var(--vk-gray-bg);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--vk-text-primary);
 }
 
@@ -473,10 +474,11 @@
   border: 2px solid var(--orange-primary);
 }
 
-.btn-secondary:hover {
-  background-color: var(--orange-soft-bg);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 167, 5, 0.2);
+.secondary-btn.header-requests-btn.active {
+  background: var(--orange-gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--orange-shadow);
 }
 
 .btn-danger {
@@ -520,7 +522,7 @@
 .search-input:focus {
   background-color: var(--vk-white);
   border-color: var(--orange-primary);
-  box-shadow: 0 0 0 3px rgba(255, 167, 5, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--theme-primary-rgb), 0.1);
 }
 
 .search-icon {
@@ -803,7 +805,7 @@
 }
 
 .profile-btn:hover {
-  background: linear-gradient(135deg, rgba(255, 167, 5, 0.2), rgba(255, 140, 0, 0.1));
+  background: linear-gradient(135deg, rgba(var(--theme-primary-rgb), 0.2), rgba(var(--theme-primary-dark-rgb), 0.1));
   border-color: var(--orange-dark);
   color: var(--orange-dark);
 }
@@ -998,7 +1000,7 @@
 
 .user-card:hover {
   background: rgba(45, 45, 62, 0.95);
-  border-color: rgba(255, 167, 5, 0.25);
+  border-color: rgba(var(--theme-primary-rgb), 0.25);
 }
 
 .user-card-avatar {
@@ -1008,13 +1010,13 @@
   overflow: hidden;
   flex-shrink: 0;
   position: relative;
-  border: 2px solid rgba(255, 167, 5, 0.35);
+  border: 2px solid rgba(var(--theme-primary-rgb), 0.35);
   cursor: pointer;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .user-card:hover .user-card-avatar {
-  border-color: rgba(255, 167, 5, 0.65);
+  border-color: rgba(var(--theme-primary-rgb), 0.65);
   transform: scale(1.04);
 }
 
@@ -1038,7 +1040,7 @@
 }
 
 .user-card:hover .user-card-name {
-  color: #FFA705;
+  color: var(--theme-primary);
 }
 
 .user-card-email {
@@ -1051,7 +1053,7 @@
 
 .user-card-mutual {
   font-size: 11px;
-  color: #FFA705;
+  color: var(--theme-primary);
   font-weight: 500;
 }
 
@@ -1063,15 +1065,15 @@
 }
 
 .friend-btn-add {
-  background: rgba(255, 167, 5, 0.15);
-  border-color: rgba(255, 167, 5, 0.4) !important;
-  color: #FFA705 !important;
+  background: rgba(var(--theme-primary-rgb), 0.15);
+  border-color: rgba(var(--theme-primary-rgb), 0.4) !important;
+  color: var(--theme-primary) !important;
 }
 
 .friend-btn-add:hover {
-  background: rgba(255, 167, 5, 0.25) !important;
-  border-color: #FFA705 !important;
-  color: #FFA705 !important;
+  background: rgba(var(--theme-primary-rgb), 0.25) !important;
+  border-color: var(--theme-primary) !important;
+  color: var(--theme-primary) !important;
 }
 
 /* ===== SEARCH RESULTS ===== */
@@ -1129,7 +1131,7 @@
 .empty-state {
   text-align: center;
   padding: 80px var(--space-2xl);
-  background: linear-gradient(135deg, rgba(255, 167, 5, 0.05) 0%, rgba(255, 140, 0, 0.03) 100%);
+  background: linear-gradient(135deg, rgba(var(--theme-primary-rgb), 0.05) 0%, rgba(var(--theme-primary-dark-rgb), 0.03) 100%);
   border-radius: 0;
   animation: fadeIn 0.6s ease-out;
   width: 100%;
@@ -1193,7 +1195,7 @@
 
 .friend-card:hover {
   background: rgba(45, 45, 62, 0.95);
-  border-color: rgba(255, 167, 5, 0.25);
+  border-color: rgba(var(--theme-primary-rgb), 0.25);
 }
 
 .friend-card-avatar {
@@ -1203,13 +1205,13 @@
   overflow: hidden;
   flex-shrink: 0;
   position: relative;
-  border: 2px solid rgba(255, 167, 5, 0.35);
+  border: 2px solid rgba(var(--theme-primary-rgb), 0.35);
   cursor: pointer;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .friend-card:hover .friend-card-avatar {
-  border-color: rgba(255, 167, 5, 0.65);
+  border-color: rgba(var(--theme-primary-rgb), 0.65);
   transform: scale(1.04);
 }
 
@@ -1250,7 +1252,7 @@
 }
 
 .friend-card:hover .friend-card-name {
-  color: #FFA705;
+  color: var(--theme-primary);
 }
 
 .friend-card-status {
@@ -1291,9 +1293,9 @@
 }
 
 .friend-btn:hover {
-  background: rgba(255, 167, 5, 0.14);
-  border-color: rgba(255, 167, 5, 0.4);
-  color: #FFA705;
+  background: rgba(var(--theme-primary-rgb), 0.14);
+  border-color: rgba(var(--theme-primary-rgb), 0.4);
+  color: var(--theme-primary);
 }
 
 .friend-btn-remove {

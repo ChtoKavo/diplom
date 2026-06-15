@@ -1,10 +1,10 @@
 /* components/Bookmarks.css - VK ORANGE THEME */
 /* ===== VARIABLES ===== */
 :root {
-  --orange-primary: #FFA705;
-  --orange-dark: #FF8C00;
-  --orange-darker: #FF7B00;
-  --orange-gradient: linear-gradient(135deg, #FFA705, #FF8C00);
+  --orange-primary: var(--theme-primary);
+  --orange-dark: var(--theme-primary-dark);
+  --orange-darker: var(--theme-primary-darker);
+  --orange-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
   --vk-gray-bg: #0f141e;
   --vk-white: #1a2436;
   --vk-border: #2a3f5f;
@@ -75,7 +75,7 @@
 .vk-header-icon {
   font-size: 42px;
   color: var(--orange-primary);
-  filter: drop-shadow(0 4px 12px rgba(255, 167, 5, 0.3));
+  filter: drop-shadow(0 4px 12px rgba(var(--theme-primary-rgb), 0.3));
 }
 
 .vk-title-content h1 {
@@ -116,7 +116,7 @@
 
 .vk-stat-item:hover {
   border-color: var(--orange-primary);
-  background: rgba(255, 167, 5, 0.05);
+  background: rgba(var(--theme-primary-rgb), 0.05);
   transform: translateY(-4px);
   box-shadow: var(--vk-shadow-hover);
 }
@@ -165,7 +165,7 @@
 }
 
 .vk-categories-scroll::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #FF8C00, #FF7B00);
+  background: linear-gradient(135deg, var(--theme-primary-dark), var(--theme-primary-darker));
 }
 
 .vk-category-btn {
@@ -186,7 +186,7 @@
 }
 
 .vk-category-btn:hover {
-  background: rgba(255, 167, 5, 0.1);
+  background: rgba(var(--theme-primary-rgb), 0.1);
   border-color: var(--orange-primary);
   color: var(--orange-primary);
   transform: translateY(-2px);
@@ -196,13 +196,13 @@
   background: var(--orange-gradient);
   color: white;
   border-color: transparent;
-  box-shadow: 0 4px 12px rgba(255, 167, 5, 0.3);
+  box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
 }
 
 .vk-category-btn.active:hover {
-  background: linear-gradient(135deg, #FF8C00, #FF7B00);
+  background: linear-gradient(135deg, var(--theme-primary-dark), var(--theme-primary-darker));
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 167, 5, 0.4);
+  box-shadow: 0 6px 20px rgba(var(--theme-primary-rgb), 0.4);
 }
 
 .vk-category-count {
@@ -243,7 +243,7 @@
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 24px;
-  box-shadow: 0 0 20px rgba(255, 167, 5, 0.2);
+  box-shadow: 0 0 20px rgba(var(--theme-primary-rgb), 0.2);
 }
 
 @keyframes spin {
@@ -298,13 +298,13 @@
   font-weight: 600;
   cursor: pointer;
   transition: var(--vk-transition);
-  box-shadow: 0 4px 12px rgba(255, 167, 5, 0.3);
+  box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
 }
 
 .vk-retry-btn:hover {
-  background: linear-gradient(135deg, #FF8C00, #FF7B00);
+  background: linear-gradient(135deg, var(--theme-primary-dark), var(--theme-primary-darker));
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(255, 167, 5, 0.4);
+  box-shadow: 0 8px 24px rgba(var(--theme-primary-rgb), 0.4);
 }
 
 /* ===== EMPTY STATE ===== */
@@ -327,7 +327,7 @@
   margin: 0 auto 24px;
   color: white;
   font-size: 36px;
-  box-shadow: 0 8px 24px rgba(255, 167, 5, 0.3);
+  box-shadow: 0 8px 24px rgba(var(--theme-primary-rgb), 0.3);
 }
 
 .vk-bookmarks-empty h3 {
@@ -359,13 +359,13 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 4px 12px rgba(255, 167, 5, 0.3);
+  box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
 }
 
 .vk-explore-btn:hover {
-  background: linear-gradient(135deg, #FF8C00, #FF7B00);
+  background: linear-gradient(135deg, var(--theme-primary-dark), var(--theme-primary-darker));
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(255, 167, 5, 0.4);
+  box-shadow: 0 8px 24px rgba(var(--theme-primary-rgb), 0.4);
 }
 
 /* ===== BOOKMARKS GRID ===== */
@@ -402,7 +402,7 @@
 }
 
 .vk-bookmark-card:hover {
-  border-color: rgba(255, 167, 5, 0.3);
+  border-color: rgba(var(--theme-primary-rgb), 0.3);
   transform: translateY(-8px);
   box-shadow: var(--vk-shadow-hover);
 }
@@ -436,7 +436,7 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--orange-primary);
-  background: rgba(255, 167, 5, 0.1);
+  background: rgba(var(--theme-primary-rgb), 0.1);
   padding: 6px 12px;
   border-radius: 12px;
 }
@@ -492,6 +492,61 @@
   margin-bottom: 24px;
 }
 
+.vk-bookmark-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f141e;
+  border: 1px solid var(--vk-border);
+}
+
+.vk-bookmark-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.vk-bookmark-card:hover .vk-bookmark-preview img {
+  transform: scale(1.04);
+}
+
+.vk-bookmark-preview-type {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.vk-bookmark-preview-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--vk-text-secondary);
+  font-size: 13px;
+}
+
+.vk-bookmark-preview-empty svg {
+  width: 34px;
+  height: 34px;
+  color: var(--orange-primary);
+}
+
 .vk-bookmark-title {
   font-size: 20px;
   font-weight: 700;
@@ -516,6 +571,11 @@
   overflow: hidden;
 }
 
+.vk-bookmark-content.muted {
+  color: var(--vk-text-light);
+  font-style: italic;
+}
+
 .vk-expand-btn {
   display: inline-block;
   background: none;
@@ -531,7 +591,7 @@
 }
 
 .vk-expand-btn:hover {
-  background: rgba(255, 167, 5, 0.1);
+  background: rgba(var(--theme-primary-rgb), 0.1);
 }
 
 /* Author Info */
@@ -617,8 +677,10 @@
 }
 
 .vk-stat-icon {
-  font-size: 18px;
+  width: 17px;
+  height: 17px;
   opacity: 0.8;
+  color: var(--orange-primary);
 }
 
 .vk-stat-value {
@@ -644,13 +706,13 @@
   font-weight: 600;
   cursor: pointer;
   transition: var(--vk-transition);
-  box-shadow: 0 4px 12px rgba(255, 167, 5, 0.3);
+  box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
 }
 
 .vk-open-post-btn:hover {
-  background: linear-gradient(135deg, #FF8C00, #FF7B00);
+  background: linear-gradient(135deg, var(--theme-primary-dark), var(--theme-primary-darker));
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 167, 5, 0.4);
+  box-shadow: 0 6px 20px rgba(var(--theme-primary-rgb), 0.4);
 }
 
 /* ===== BULK ACTIONS ===== */
@@ -833,5 +895,5 @@
 }
 
 .vk-bookmarks-container::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #FF8C00, #FF7B00);
+  background: linear-gradient(135deg, var(--theme-primary-dark), var(--theme-primary-darker));
 }

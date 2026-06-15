@@ -23,12 +23,18 @@ body {
 }
 
 :root {
+  --theme-primary: #FFA705;
+  --theme-primary-dark: #FF8C00;
+  --theme-primary-darker: #FF7B00;
+  --theme-primary-rgb: 255, 167, 5;
+  --theme-primary-dark-rgb: 255, 140, 0;
+  --theme-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
   --primary-dark: #1E1E1ECC;
   --primary-darker: #1A1A1ACC;
   --primary-light: #2A2A2ACC;
-  --accent-orange: #FFA705;
-  --accent-orange-dark: #FF8C00;
-  --accent-orange-darker: #FF7B00;
+  --accent-orange: var(--theme-primary);
+  --accent-orange-dark: var(--theme-primary-dark);
+  --accent-orange-darker: var(--theme-primary-darker);
   --accent-red: #e53e3e;
   --text-primary: #FFFFFF;
   --text-secondary: rgba(255, 255, 255, 0.8);
@@ -42,7 +48,7 @@ body {
   --border-hover: rgba(255, 255, 255, 0.15);
   --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.3);
   --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.4);
-  --gradient-primary: linear-gradient(135deg, #FFA705 0%, #FF8C00 100%);
+  --gradient-primary: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
 }
 
 /* 🌙 Темная тема (унифицирована с основным цветом) */
@@ -62,6 +68,74 @@ body {
     --border-hover: rgba(255, 255, 255, 0.15);
     --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.4);
     --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+:root,
+:root[data-theme] {
+  --accent-orange: var(--theme-primary);
+  --accent-orange-dark: var(--theme-primary-dark);
+  --accent-orange-darker: var(--theme-primary-darker);
+  --accent-indigo: var(--theme-primary);
+  --gradient-primary: var(--theme-gradient);
+  --orange-primary: var(--theme-primary);
+  --orange-dark: var(--theme-primary-dark);
+  --orange-darker: var(--theme-primary-darker);
+  --orange-gradient: var(--theme-gradient);
+  --orange-soft-bg: rgba(var(--theme-primary-rgb), 0.15);
+  --orange-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
+  --vk-gray-bg: #0f141e;
+  --vk-white: var(--bg-card);
+  --vk-border: var(--border-light);
+  --vk-text-primary: var(--text-primary);
+  --vk-text-secondary: rgba(255, 255, 255, 0.72);
+  --vk-text-light: rgba(255, 255, 255, 0.52);
+  --vk-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(var(--theme-primary-rgb), 0.08);
+  --vk-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="orange"] {
+  --theme-primary: #FFA705;
+  --theme-primary-dark: #FF8C00;
+  --theme-primary-darker: #FF7B00;
+  --theme-primary-rgb: 255, 167, 5;
+  --theme-primary-dark-rgb: 255, 140, 0;
+  --theme-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
+}
+
+:root[data-theme="sky"] {
+  --theme-primary: #38BDF8;
+  --theme-primary-dark: #0EA5E9;
+  --theme-primary-darker: #0284C7;
+  --theme-primary-rgb: 56, 189, 248;
+  --theme-primary-dark-rgb: 14, 165, 233;
+  --theme-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
+}
+
+:root[data-theme="emerald"] {
+  --theme-primary: #34D399;
+  --theme-primary-dark: #10B981;
+  --theme-primary-darker: #059669;
+  --theme-primary-rgb: 52, 211, 153;
+  --theme-primary-dark-rgb: 16, 185, 129;
+  --theme-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
+}
+
+:root[data-theme="violet"] {
+  --theme-primary: #A78BFA;
+  --theme-primary-dark: #8B5CF6;
+  --theme-primary-darker: #7C3AED;
+  --theme-primary-rgb: 167, 139, 250;
+  --theme-primary-dark-rgb: 139, 92, 246;
+  --theme-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
+}
+
+:root[data-theme="rose"] {
+  --theme-primary: #FB7185;
+  --theme-primary-dark: #F43F5E;
+  --theme-primary-darker: #E11D48;
+  --theme-primary-rgb: 251, 113, 133;
+  --theme-primary-dark-rgb: 244, 63, 94;
+  --theme-gradient: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-dark));
 }
 
 body {
@@ -139,7 +213,7 @@ p {
   border-radius: 50%;
   animation: spin 1s ease-in-out infinite;
   margin-bottom: 20px;
-  box-shadow: 0 0 20px rgba(255, 167, 5, 0.2);
+  box-shadow: 0 0 20px rgba(var(--theme-primary-rgb), 0.2);
 }
 
 @keyframes spin {

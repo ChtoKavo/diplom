@@ -15,33 +15,78 @@
         const app = express();
         const server = http.createServer(app);
 
+        const STAFF_ROLES = ['admin', 'moderator'];
+
+        const ensureUserRoles = async () => {
+          try {
+            await db.execute("ALTER TABLE users MODIFY role ENUM('user','moderator','admin') DEFAULT 'user'");
+            console.log('✅ User roles support admin, moderator, user');
+          } catch (error) {
+            console.warn('⚠️ Не удалось обновить список ролей пользователей:', error.message);
+          }
+        };
+
+        ensureUserRoles();
+
+        const DEFAULT_ALLOWED_ORIGINS = [
+          'http://151.247.196.66:3000',
+          'http://151.247.196.66:3002',
+          'http://151.247.196.66:3005',
+          'http://localhost:3000',
+          'http://127.0.0.1:3000',
+          'http://localhost:3005',
+          'http://127.0.0.1:3005',
+          'http://localhost:5173',
+          'http://127.0.0.1:5173'
+        ];
+
+        const configuredOrigins = (process.env.CORS_ORIGINS || '')
+          .split(',')
+          .map(origin => origin.trim())
+          .filter(Boolean);
+
+        const allowAnyOrigin = configuredOrigins.includes('*');
+        const allowedOrigins = new Set([
+          ...DEFAULT_ALLOWED_ORIGINS,
+          ...configuredOrigins.filter(origin => origin !== '*')
+        ]);
+        const corsMethods = 'GET, POST, PUT, DELETE, OPTIONS, PATCH, HEAD';
+        const corsHeaders = 'Origin, X-Requested-With, Content-Type, Accept, Authorization, user-id, x-user-id';
+
+        const isOriginAllowed = (origin) => !origin || allowAnyOrigin || allowedOrigins.has(origin);
+        const getCorsOrigin = (origin) => {
+          if (!origin) {
+            return DEFAULT_ALLOWED_ORIGINS[0];
+          }
+          return isOriginAllowed(origin) ? origin : null;
+        };
+
+        const socketCorsOrigin = (origin, callback) => {
+          const allowed = isOriginAllowed(origin);
+          if (!allowed) {
+            console.warn(`CORS blocked Socket.IO origin: ${origin}`);
+          }
+          callback(null, allowed);
+        };
+
         
         app.use((req, res, next) => {
           const origin = req.headers.origin;
-          if (origin) {
-            res.setHeader('Access-Control-Allow-Origin', origin);
-          } else {
-            res.setHeader('Access-Control-Allow-Origin', '*');
-          }
-          res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH, HEAD');
-          res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, user-id, x-user-id');
-          res.setHeader('Access-Control-Allow-Credentials', 'true');
-          res.setHeader('Access-Control-Expose-Headers', 'Content-Range, X-Content-Range');
-          res.removeHeader('Vary');  
-          next();
-        });
+          const corsOrigin = getCorsOrigin(origin);
 
-        app.all('/', (req, res, next) => {
-          if (req.method === 'OPTIONS') {
-            return res.status(200).end();
+          if (corsOrigin) {
+            res.setHeader('Access-Control-Allow-Origin', corsOrigin);
+            res.setHeader('Vary', 'Origin');
+            res.setHeader('Access-Control-Allow-Methods', corsMethods);
+            res.setHeader('Access-Control-Allow-Headers', corsHeaders);
+            res.setHeader('Access-Control-Allow-Credentials', 'true');
+            res.setHeader('Access-Control-Expose-Headers', 'Content-Range, X-Content-Range');
           }
-          next();
-        });
 
-        app.use((req, res, next) => {
           if (req.method === 'OPTIONS') {
-            return res.sendStatus(204);
+            return corsOrigin ? res.sendStatus(204) : res.sendStatus(403);
           }
+
           next();
         });
 
@@ -204,10 +249,10 @@ app.use(bodyParser.urlencoded({ extended: true }));
         // =========================== НАСТРОЙКА SOCKET.IO ============================
         const io = socketIo(server, {
           cors: {
-            origin: "http://151.247.196.66:3000",
+            origin: socketCorsOrigin,
             credentials: true,
-            methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-            allowedHeaders: ["Content-Type", "Authorization"]
+            methods: corsMethods.split(', '),
+            allowedHeaders: corsHeaders.split(', ')
           },
           allowEIO3: true,
           transports: ['websocket', 'polling'],
@@ -217,7 +262,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
         console.log('✅ Socket.IO инициализирован');
         console.log('   Transports: websocket, polling');
-        console.log('   CORS: enabled для всех источников');
+        console.log(`   CORS origins: ${allowAnyOrigin ? 'any' : Array.from(allowedOrigins).join(', ')}`);
         console.log('   Path: /socket.io/');
 
         let transporter = null;
@@ -1098,12 +1143,12 @@ app.use(bodyParser.urlencoded({ extended: true }));
         });
 
 
-        const requireAdmin = async (req, res, next) => {
+        const requireStaff = async (req, res, next) => {
           try {
             const userId = req.headers['x-user-id'] || req.query.userId || req.query.current_user_id || req.body?.user_id;
 
             if (!userId) {
-              return res.status(401).json({ error: 'Требуется авторизация администратора' });
+              return res.status(401).json({ error: 'Требуется авторизация администратора или модератора' });
             }
 
             const [users] = await db.execute(
@@ -1115,8 +1160,8 @@ app.use(bodyParser.urlencoded({ extended: true }));
               return res.status(401).json({ error: 'Пользователь не найден' });
             }
 
-            if (users[0].role !== 'admin') {
-              return res.status(403).json({ error: 'Доступ запрещён: требуется роль администратора' });
+            if (!STAFF_ROLES.includes(users[0].role)) {
+              return res.status(403).json({ error: 'Доступ запрещён: требуется роль администратора или модератора' });
             }
 
             if (users[0].is_active === 0) {
@@ -1126,12 +1171,20 @@ app.use(bodyParser.urlencoded({ extended: true }));
             req.adminUser = users[0];
             next();
           } catch (error) {
-            console.error('Ошибка проверки прав администратора:', error);
-            res.status(500).json({ error: 'Ошибка проверки прав администратора' });
+            console.error('Ошибка проверки прав модерации:', error);
+            res.status(500).json({ error: 'Ошибка проверки прав модерации' });
           }
         };
 
-        app.use('/admin', requireAdmin);
+        const requireAdminRole = (req, res, next) => {
+          if (req.adminUser?.role !== 'admin') {
+            return res.status(403).json({ error: 'Доступ запрещён: требуется роль администратора' });
+          }
+
+          next();
+        };
+
+        app.use('/admin', requireStaff);
 
         // =========================== API ДЛЯ АДМИНИСТРАТОРА ============================
 
@@ -1346,7 +1399,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
         });
 
         // Получение всех пользователей для админ-панели
-        app.get('/admin/users', async (req, res) => {
+        app.get('/admin/users', requireAdminRole, async (req, res) => {
           try {
             const [users] = await db.execute(`
               SELECT 
@@ -1445,7 +1498,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 
         // Удаление пользователя (с обработкой связанных данных)
-        app.delete('/admin/users/:userId', async (req, res) => {
+        app.delete('/admin/users/:userId', requireAdminRole, async (req, res) => {
           let connection;
           try {
             const { userId } = req.params;
@@ -1590,7 +1643,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
         });
 
         // Обновление статуса пользователя
-        app.put('/admin/users/:userId/status', async (req, res) => {
+        app.put('/admin/users/:userId/status', requireAdminRole, async (req, res) => {
           try {
             const { userId } = req.params;
             const { is_active } = req.body;
@@ -1618,6 +1671,43 @@ app.use(bodyParser.urlencoded({ extended: true }));
             });
           } catch (error) {
             console.error('Ошибка обновления статуса:', error);
+            res.status(500).json({ error: 'Database error: ' + error.message });
+          }
+        });
+
+        // Обновление роли пользователя
+        app.put('/admin/users/:userId/role', requireAdminRole, async (req, res) => {
+          try {
+            const { userId } = req.params;
+            const { role } = req.body;
+            const availableRoles = ['user', 'moderator', 'admin'];
+
+            if (!availableRoles.includes(role)) {
+              return res.status(400).json({ error: 'Недопустимая роль пользователя' });
+            }
+
+            if (parseInt(userId) === parseInt(req.adminUser.user_id)) {
+              return res.status(400).json({ error: 'Нельзя изменить собственную роль' });
+            }
+
+            const [users] = await db.execute('SELECT user_id, role FROM users WHERE user_id = ?', [userId]);
+            if (users.length === 0) {
+              return res.status(404).json({ error: 'Пользователь не найден' });
+            }
+
+            await db.execute(
+              'UPDATE users SET role = ?, updated_at = NOW() WHERE user_id = ?',
+              [role, userId]
+            );
+
+            res.json({
+              success: true,
+              message: 'Роль пользователя обновлена',
+              user_id: parseInt(userId),
+              role
+            });
+          } catch (error) {
+            console.error('Ошибка обновления роли:', error);
             res.status(500).json({ error: 'Database error: ' + error.message });
           }
         });

@@ -20,7 +20,7 @@
     position: relative;
     z-index: 10;
     background: linear-gradient(180deg, rgba(30, 30, 30, 0.95) 0%, rgba(26, 26, 26, 0.9) 100%);
-    border-bottom: 1px solid rgba(255, 167, 5, 0.15);
+    border-bottom: 1px solid rgba(var(--theme-primary-rgb), 0.15);
 }
 
 .header-actions {
@@ -33,7 +33,7 @@
 
 /* Кнопка создания поста */
 .create-post-btn {
-    background: linear-gradient(135deg, #FFA705 0%, #ff8c00 100%);
+    background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
     color: white;
     border: none;
     padding: 14px 28px;
@@ -49,7 +49,7 @@
     flex: 1;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(255, 167, 5, 0.3);
+    box-shadow: 0 6px 20px rgba(var(--theme-primary-rgb), 0.3);
 }
 
 .create-post-btn::before {
@@ -65,7 +65,7 @@
 
 .create-post-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(255, 167, 5, 0.4);
+    box-shadow: 0 12px 30px rgba(var(--theme-primary-rgb), 0.4);
 }
 
 .create-post-btn:hover::before {
@@ -109,7 +109,7 @@
     width: 100%;
     max-width: 600px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 167, 5, 0.2);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.2);
     animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     max-height: 90vh;
     overflow-y: auto;
@@ -131,8 +131,8 @@
     justify-content: space-between;
     align-items: center;
     padding: 20px 24px;
-    border-bottom: 1px solid rgba(255, 167, 5, 0.15);
-    background: linear-gradient(135deg, rgba(255, 167, 5, 0.1) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(var(--theme-primary-rgb), 0.15);
+    background: linear-gradient(135deg, rgba(var(--theme-primary-rgb), 0.1) 0%, transparent 100%);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -164,8 +164,8 @@
 }
 
 .close-modal:hover {
-    background: rgba(255, 167, 5, 0.2);
-    color: #FFA705;
+    background: rgba(var(--theme-primary-rgb), 0.2);
+    color: var(--theme-primary);
     transform: rotate(90deg) scale(1.1);
 }
 
@@ -181,7 +181,7 @@
 
 .post-textarea {
     width: 100%;
-    border: 1px solid rgba(255, 167, 5, 0.2);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.2);
     border-radius: 12px;
     outline: none;
     padding: 16px;
@@ -198,9 +198,9 @@
 }
 
 .post-textarea:focus {
-    border-color: #FFA705;
+    border-color: var(--theme-primary);
     background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 0 3px rgba(255, 167, 5, 0.1);
+    box-shadow: 0 0 0 3px rgba(var(--theme-primary-rgb), 0.1);
 }
 
 .post-textarea::placeholder {
@@ -230,7 +230,7 @@
     border-radius: 10px;
     overflow: hidden;
     background: #1a1a1a;
-    border: 1px solid rgba(255, 167, 5, 0.2);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.2);
     cursor: pointer;
     transition: all 0.25s ease;
 }
@@ -243,7 +243,7 @@
 
 .preview-image:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(255, 167, 5, 0.15);
+    box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.15);
 }
 
 .remove-image-btn {
@@ -274,8 +274,8 @@
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    border-top: 1px solid rgba(255, 167, 5, 0.15);
-    background: rgba(255, 167, 5, 0.02);
+    border-top: 1px solid rgba(var(--theme-primary-rgb), 0.15);
+    background: rgba(var(--theme-primary-rgb), 0.02);
     border-radius: 0 0 20px 20px;
 }
 
@@ -287,7 +287,7 @@
 
 .file-upload-btn {
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 167, 5, 0.3);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.3);
     padding: 10px 16px;
     border-radius: 10px;
     cursor: pointer;
@@ -302,9 +302,9 @@
 }
 
 .file-upload-btn:hover {
-    border-color: #FFA705;
-    color: #FFA705;
-    background: rgba(255, 167, 5, 0.08);
+    border-color: var(--theme-primary);
+    color: var(--theme-primary);
+    background: rgba(var(--theme-primary-rgb), 0.08);
 }
 
 .modal-buttons {
@@ -331,7 +331,7 @@
 }
 
 .submit-btn {
-    background: linear-gradient(135deg, #FFA705 0%, #ff8c00 100%);
+    background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
     color: white;
     border: none;
     padding: 10px 24px;
@@ -340,13 +340,13 @@
     font-size: 13px;
     font-weight: 700;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 15px rgba(255, 167, 5, 0.3);
+    box-shadow: 0 4px 15px rgba(var(--theme-primary-rgb), 0.3);
     white-space: nowrap;
 }
 
 .submit-btn:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 167, 5, 0.4);
+    box-shadow: 0 8px 25px rgba(var(--theme-primary-rgb), 0.4);
 }
 
 .submit-btn:disabled {
@@ -372,7 +372,7 @@
     border-radius: 12px;
     padding: 0;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 167, 5, 0.1);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.1);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
@@ -393,7 +393,7 @@
 .post-item:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    border-color: rgba(255, 167, 5, 0.2);
+    border-color: rgba(var(--theme-primary-rgb), 0.2);
 }
 
 /* Шапка поста */
@@ -403,7 +403,7 @@
     justify-content: space-between;
     padding: 16px 20px;
     position: relative;
-    border-bottom: 1px solid rgba(255, 167, 5, 0.1);
+    border-bottom: 1px solid rgba(var(--theme-primary-rgb), 0.1);
 }
 
 .post-author {
@@ -417,14 +417,14 @@
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #FFA705 0%, #ff8c00 100%);
+    background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     font-weight: 700;
     font-size: 16px;
-    box-shadow: 0 4px 12px rgba(255, 167, 5, 0.25);
+    box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.25);
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
@@ -466,7 +466,7 @@
 }
 
 .author-name:hover {
-    color: #FFA705;
+    color: var(--theme-primary);
 }
 
 .post-time {
@@ -486,8 +486,8 @@
 }
 
 .post-menu-btn:hover {
-    color: #FFA705;
-    background: rgba(255, 167, 5, 0.1);
+    color: var(--theme-primary);
+    background: rgba(var(--theme-primary-rgb), 0.1);
 }
 
 /* Контент поста */
@@ -570,7 +570,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(255, 167, 5, 0.85), rgba(255, 183, 51, 0.85));
+    background: linear-gradient(135deg, rgba(var(--theme-primary-rgb), 0.85), rgba(255, 183, 51, 0.85));
     color: white;
     display: flex;
     align-items: center;
@@ -587,7 +587,7 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 0;
     padding: 0;
-    border-top: 1px solid rgba(255, 167, 5, 0.1);
+    border-top: 1px solid rgba(var(--theme-primary-rgb), 0.1);
     background: transparent;
     border-radius: 0 0 12px 12px;
 }
@@ -595,7 +595,7 @@
 .post-actions button {
     background: transparent;
     border: none;
-    border-right: 1px solid rgba(255, 167, 5, 0.1);
+    border-right: 1px solid rgba(var(--theme-primary-rgb), 0.1);
     padding: 12px 16px;
     cursor: pointer;
     font-size: 13px;
@@ -615,8 +615,8 @@
 }
 
 .post-actions button:hover {
-    background: rgba(255, 167, 5, 0.08);
-    color: #FFA705;
+    background: rgba(var(--theme-primary-rgb), 0.08);
+    color: var(--theme-primary);
     transform: translateY(-1px);
 }
 
@@ -631,18 +631,18 @@
 
 /* Лайк */
 .like-btn.liked {
-    color: #FFA705;
+    color: var(--theme-primary);
 }
 
 .like-btn.liked:hover {
-    background: rgba(255, 167, 5, 0.15);
+    background: rgba(var(--theme-primary-rgb), 0.15);
 }
 
 /* Комментарии */
 .post-comments {
     padding: 16px 20px;
-    border-top: 1px solid rgba(255, 167, 5, 0.1);
-    background: rgba(255, 167, 5, 0.02);
+    border-top: 1px solid rgba(var(--theme-primary-rgb), 0.1);
+    background: rgba(var(--theme-primary-rgb), 0.02);
     animation: commentsSlideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border-radius: 0 0 12px 12px;
 }
@@ -667,7 +667,7 @@
 .comment-input {
     flex: 1;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 167, 5, 0.2);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.2);
     border-radius: 10px;
     padding: 10px 14px;
     color: white;
@@ -677,7 +677,7 @@
 }
 
 .comment-input:focus {
-    border-color: #FFA705;
+    border-color: var(--theme-primary);
     background: rgba(255, 255, 255, 0.08);
 }
 
@@ -686,7 +686,7 @@
 }
 
 .add-comment-btn {
-    background: linear-gradient(135deg, #FFA705 0%, #ff8c00 100%);
+    background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
     color: white;
     border: none;
     padding: 10px 16px;
@@ -700,7 +700,7 @@
 
 .add-comment-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(255, 167, 5, 0.3);
+    box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
 }
 
 .comments-list {
@@ -713,7 +713,7 @@
     background: rgba(255, 255, 255, 0.03);
     padding: 12px 14px;
     border-radius: 8px;
-    border: 1px solid rgba(255, 167, 5, 0.05);
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.05);
 }
 
 .comment-author {
@@ -753,7 +753,7 @@
 }
 
 .create-first-post-btn {
-    background: linear-gradient(135deg, #FFA705 0%, #ff8c00 100%);
+    background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
     color: white;
     border: none;
     padding: 12px 28px;
@@ -765,7 +765,7 @@
 
 .create-first-post-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 167, 5, 0.3);
+    box-shadow: 0 6px 20px rgba(var(--theme-primary-rgb), 0.3);
 }
 
 /* Загрузка */
@@ -782,8 +782,8 @@
 .spinner {
     width: 40px;
     height: 40px;
-    border: 3px solid rgba(255, 167, 5, 0.2);
-    border-top-color: #FFA705;
+    border: 3px solid rgba(var(--theme-primary-rgb), 0.2);
+    border-top-color: var(--theme-primary);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }

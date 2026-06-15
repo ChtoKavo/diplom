@@ -15,10 +15,56 @@
 
   const app = express();
   const server = http.createServer(app);
+
+  const DEFAULT_ALLOWED_ORIGINS = [
+    'http://151.247.196.66:3000',
+    'http://151.247.196.66:3002',
+    'http://151.247.196.66:3005',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://localhost:3005',
+    'http://127.0.0.1:3005',
+    'http://localhost:5173',
+    'http://127.0.0.1:5173'
+  ];
+
+  const configuredOrigins = (process.env.CORS_ORIGINS || '')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
+  const allowAnyOrigin = configuredOrigins.includes('*');
+  const allowedOrigins = new Set([
+    ...DEFAULT_ALLOWED_ORIGINS,
+    ...configuredOrigins.filter(origin => origin !== '*')
+  ]);
+  const corsMethods = ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH', 'HEAD'];
+  const corsHeaders = ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'Authorization', 'user-id', 'x-user-id'];
+
+  const isOriginAllowed = (origin) => !origin || allowAnyOrigin || allowedOrigins.has(origin);
+  const corsOriginDelegate = (origin, callback) => {
+    const allowed = isOriginAllowed(origin);
+    if (!allowed) {
+      console.warn(`CORS blocked origin: ${origin}`);
+    }
+    callback(null, allowed);
+  };
+
+  const corsOptions = {
+    origin: corsOriginDelegate,
+    credentials: true,
+    methods: corsMethods,
+    allowedHeaders: corsHeaders,
+    exposedHeaders: ['Content-Range', 'X-Content-Range'],
+    optionsSuccessStatus: 204
+  };
+
   const io = socketIo(server, {
     cors: {
-      origin: "*",
-      methods: ["GET", "POST"]
+      origin: corsOriginDelegate,
+      credentials: true,
+      methods: corsMethods,
+      allowedHeaders: corsHeaders
     },
     transports: ['websocket', 'polling'],
     allowEIO3: true
@@ -56,11 +102,8 @@
   let userPushTokens = loadTokensFromFile();
   console.log(`✅ Загружено ${Object.keys(userPushTokens).length} push-токенов из файла`);
 
-  app.use(cors({
-    origin: '*',
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-  }));
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
 
   // 🗜️ GZIP сжатие для API (не для видео)
   app.use(compression({
@@ -119,11 +162,6 @@
       }
     });
   };
-
-  // Продолжение CORS конфига
-  app.use(cors({
-    credentials: true
-  }));
 
   // ВАЖНО: Инициализируем req.body по умолчанию
   app.use((req, res, next) => {
@@ -272,6 +310,11 @@
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id)
       )
+    `);
+    
+    db.query(`
+      ALTER TABLE posts
+      ADD COLUMN IF NOT EXISTS is_hidden BOOLEAN DEFAULT FALSE
     `);
     
     db.query(`
@@ -1145,6 +1188,9 @@
         console.log(`✅ Конвертировано одиночное изображение в массив для поста ${post.id}`);
       }
       
+      processedPost.is_liked = processedPost.is_liked === true || processedPost.is_liked === 1 || processedPost.is_liked === '1';
+      processedPost.is_owner = processedPost.is_owner === true || processedPost.is_owner === 1 || processedPost.is_owner === '1';
+      processedPost.is_hidden = processedPost.is_hidden === true || processedPost.is_hidden === 1 || processedPost.is_hidden === '1';
       return processedPost;
     });
   };
@@ -1363,6 +1409,24 @@
             });
             resolve(null);
           }
+        }
+      );
+    });
+  };
+
+  const areChatNotificationsEnabled = (userId, chatUserId) => {
+    return new Promise((resolve) => {
+      db.query(
+        'SELECT enabled FROM chat_notification_preferences WHERE user_id = ? AND chat_user_id = ? LIMIT 1',
+        [userId, chatUserId],
+        (err, rows) => {
+          if (err) {
+            console.error('notification preference check failed:', err);
+            resolve(true);
+            return;
+          }
+
+          resolve(rows && rows.length ? !!rows[0].enabled : true);
         }
       );
     });
@@ -2538,8 +2602,9 @@
       const chatIdStr = String(chat_id);
       
       activeChats.set(userIdStr, {
-        chatId: chatIdStr,  // ⭐ Сохраняем как строку
+        chatId: chatIdStr,
         chatType: chat_type,
+        socketId: socket.id,
         timestamp: timestamp ? new Date(timestamp) : new Date()
       });
       
@@ -2563,7 +2628,9 @@
       const userIdStr = String(userId);
       
       const wasActive = activeChats.get(userIdStr);
-      activeChats.delete(userIdStr);
+      if (!wasActive || wasActive.socketId === socket.id) {
+        activeChats.delete(userIdStr);
+      }
       
       console.log(`\n${'='.repeat(70)}`);
       console.log(`📭 АКТИВНЫЙ ЧАТ ОЧИЩЕН`);
@@ -2586,8 +2653,7 @@
     // ✅ ПОКИДАНИЕ PERSONAL ROOM
     socket.on('leave_personal_room', (other_user_id) => {
       if (userId) {
-        socket.leave(`user_${userId}`);
-        console.log(`✅ Socket ${socket.id} покинул personal room: user_${userId}`);
+        console.log(`ℹ️ leave_personal_room: socket ${socket.id} остаётся в user_${userId} для realtime-сообщений`);
       }
     });
 
@@ -2753,8 +2819,8 @@
       
       console.log(`📌 Socket ${socket.id} подписался на статус пользователя ${targetUserId}`);
       
-      // Добавляем socket в комнату для этого пользователя
-      socket.join(`user_${targetUserId}`);
+      // Подписка только на статус, не на личную комнату пользователя.
+      socket.join(`user_status_${targetUserId}`);
       
       // Отправляем текущий статус пользователя
       db.query(
@@ -2784,7 +2850,10 @@
       }
       
       console.log(`❌ Socket ${socket.id} отписался от статуса пользователя ${targetUserId}`);
-      socket.leave(`user_${targetUserId}`);
+      socket.leave(`user_status_${targetUserId}`);
+      if (String(targetUserId) !== String(userId)) {
+        socket.leave(`user_${targetUserId}`);
+      }
     });
 
     // ОТКЛЮЧЕНИЕ
@@ -2798,9 +2867,12 @@
       socketUsers.delete(socket.id);
       
       if (actualUserId) {
-        // Очищаем активный чат при отключении
-        activeChats.delete(actualUserId);
-        console.log(`📭 Пользователь ${actualUserId} отключился (socket ${socket.id}), активный чат очищен`);
+        // Очищаем активный чат только если он был установлен этим socket.
+        const activeChat = activeChats.get(String(actualUserId));
+        if (activeChat?.socketId === socket.id) {
+          activeChats.delete(String(actualUserId));
+          console.log(`📭 Пользователь ${actualUserId} отключился (socket ${socket.id}), активный чат очищен`);
+        }
         
         // Удаляем сокет из всех маппингов
         const userKey = String(actualUserId);
@@ -4247,7 +4319,7 @@
       return res.status(400).json({ error: 'userId is required' });
     }
     
-    const query = 'SELECT id, username, email, avatar, bio, status, is_online, cardColor, created_at FROM users WHERE id = ?';
+    const query = 'SELECT id, username, email, avatar, profile_banner_image AS profileBannerImage, bio, status, is_online, cardColor, created_at FROM users WHERE id = ?';
     
     db.query(query, [userId], (err, results) => {
       if (err) {
@@ -4263,6 +4335,26 @@
       res.json(results[0]);
     });
   });
+
+  const emitAccountBanEvent = (userId, reason, bannedUntil) => {
+    const payload = {
+      reason,
+      message: 'Ваш аккаунт заблокирован администратором',
+      bannedUntil,
+      is_banned: true
+    };
+
+    io.to(`user_${userId}`).emit('user_banned', payload);
+    io.to(`user_${userId}`).emit('account_banned', payload);
+    io.to(`user_${userId}`).emit('force_logout', payload);
+
+    const userSocketIds = getUserSocketIds(userId);
+    userSocketIds.forEach((socketId) => {
+      io.to(socketId).emit('user_banned', payload);
+      io.to(socketId).emit('account_banned', payload);
+      io.to(socketId).emit('force_logout', payload);
+    });
+  };
 
   // ========== BAN ENDPOINTS ==========
 
@@ -4311,18 +4403,7 @@
           
           console.log(`🚫 Пользователь ${userId} забанен администратором ${req.user.id} ${durationText}. Причина: ${reason}`);
           
-          // Отправляем уведомление о бане через WebSocket если пользователь онлайн
-          const userSocketIds = getUserSocketIds(userId);
-          if (userSocketIds.length > 0) {
-            userSocketIds.forEach((socketId) => {
-              io.to(socketId).emit('user_banned', {
-                reason: reason,
-                message: 'Ваш аккаунт заблокирован администратором',
-                bannedUntil: bannedUntil
-              });
-            });
-          }
-          
+          emitAccountBanEvent(userId, reason, bannedUntil);
           res.json({ 
             success: true, 
             message: `Пользователь ${userId} успешно забанен ${durationText}`,
@@ -4656,14 +4737,75 @@
     }
   });
 
+  db.query(`
+    CREATE TABLE IF NOT EXISTS chat_notification_preferences (
+      user_id INT NOT NULL,
+      chat_user_id INT NOT NULL,
+      enabled TINYINT(1) NOT NULL DEFAULT 1,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, chat_user_id)
+    )
+  `, (err) => {
+    if (err) console.error('chat_notification_preferences init failed:', err);
+  });
+
+  app.get('/api/messages/:userId/notification-preference', authenticateToken, (req, res) => {
+    const currentUserId = req.user.id;
+    const chatUserId = Number(req.params.userId);
+
+    if (!chatUserId) {
+      return res.status(400).json({ error: 'Некорректный userId' });
+    }
+
+    db.query(
+      'SELECT enabled FROM chat_notification_preferences WHERE user_id = ? AND chat_user_id = ? LIMIT 1',
+      [currentUserId, chatUserId],
+      (err, rows) => {
+        if (err) {
+          console.error('notification preference read failed:', err);
+          return res.status(500).json({ error: 'Ошибка сервера' });
+        }
+
+        res.json({ enabled: rows.length ? !!rows[0].enabled : true });
+      }
+    );
+  });
+
+  app.put('/api/messages/:userId/notification-preference', authenticateToken, (req, res) => {
+    const currentUserId = req.user.id;
+    const chatUserId = Number(req.params.userId);
+    const enabled = req.body?.enabled !== false;
+
+    if (!chatUserId) {
+      return res.status(400).json({ error: 'Некорректный userId' });
+    }
+
+    db.query(
+      `INSERT INTO chat_notification_preferences (user_id, chat_user_id, enabled)
+       VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE enabled = VALUES(enabled), updated_at = CURRENT_TIMESTAMP`,
+      [currentUserId, chatUserId, enabled ? 1 : 0],
+      (err) => {
+        if (err) {
+          console.error('notification preference write failed:', err);
+          return res.status(500).json({ error: 'Ошибка сервера' });
+        }
+
+        res.json({ success: true, enabled });
+      }
+    );
+  });
+
   // Получить сообщения между пользователями
   app.get('/api/messages/:userId', authenticateToken, (req, res) => {
     const { userId } = req.params;
     const currentUserId = req.user.id;
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 80);
+    const offset = (page - 1) * limit;
     
-    // ⭐ ИСПРАВЛЕНО: Правильная логика is_read для личных чатов
-    // Для ИСХОДЯЩИХ сообщений (я отправил): is_read = прочитал ли ПОЛУЧАТЕЛЬ (userId)
-    // Для ВХОДЯЩИХ сообщений (мне прислали): is_read = прочитал ли Я (currentUserId)
+    // Возвращаем страницу последних сообщений в хронологическом порядке.
+    // Так тяжелые чаты с видео не загружают всю историю разом.
     db.query(`
       SELECT m.*, 
             su.username as sender_username,
@@ -4683,25 +4825,25 @@
                           AND mrs3.reader_id = ? 
                           AND mrs3.is_read = 1), 0)
             END as is_read
-      FROM messages m
+      FROM (
+        SELECT *
+        FROM messages
+        WHERE (sender_id = ? AND receiver_id = ?) 
+          OR (sender_id = ? AND receiver_id = ?)
+        ORDER BY created_at DESC, id DESC
+        LIMIT ? OFFSET ?
+      ) m
       JOIN users su ON m.sender_id = su.id
       LEFT JOIN messages rm ON m.reply_to = rm.id
       LEFT JOIN users ru ON rm.sender_id = ru.id
-      WHERE (m.sender_id = ? AND m.receiver_id = ?) 
-        OR (m.sender_id = ? AND m.receiver_id = ?)
-      ORDER BY m.created_at ASC
-    `, [currentUserId, userId, currentUserId, currentUserId, userId, userId, currentUserId], (err, results) => {
+      ORDER BY m.created_at ASC, m.id ASC
+    `, [currentUserId, userId, currentUserId, currentUserId, userId, userId, currentUserId, limit, offset], (err, results) => {
       if (err) {
         console.error('❌ Ошибка получения сообщений:', err);
         return res.status(500).json({ error: 'Ошибка сервера' });
       }
       
-      console.log(`📤 GET /api/messages/${userId}: Возвращаю ${results.length} сообщений`);
-      if (results.length > 0) {
-        const lastMsg = results[results.length - 1];
-        console.log(`   Последнее сообщение: id=${lastMsg.id}, sender_id=${lastMsg.sender_id}, is_read=${lastMsg.is_read}`);
-      }
-      
+      console.log(`📤 GET /api/messages/${userId}: page=${page}, limit=${limit}, returned=${results.length}`);
       res.json(results);
     });
   });
@@ -5131,7 +5273,7 @@
           console.log(`✅ Personal message sent via Socket.io`);
           console.log(`${'='.repeat(70)}\n`);
 
-          // 🔔 ОТПРАВКА PUSH УВЕДОМЛЕНИЯ ВСЕГДА (даже если онлайн)
+          // 🔔 ОТПРАВКА PUSH УВЕДОМЛЕНИЯ, если получатель не смотрит этот чат
           (async () => {
             try {
               console.log(`\n${'='.repeat(70)}`);
@@ -5139,6 +5281,20 @@
               console.log(`   Получатель: ${receiver_id}`);
               console.log(`   От: ${messageData?.sender_username || 'Unknown'} (${sender_id})`);
               console.log(`${'='.repeat(70)}`);
+
+              if (isUserInActiveChat(receiver_id, sender_id, 'personal')) {
+                console.log(`⏭️  Получатель ${receiver_id} уже в активном личном чате с ${sender_id} - push не отправляем`);
+                console.log(`${'='.repeat(70)}\n`);
+                return;
+              }
+
+              const notificationsEnabledForChat = await areChatNotificationsEnabled(receiver_id, sender_id);
+
+              if (!notificationsEnabledForChat) {
+                console.log(`⏭️  Получатель ${receiver_id} отключил push от ${sender_id}`);
+                console.log(`${'='.repeat(70)}\n`);
+                return;
+              }
 
               // ⭐ ВСЕГДА берем токен из БД (не из кэша!)
               const receiverToken = await getPushTokenFromDB(receiver_id);
@@ -5155,11 +5311,11 @@
 
               const senderName = messageData?.sender_username || 'Пользователь';
 
-              // ✅ ВАЖНО: Отправляем ВСЕГДА, даже если пользователь онлайн
-              // Клиент сам решит игнорировать через activeChats
               const pushMessage = {
                 to: receiverToken,
                 sound: 'default',
+                categoryId: 'MESSAGE_REPLY',
+                channelId: 'messages',
                 title: `📨 ${senderName}`,
                 body: (message || '').slice(0, 100),
                 data: {
@@ -5668,9 +5824,21 @@
                   io.to(`user_${receiver_id}`).emit('new_message', newMessage);
                   console.log(`✅ Событие new_message отправлено user_${sender_id} и user_${receiver_id}`);
 
-                  // Отправляем push уведомление получателю
+                  // Отправляем push уведомление получателю, если он не смотрит этот чат
                   (async () => {
                     try {
+                      if (isUserInActiveChat(receiver_id, sender_id, 'personal')) {
+                        console.log(`⏭️  Получатель ${receiver_id} уже в активном личном чате с ${sender_id} - push о пересылке не отправляем`);
+                        return;
+                      }
+
+                      const notificationsEnabledForChat = await areChatNotificationsEnabled(receiver_id, sender_id);
+
+                      if (!notificationsEnabledForChat) {
+                        console.log(`⏭️  Получатель ${receiver_id} отключил push от ${sender_id}`);
+                        return;
+                      }
+
                       const receiverToken = await getPushTokenFromDB(receiver_id);
                       if (receiverToken && Expo.isExpoPushToken(receiverToken)) {
                         const senderName = newMessage.sender_username || 'Пользователь';
@@ -6384,9 +6552,10 @@
       JOIN users u ON p.user_id = u.id
       LEFT JOIN likes l ON p.id = l.post_id
       LEFT JOIN comments c ON p.id = c.post_id
+      WHERE (COALESCE(p.is_hidden, 0) = 0 OR p.user_id = ?)
       GROUP BY p.id
       ORDER BY p.created_at DESC
-    `, [req.user.id, req.user.id], async (err, results) => {
+    `, [req.user.id, req.user.id, req.user.id], async (err, results) => {
       if (err) return res.status(500).json({ error: 'Ошибка сервера' });
       
       // ✨ ПРИМЕНЯЕМ ТРАНСФОРМАЦИЮ
@@ -6879,6 +7048,63 @@
     });
   });
 
+
+  // Получить все посты для админ-панели
+  app.get('/api/admin/posts', authenticateToken, (req, res) => {
+    db.query('SELECT is_admin FROM users WHERE id = ?', [req.user.id], (err, results) => {
+      if (err) return res.status(500).json({ error: 'Ошибка сервера' });
+      if (results.length === 0 || !results[0].is_admin) {
+        return res.status(403).json({ error: 'Доступ запрещен. Требуются права администратора' });
+      }
+
+      db.query(`
+        SELECT p.*, u.username, u.avatar,
+              COUNT(DISTINCT l.id) as likes_count,
+              COUNT(DISTINCT c.id) as comments_count,
+              EXISTS(SELECT 1 FROM likes WHERE user_id = ? AND post_id = p.id) as is_liked,
+              CASE WHEN p.user_id = ? THEN true ELSE false END as is_owner,
+              p.created_at,
+              p.updated_at
+        FROM posts p
+        JOIN users u ON p.user_id = u.id
+        LEFT JOIN likes l ON p.id = l.post_id
+        LEFT JOIN comments c ON p.id = c.post_id
+        GROUP BY p.id
+        ORDER BY p.created_at DESC
+      `, [req.user.id, req.user.id], (err, rows) => {
+        if (err) {
+          console.error('❌ Error fetching admin posts:', err);
+          return res.status(500).json({ error: 'Ошибка сервера' });
+        }
+        res.json({ success: true, data: transformPostsData(rows || []) });
+      });
+    });
+  });
+
+  // Скрыть или снова показать пост (для админа)
+  app.post('/api/admin/posts/:postId/hide', authenticateToken, (req, res) => {
+    const { postId } = req.params;
+    const hidden = req.body.hidden === undefined ? true : !!req.body.hidden;
+
+    db.query('SELECT is_admin FROM users WHERE id = ?', [req.user.id], (err, results) => {
+      if (err) return res.status(500).json({ error: 'Ошибка сервера' });
+      if (results.length === 0 || !results[0].is_admin) {
+        return res.status(403).json({ error: 'Доступ запрещен. Требуются права администратора' });
+      }
+
+      db.query('UPDATE posts SET is_hidden = ? WHERE id = ?', [hidden ? 1 : 0, postId], (err, result) => {
+        if (err) {
+          console.error('❌ Error updating post visibility:', err);
+          return res.status(500).json({ error: 'Ошибка сервера' });
+        }
+        if (result.affectedRows === 0) {
+          return res.status(404).json({ error: 'Пост не найден' });
+        }
+        res.json({ success: true, postId: Number(postId), is_hidden: hidden });
+      });
+    });
+  });
+
   // Удалить пост (для админа) - НОВЫЙ ЭНДПОИНТ
   app.delete('/api/admin/posts/:postId', authenticateToken, (req, res) => {
     const { postId } = req.params;
@@ -7168,34 +7394,50 @@
   // Лайкнуть/убрать лайк
   app.post('/api/posts/:postId/like', authenticateToken, (req, res) => {
     const { postId } = req.params;
-    
-    console.log(`[DEBUG] Like endpoint - postId: ${postId}, userId: ${req.user.id}`);
-    
-    db.query('SELECT * FROM likes WHERE user_id = ? AND post_id = ?', [req.user.id, postId], (err, results) => {
-      if (err) {
-        console.error('Database error in like endpoint:', err);
-        return res.status(500).json({ error: 'Ошибка сервера' });
+    const userId = req.user.id;
+
+    db.query('SELECT id FROM posts WHERE id = ?', [postId], (err, postRows) => {
+      if (err) return res.status(500).json({ error: 'Ошибка сервера' });
+      if (!postRows || postRows.length === 0) {
+        return res.status(404).json({ error: 'Пост не найден' });
       }
-      
-      if (results.length > 0) {
-        // Убрать лайк
-        db.query('DELETE FROM likes WHERE user_id = ? AND post_id = ?', [req.user.id, postId], (err) => {
-          if (err) {
-            console.error('Error removing like:', err);
-            return res.status(500).json({ error: 'Ошибка сервера' });
-          }
-          res.json({ liked: false, message: 'Лайк убран' });
-        });
-      } else {
-        // Поставить лайк
-        db.query('INSERT INTO likes (user_id, post_id) VALUES (?, ?)', [req.user.id, postId], (err) => {
-          if (err) {
-            console.error('Error adding like:', err);
-            return res.status(500).json({ error: 'Ошибка сервера' });
-          }
-          res.json({ liked: true, message: 'Лайк поставлен' });
-        });
-      }
+
+      db.query('SELECT id FROM likes WHERE user_id = ? AND post_id = ?', [userId, postId], (err, results) => {
+        if (err) {
+          console.error('Database error in like endpoint:', err);
+          return res.status(500).json({ error: 'Ошибка сервера' });
+        }
+
+        const finish = (liked) => {
+          db.query('SELECT COUNT(*) as likes_count FROM likes WHERE post_id = ?', [postId], (err, countRows) => {
+            if (err) return res.status(500).json({ error: 'Ошибка сервера' });
+            res.json({
+              success: true,
+              liked,
+              likes_count: countRows?.[0]?.likes_count || 0,
+              message: liked ? 'Лайк поставлен' : 'Лайк убран'
+            });
+          });
+        };
+
+        if (results.length > 0) {
+          db.query('DELETE FROM likes WHERE user_id = ? AND post_id = ?', [userId, postId], (err) => {
+            if (err) {
+              console.error('Error removing like:', err);
+              return res.status(500).json({ error: 'Ошибка сервера' });
+            }
+            finish(false);
+          });
+        } else {
+          db.query('INSERT IGNORE INTO likes (user_id, post_id) VALUES (?, ?)', [userId, postId], (err) => {
+            if (err) {
+              console.error('Error adding like:', err);
+              return res.status(500).json({ error: 'Ошибка сервера' });
+            }
+            finish(true);
+          });
+        }
+      });
     });
   });
 
@@ -8943,18 +9185,7 @@
           
           console.log(`🚫 Пользователь ${userId} забанен администратором ${req.user.id} ${durationText}. Причина: ${reason}`);
           
-          // Отправляем уведомление о бане через WebSocket если пользователь онлайн
-          const userSocketIds = getUserSocketIds(userId);
-          if (userSocketIds.length > 0) {
-            userSocketIds.forEach((socketId) => {
-              io.to(socketId).emit('user_banned', {
-                reason: reason,
-                message: 'Ваш аккаунт заблокирован администратором',
-                bannedUntil: bannedUntil
-              });
-            });
-          }
-          
+          emitAccountBanEvent(userId, reason, bannedUntil);
           res.json({ 
             success: true, 
             message: `Пользователь ${userId} успешно забанен ${durationText}`,

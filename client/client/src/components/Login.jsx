@@ -67,13 +67,10 @@ const Login = ({ onLogin, onSwitchToRegister }) => {
         <div className="sphere-3"></div>
       </div>
       
-      <div className="header-sphere">
+      <div className="login-form">
         <div className="header-content">
           <h1 className="login-title">Вход</h1>
         </div>
-      </div>
-      
-      <div className="login-form">
         <form onSubmit={handleSubmit} className="form-login">
           <div className="form-group">
             <input
